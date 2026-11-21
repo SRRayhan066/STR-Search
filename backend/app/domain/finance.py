@@ -24,3 +24,26 @@ def cash_flow(revenue: float, annual_opex: float, cohost_fee_pct: float, debt_se
 
 def cash_on_cash(yearly_cash_flow: float, upfront_cash: float) -> float:
     return yearly_cash_flow / upfront_cash
+
+def deal_numbers(deal: dict, client: dict) -> dict:
+    price = float(deal["purchase_price"])
+    down_payment_pct = float(client["down_payment_pct"])
+    cohost_fee_pct = float(client["cohost_fee_pct"])
+    setup_costs = sum(float(item["cost"]) for item in deal["setup_items"])
+
+    upfront_cash = cash_needed(price, down_payment_pct, float(deal["closing_cost_pct"]), setup_costs)
+    debt = yearly_debt_service(price, down_payment_pct, float(deal["interest_rate"]))
+
+    flows = {}
+    cocs = {}
+    for case in ("low", "mid", "high"):
+        revenue = float(deal["revenue"][case])
+        flows[case] = cash_flow(revenue, float(deal["annual_opex"]), cohost_fee_pct, debt)
+        cocs[case] = cash_on_cash(flows[case], upfront_cash)
+
+    return {
+        "cash_needed": upfront_cash,
+        "debt_service": debt,
+        "cash_flow": flows,
+        "coc": cocs,
+    }
