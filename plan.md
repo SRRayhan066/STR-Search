@@ -70,12 +70,12 @@ complete it.
 
 ### Task 8: Implement financial calculations
 
--   [ ] Calculate cash needed for each client-deal combination.
--   [ ] Calculate yearly debt service.
--   [ ] Calculate low, mid, and high cash flow.
--   [ ] Calculate low, mid, and high CoC.
--   [ ] Keep calculation functions separate from API route handlers.
--   [ ] Add tests for calculations.
+-   [x] Calculate cash needed for each client-deal combination.
+-   [x] Calculate yearly debt service.
+-   [x] Calculate low, mid, and high cash flow.
+-   [x] Calculate low, mid, and high CoC.
+-   [x] Keep calculation functions separate from API route handlers.
+-   [x] Add tests for calculations.
 
 ### Task 9: Implement hard-rule filtering
 
