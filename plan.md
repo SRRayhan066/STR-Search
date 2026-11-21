@@ -56,17 +56,17 @@ complete it.
 
 ### Task 6: Initialize the backend
 
--   [ ] Create a FastAPI project and Python virtual environment.
--   [ ] Install dependencies.
--   [ ] Configure environment variables.
--   [ ] Set up the database connection.
+-   [x] Create a FastAPI project and Python virtual environment.
+-   [x] Install dependencies.
+-   [x] Configure environment variables.
+-   [x] Set up the database connection.
 
 ### Task 7: Set up the database
 
--   [ ] Create/configure the PostgreSQL database in Supabase.
--   [ ] Run the provided `seed.sql`.
--   [ ] Verify inserted records and table relationships.
--   [ ] Preserve original record IDs.
+-   [x] Create/configure the PostgreSQL database in Supabase.
+-   [x] Run the provided `seed.sql`.
+-   [x] Verify inserted records and table relationships.
+-   [x] Preserve original record IDs.
 
 ### Task 8: Implement financial calculations
 
