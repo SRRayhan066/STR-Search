@@ -91,11 +91,11 @@ complete it.
 
 ### Task 10: Implement the ranking algorithm
 
--   [ ] Rank deals that pass all hard rules.
--   [ ] Reflect the client's main focus: cash flow, tax savings,
+-   [x] Rank deals that pass all hard rules.
+-   [x] Reflect the client's main focus: cash flow, tax savings,
     appreciation, or lifestyle.
--   [ ] Consider relevant client preferences.
--   [ ] Keep ranking logic understandable and testable.
+-   [x] Consider relevant client preferences.
+-   [x] Keep ranking logic understandable and testable.
 -   [ ] Document ranking assumptions.
 
 ### Task 11: Generate recommendation explanations

@@ -20,6 +20,13 @@ STATE_CODES = {
     "virginia": "VA",
 }
 
+# Names clients use for a place that is neither a market name nor a state.
+PLACE_ALIASES = {
+    "smokies": "smoky mountains",
+    "upstate ny": "new york",
+    "texas hill country": "texas",
+}
+
 
 def find_market(city: str, markets: list[dict]) -> dict | None:
     for market in markets:
@@ -37,6 +44,19 @@ def find_market(city: str, markets: list[dict]) -> dict | None:
 def is_avoided(market: dict, avoid_words: list[str]) -> bool:
     for word in avoid_words:
         word = word.lower()
+        if word in market["name"].lower():
+            return True
+        if STATE_CODES.get(word) == market["state"]:
+            return True
+    return False
+
+
+def is_preferred(market: dict, preferred_words: list[str]) -> bool:
+    for word in preferred_words:
+        word = word.lower()
+        if word == "all":
+            continue
+        word = PLACE_ALIASES.get(word, word)
         if word in market["name"].lower():
             return True
         if STATE_CODES.get(word) == market["state"]:
