@@ -79,15 +79,15 @@ complete it.
 
 ### Task 9: Implement hard-rule filtering
 
--   [ ] Exclude deals where cash needed exceeds the client's budget.
--   [ ] Allow flexible-budget clients up to 10% over budget.
--   [ ] Exclude deals in avoided markets.
--   [ ] Exclude deals with fewer bedrooms than the client's minimum.
--   [ ] For non-lifestyle clients, exclude deals with low-revenue CoC
+-   [x] Exclude deals where cash needed exceeds the client's budget.
+-   [x] Allow flexible-budget clients up to 10% over budget.
+-   [x] Exclude deals in avoided markets.
+-   [x] Exclude deals with fewer bedrooms than the client's minimum.
+-   [x] For non-lifestyle clients, exclude deals with low-revenue CoC
     below 3%.
--   [ ] For lifestyle-focused clients, require low-revenue cash flow to
+-   [x] For lifestyle-focused clients, require low-revenue cash flow to
     be zero or higher.
--   [ ] Record the specific reason each deal was excluded.
+-   [x] Record the specific reason each deal was excluded.
 
 ### Task 10: Implement the ranking algorithm
 
