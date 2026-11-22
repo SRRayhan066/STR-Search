@@ -31,26 +31,26 @@ complete it.
 
 ### Task 3: Inspect the provided files
 
--   [ ] Read `deals.json`, `clients.json`, `markets.json`,
+-   [x] Read `deals.json`, `clients.json`, `markets.json`,
     `feedback.json`, and `call_summaries.json`.
--   [ ] Inspect `seed.sql`.
--   [ ] Read the provided README.
+-   [x] Inspect `seed.sql`.
+-   [x] Read the provided README.
 
 ### Task 4: Understand the data relationships
 
--   [ ] Identify how clients, deals, and markets relate.
--   [ ] Identify how feedback connects a client to a deal.
--   [ ] Identify how call summaries connect to clients.
--   [ ] Note missing, inconsistent, or messy data.
--   [ ] Preserve the original record IDs.
+-   [x] Identify how clients, deals, and markets relate.
+-   [x] Identify how feedback connects a client to a deal.
+-   [x] Identify how call summaries connect to clients.
+-   [x] Note missing, inconsistent, or messy data.
+-   [x] Preserve the original record IDs.
 
 ### Task 5: Understand the financial calculations
 
--   [ ] Understand cash needed.
--   [ ] Understand yearly debt service for a 30-year fixed loan.
--   [ ] Understand low, mid, and high cash flow.
--   [ ] Understand low, mid, and high cash-on-cash return (CoC).
--   [ ] Work through at least one example by hand.
+-   [x] Understand cash needed.
+-   [x] Understand yearly debt service for a 30-year fixed loan.
+-   [x] Understand low, mid, and high cash flow.
+-   [x] Understand low, mid, and high cash-on-cash return (CoC).
+-   [x] Work through at least one example by hand.
 
 ## Phase 2 --- Backend Development
 
@@ -79,15 +79,15 @@ complete it.
 
 ### Task 9: Implement hard-rule filtering
 
--   [ ] Exclude deals where cash needed exceeds the client's budget.
--   [ ] Allow flexible-budget clients up to 10% over budget.
--   [ ] Exclude deals in avoided markets.
--   [ ] Exclude deals with fewer bedrooms than the client's minimum.
--   [ ] For non-lifestyle clients, exclude deals with low-revenue CoC
+-   [x] Exclude deals where cash needed exceeds the client's budget.
+-   [x] Allow flexible-budget clients up to 10% over budget.
+-   [x] Exclude deals in avoided markets.
+-   [x] Exclude deals with fewer bedrooms than the client's minimum.
+-   [x] For non-lifestyle clients, exclude deals with low-revenue CoC
     below 3%.
--   [ ] For lifestyle-focused clients, require low-revenue cash flow to
+-   [x] For lifestyle-focused clients, require low-revenue cash flow to
     be zero or higher.
--   [ ] Record the specific reason each deal was excluded.
+-   [x] Record the specific reason each deal was excluded.
 
 ### Task 10: Implement the ranking algorithm
 
