@@ -31,26 +31,26 @@ complete it.
 
 ### Task 3: Inspect the provided files
 
--   [ ] Read `deals.json`, `clients.json`, `markets.json`,
+-   [x] Read `deals.json`, `clients.json`, `markets.json`,
     `feedback.json`, and `call_summaries.json`.
--   [ ] Inspect `seed.sql`.
--   [ ] Read the provided README.
+-   [x] Inspect `seed.sql`.
+-   [x] Read the provided README.
 
 ### Task 4: Understand the data relationships
 
--   [ ] Identify how clients, deals, and markets relate.
--   [ ] Identify how feedback connects a client to a deal.
--   [ ] Identify how call summaries connect to clients.
--   [ ] Note missing, inconsistent, or messy data.
--   [ ] Preserve the original record IDs.
+-   [x] Identify how clients, deals, and markets relate.
+-   [x] Identify how feedback connects a client to a deal.
+-   [x] Identify how call summaries connect to clients.
+-   [x] Note missing, inconsistent, or messy data.
+-   [x] Preserve the original record IDs.
 
 ### Task 5: Understand the financial calculations
 
--   [ ] Understand cash needed.
--   [ ] Understand yearly debt service for a 30-year fixed loan.
--   [ ] Understand low, mid, and high cash flow.
--   [ ] Understand low, mid, and high cash-on-cash return (CoC).
--   [ ] Work through at least one example by hand.
+-   [x] Understand cash needed.
+-   [x] Understand yearly debt service for a 30-year fixed loan.
+-   [x] Understand low, mid, and high cash flow.
+-   [x] Understand low, mid, and high cash-on-cash return (CoC).
+-   [x] Work through at least one example by hand.
 
 ## Phase 2 --- Backend Development
 
