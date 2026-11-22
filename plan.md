@@ -100,10 +100,10 @@ complete it.
 
 ### Task 11: Generate recommendation explanations
 
--   [ ] Give each recommended deal a short, human-readable explanation.
--   [ ] Explain which client preferences or financial factors influenced
+-   [x] Give each recommended deal a short, human-readable explanation.
+-   [x] Explain which client preferences or financial factors influenced
     its ranking.
--   [ ] Avoid unsupported claims.
+-   [x] Avoid unsupported claims.
 
 ### Task 12: Implement API endpoints
 
