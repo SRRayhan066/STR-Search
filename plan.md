@@ -107,13 +107,13 @@ complete it.
 
 ### Task 12: Implement API endpoints
 
--   [ ] `GET /clients` --- list clients with a short summary each.
--   [ ] `GET /clients/{id}` --- return a client's profile and feedback
+-   [x] `GET /clients` --- list clients with a short summary each.
+-   [x] `GET /clients/{id}` --- return a client's profile and feedback
     history.
--   [ ] `GET /clients/{id}/recommendations` --- return ranked deals,
+-   [x] `GET /clients/{id}/recommendations` --- return ranked deals,
     client-specific numbers and explanations, plus excluded deals and
     the rule each one broke.
--   [ ] `POST /feedback` --- record a thumbs-up or thumbs-down with an
+-   [x] `POST /feedback` --- record a thumbs-up or thumbs-down with an
     optional comment.
 -   [ ] Add other endpoints if your design needs them.
 
