@@ -1,0 +1,52 @@
+from fastapi import APIRouter, Depends, HTTPException
+
+from app.db import get_conn
+
+router = APIRouter()
+
+
+def load_client(conn, client_id: str) -> dict:
+    client = conn.execute("SELECT * FROM clients WHERE id = %s", (client_id,)).fetchone()
+    if client is None:
+        raise HTTPException(status_code=404, detail="Client not found")
+    return client
+
+
+def client_summary(client: dict) -> str:
+    focus = client["main_focus"].replace("_", " ").capitalize()
+    places = ", ".join(client["market_preferences"]) or "no market preference"
+    budget = float(client["budget"])
+    return (
+        f"{focus} focus · ${budget:,.0f} {client['budget_flexibility']} budget"
+        f" · {places} · {client['min_bedrooms']}+ bedrooms"
+    )
+
+
+@router.get("/clients")
+def list_clients(conn=Depends(get_conn)):
+    clients = conn.execute("SELECT * FROM clients ORDER BY id").fetchall()
+    return [
+        {
+            "id": client["id"],
+            "name": client["name"],
+            "main_focus": client["main_focus"],
+            "budget": client["budget"],
+            "summary": client_summary(client),
+        }
+        for client in clients
+    ]
+
+
+@router.get("/clients/{client_id}")
+def get_client(client_id: str, conn=Depends(get_conn)):
+    client = load_client(conn, client_id)
+    client["feedback"] = conn.execute(
+        """
+        SELECT id, deal_id, reaction, comment, created_at
+        FROM feedback
+        WHERE client_id = %s
+        ORDER BY created_at DESC, id DESC
+        """,
+        (client_id,),
+    ).fetchall()
+    return client
