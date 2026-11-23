@@ -58,4 +58,8 @@ def get_recommendations(client_id: str, conn=Depends(get_conn)):
     client = load_client(conn, client_id)
     deals = conn.execute("SELECT * FROM deals ORDER BY id").fetchall()
     markets = conn.execute("SELECT * FROM markets ORDER BY id").fetchall()
-    return recommend(client, deals, markets)
+    feedback = conn.execute(
+        "SELECT id, deal_id, reaction, comment, created_at FROM feedback WHERE client_id = %s",
+        (client_id,),
+    ).fetchall()
+    return recommend(client, deals, markets, feedback)

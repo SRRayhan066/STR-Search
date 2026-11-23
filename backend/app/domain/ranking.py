@@ -53,6 +53,10 @@ def rank_deals(client: dict, candidates: list[dict]) -> list[dict]:
         else:
             score = MAIN_WEIGHT * money_share + SECONDARY_WEIGHT * preference_share
 
+        # The client's own thumbs-up/down reactions shift the score (see domain/feedback.py)
+        if "feedback" in candidate:
+            score += candidate["feedback"]["points"]
+
         ranked.append({**candidate, "focus_value": value, "preference_points": points, "score": score})
 
     ranked.sort(key=lambda r: r["score"], reverse=True)

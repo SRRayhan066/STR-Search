@@ -44,6 +44,9 @@ def explain(client: dict, item: dict, best_value: float, option_count: int) -> l
     if over_budget > 0:
         phrases.append(f"${over_budget:,.0f} over the stated budget (flexible clients may go up to 10% over)")
 
+    if "feedback" in item:
+        phrases.extend(item["feedback"]["notes"])
+
     return phrases
 
 

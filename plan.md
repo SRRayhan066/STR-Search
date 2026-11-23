@@ -119,18 +119,18 @@ complete it.
 
 ### Task 13: Make feedback affect recommendations
 
--   [ ] Save new feedback in the database.
--   [ ] Consider relevant feedback when generating the next
+-   [x] Save new feedback in the database.
+-   [x] Consider relevant feedback when generating the next
     recommendations.
--   [ ] Verify that new feedback can change the next recommendation set.
+-   [x] Verify that new feedback can change the next recommendation set.
 
 ### Task 14: Write backend tests
 
--   [ ] Test financial calculations.
--   [ ] Test hard-rule filtering and exclusion reasons.
--   [ ] Test ranking logic.
--   [ ] Test feedback submission.
--   [ ] Test that new feedback affects subsequent recommendations.
+-   [x] Test financial calculations.
+-   [x] Test hard-rule filtering and exclusion reasons.
+-   [x] Test ranking logic.
+-   [x] Test feedback submission.
+-   [x] Test that new feedback affects subsequent recommendations.
 
 ## Phase 3 --- Frontend Development
 
