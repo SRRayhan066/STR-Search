@@ -1,11 +1,15 @@
 from app.domain.explanations import add_explanations
+from app.domain.feedback import feedback_adjustment, latest_reactions, market_tallies
 from app.domain.finance import deal_numbers
 from app.domain.markets import find_market
 from app.domain.ranking import rank_deals
 from app.domain.rules import broken_rules
 
 
-def recommend(client: dict, deals: list[dict], markets: list[dict]) -> dict:
+def recommend(client: dict, deals: list[dict], markets: list[dict], feedback: list[dict] | None = None) -> dict:
+    reactions = latest_reactions(feedback or [])
+    tallies = market_tallies(reactions, deals, markets)
+
     candidates = []
     excluded = []
 
@@ -17,7 +21,12 @@ def recommend(client: dict, deals: list[dict], markets: list[dict]) -> dict:
         if reasons:
             excluded.append({"deal": deal, "market": market, "reasons": reasons})
         else:
-            candidates.append({"deal": deal, "numbers": numbers, "market": market})
+            candidates.append({
+                "deal": deal,
+                "numbers": numbers,
+                "market": market,
+                "feedback": feedback_adjustment(deal, market, reactions, tallies),
+            })
 
     ranked = add_explanations(client, rank_deals(client, candidates))
 
@@ -44,6 +53,7 @@ def recommended_view(rank: int, item: dict) -> dict:
         "coc": {case: round(value, 4) for case, value in numbers["coc"].items()},
         "cash_flow": {case: round(value) for case, value in numbers["cash_flow"].items()},
         "score": round(item["score"], 1),
+        "feedback_points": item["feedback"]["points"],
         "explanation": item["explanation"],
     }
 
