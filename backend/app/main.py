@@ -2,7 +2,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from app.db import pool
-from app.routers import clients, health
+from app.routers import clients, feedback, health
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -13,3 +13,4 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="STR Search API", lifespan=lifespan)
 app.include_router(health.router)
 app.include_router(clients.router)
+app.include_router(feedback.router)

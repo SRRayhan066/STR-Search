@@ -1,6 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 
 from app.db import get_conn
+from app.domain.recommend import recommend
 
 router = APIRouter()
 
@@ -50,3 +51,11 @@ def get_client(client_id: str, conn=Depends(get_conn)):
         (client_id,),
     ).fetchall()
     return client
+
+
+@router.get("/clients/{client_id}/recommendations")
+def get_recommendations(client_id: str, conn=Depends(get_conn)):
+    client = load_client(conn, client_id)
+    deals = conn.execute("SELECT * FROM deals ORDER BY id").fetchall()
+    markets = conn.execute("SELECT * FROM markets ORDER BY id").fetchall()
+    return recommend(client, deals, markets)
