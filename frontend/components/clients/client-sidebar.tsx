@@ -1,13 +1,12 @@
 import { Suspense } from "react";
 
-import { ClientSummaryCard } from "@/components/clients/client-summary-card";
+import { ClientList } from "@/components/clients/client-list";
+import { ClientSidebarHeader } from "@/components/clients/client-sidebar-header";
 import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
-  SidebarHeader,
   SidebarMenu,
-  SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -28,40 +27,15 @@ export function ClientSidebar() {
 
 async function ClientSidebarContent() {
   const clients = await getClients();
-
-  return (
-    <>
-      <ClientSidebarHeader count={`${clients.length} of ${clients.length}`} />
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarMenu className="gap-0.5">
-            {clients.map((client) => (
-              <SidebarMenuItem key={client.id}>
-                <SidebarMenuButton className="h-auto rounded-lg px-3 py-2.75">
-                  <ClientSummaryCard client={client} />
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarGroup>
-      </SidebarContent>
-    </>
-  );
-}
-
-function ClientSidebarHeader({ count }: { count?: string }) {
-  return (
-    <SidebarHeader className="flex-row items-baseline justify-between border-b border-muted px-4 pt-5 pb-3">
-      <h2 className="text-[15px] font-semibold">Clients</h2>
-      {count && <span className="text-xs text-muted-foreground">{count}</span>}
-    </SidebarHeader>
-  );
+  return <ClientList clients={clients} />;
 }
 
 function ClientSidebarSkeleton() {
   return (
     <>
-      <ClientSidebarHeader />
+      <ClientSidebarHeader>
+        <Skeleton className="h-9 w-full rounded-lg" />
+      </ClientSidebarHeader>
       <SidebarContent>
         <SidebarGroup>
           <SidebarMenu className="gap-0.5">

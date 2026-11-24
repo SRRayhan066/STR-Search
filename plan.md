@@ -171,7 +171,7 @@ the selected client. Build the whole UI with dummy data first (Tasks
 
 - [x] Show the client list with a count.
 - [x] Show a summary card per client: name, ID, focus, budget, markets, and ranked/excluded counts.
-- [ ] Add search by name, ID, or market.
+- [x] Add search by name, ID, or market.
 - [ ] Add the filter chips.
 - [ ] Highlight the selected client and link each card to its page.
 - [ ] Show a "No clients match" state.
