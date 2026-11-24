@@ -31,106 +31,106 @@ complete it.
 
 ### Task 3: Inspect the provided files
 
--   [ ] Read `deals.json`, `clients.json`, `markets.json`,
+-   [x] Read `deals.json`, `clients.json`, `markets.json`,
     `feedback.json`, and `call_summaries.json`.
--   [ ] Inspect `seed.sql`.
--   [ ] Read the provided README.
+-   [x] Inspect `seed.sql`.
+-   [x] Read the provided README.
 
 ### Task 4: Understand the data relationships
 
--   [ ] Identify how clients, deals, and markets relate.
--   [ ] Identify how feedback connects a client to a deal.
--   [ ] Identify how call summaries connect to clients.
--   [ ] Note missing, inconsistent, or messy data.
--   [ ] Preserve the original record IDs.
+-   [x] Identify how clients, deals, and markets relate.
+-   [x] Identify how feedback connects a client to a deal.
+-   [x] Identify how call summaries connect to clients.
+-   [x] Note missing, inconsistent, or messy data.
+-   [x] Preserve the original record IDs.
 
 ### Task 5: Understand the financial calculations
 
--   [ ] Understand cash needed.
--   [ ] Understand yearly debt service for a 30-year fixed loan.
--   [ ] Understand low, mid, and high cash flow.
--   [ ] Understand low, mid, and high cash-on-cash return (CoC).
--   [ ] Work through at least one example by hand.
+-   [x] Understand cash needed.
+-   [x] Understand yearly debt service for a 30-year fixed loan.
+-   [x] Understand low, mid, and high cash flow.
+-   [x] Understand low, mid, and high cash-on-cash return (CoC).
+-   [x] Work through at least one example by hand.
 
 ## Phase 2 --- Backend Development
 
 ### Task 6: Initialize the backend
 
--   [ ] Create a FastAPI project and Python virtual environment.
--   [ ] Install dependencies.
--   [ ] Configure environment variables.
--   [ ] Set up the database connection.
+-   [x] Create a FastAPI project and Python virtual environment.
+-   [x] Install dependencies.
+-   [x] Configure environment variables.
+-   [x] Set up the database connection.
 
 ### Task 7: Set up the database
 
--   [ ] Create/configure the PostgreSQL database in Supabase.
--   [ ] Run the provided `seed.sql`.
--   [ ] Verify inserted records and table relationships.
--   [ ] Preserve original record IDs.
+-   [x] Create/configure the PostgreSQL database in Supabase.
+-   [x] Run the provided `seed.sql`.
+-   [x] Verify inserted records and table relationships.
+-   [x] Preserve original record IDs.
 
 ### Task 8: Implement financial calculations
 
--   [ ] Calculate cash needed for each client-deal combination.
--   [ ] Calculate yearly debt service.
--   [ ] Calculate low, mid, and high cash flow.
--   [ ] Calculate low, mid, and high CoC.
--   [ ] Keep calculation functions separate from API route handlers.
--   [ ] Add tests for calculations.
+-   [x] Calculate cash needed for each client-deal combination.
+-   [x] Calculate yearly debt service.
+-   [x] Calculate low, mid, and high cash flow.
+-   [x] Calculate low, mid, and high CoC.
+-   [x] Keep calculation functions separate from API route handlers.
+-   [x] Add tests for calculations.
 
 ### Task 9: Implement hard-rule filtering
 
--   [ ] Exclude deals where cash needed exceeds the client's budget.
--   [ ] Allow flexible-budget clients up to 10% over budget.
--   [ ] Exclude deals in avoided markets.
--   [ ] Exclude deals with fewer bedrooms than the client's minimum.
--   [ ] For non-lifestyle clients, exclude deals with low-revenue CoC
+-   [x] Exclude deals where cash needed exceeds the client's budget.
+-   [x] Allow flexible-budget clients up to 10% over budget.
+-   [x] Exclude deals in avoided markets.
+-   [x] Exclude deals with fewer bedrooms than the client's minimum.
+-   [x] For non-lifestyle clients, exclude deals with low-revenue CoC
     below 3%.
--   [ ] For lifestyle-focused clients, require low-revenue cash flow to
+-   [x] For lifestyle-focused clients, require low-revenue cash flow to
     be zero or higher.
--   [ ] Record the specific reason each deal was excluded.
+-   [x] Record the specific reason each deal was excluded.
 
 ### Task 10: Implement the ranking algorithm
 
--   [ ] Rank deals that pass all hard rules.
--   [ ] Reflect the client's main focus: cash flow, tax savings,
+-   [x] Rank deals that pass all hard rules.
+-   [x] Reflect the client's main focus: cash flow, tax savings,
     appreciation, or lifestyle.
--   [ ] Consider relevant client preferences.
--   [ ] Keep ranking logic understandable and testable.
+-   [x] Consider relevant client preferences.
+-   [x] Keep ranking logic understandable and testable.
 -   [ ] Document ranking assumptions.
 
 ### Task 11: Generate recommendation explanations
 
--   [ ] Give each recommended deal a short, human-readable explanation.
--   [ ] Explain which client preferences or financial factors influenced
+-   [x] Give each recommended deal a short, human-readable explanation.
+-   [x] Explain which client preferences or financial factors influenced
     its ranking.
--   [ ] Avoid unsupported claims.
+-   [x] Avoid unsupported claims.
 
 ### Task 12: Implement API endpoints
 
--   [ ] `GET /clients` --- list clients with a short summary each.
--   [ ] `GET /clients/{id}` --- return a client's profile and feedback
+-   [x] `GET /clients` --- list clients with a short summary each.
+-   [x] `GET /clients/{id}` --- return a client's profile and feedback
     history.
--   [ ] `GET /clients/{id}/recommendations` --- return ranked deals,
+-   [x] `GET /clients/{id}/recommendations` --- return ranked deals,
     client-specific numbers and explanations, plus excluded deals and
     the rule each one broke.
--   [ ] `POST /feedback` --- record a thumbs-up or thumbs-down with an
+-   [x] `POST /feedback` --- record a thumbs-up or thumbs-down with an
     optional comment.
 -   [ ] Add other endpoints if your design needs them.
 
 ### Task 13: Make feedback affect recommendations
 
--   [ ] Save new feedback in the database.
--   [ ] Consider relevant feedback when generating the next
+-   [x] Save new feedback in the database.
+-   [x] Consider relevant feedback when generating the next
     recommendations.
--   [ ] Verify that new feedback can change the next recommendation set.
+-   [x] Verify that new feedback can change the next recommendation set.
 
 ### Task 14: Write backend tests
 
--   [ ] Test financial calculations.
--   [ ] Test hard-rule filtering and exclusion reasons.
--   [ ] Test ranking logic.
--   [ ] Test feedback submission.
--   [ ] Test that new feedback affects subsequent recommendations.
+-   [x] Test financial calculations.
+-   [x] Test hard-rule filtering and exclusion reasons.
+-   [x] Test ranking logic.
+-   [x] Test feedback submission.
+-   [x] Test that new feedback affects subsequent recommendations.
 
 ## Phase 3 --- Frontend Development
 
