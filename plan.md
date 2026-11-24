@@ -163,7 +163,7 @@ the selected client. Build the whole UI with dummy data first (Tasks
 -   [x] Add the sticky header (STR Search / Deal Desk, rep indicator).
 -   [x] Add the two-column layout: sidebar and main area, wrapping on
     small screens.
--   [ ] Set up routes: `/clients/[id]` shows a client; `/` redirects to
+-   [x] Set up routes: `/clients/[id]` shows a client; `/` redirects to
     the first client or shows an empty state.
 -   [ ] Keep the sidebar in the layout so it persists between clients.
 
