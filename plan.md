@@ -165,7 +165,7 @@ the selected client. Build the whole UI with dummy data first (Tasks
     small screens.
 -   [x] Set up routes: `/clients/[id]` shows a client; `/` redirects to
     the first client or shows an empty state.
--   [ ] Keep the sidebar in the layout so it persists between clients.
+-   [x] Keep the sidebar in the layout so it persists between clients.
 
 ### Task 18: Build the sidebar
 
