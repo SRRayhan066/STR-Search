@@ -134,37 +134,94 @@ complete it.
 
 ## Phase 3 --- Frontend Development
 
+The UI follows the completed design in `frontend/design/` (Deal Desk):
+a single screen with a header, a client sidebar, and a main area showing
+the selected client. Build the whole UI with dummy data first (Tasks
+16--22), then connect the real APIs (Task 23).
+
 ### Task 15: Initialize the Next.js project
 
--   [ ] Set up Next.js with TypeScript.
--   [ ] Configure Tailwind CSS and shadcn/ui.
--   [ ] Set up the frontend-to-backend API connection.
+-   [x] Set up Next.js with TypeScript.
+-   [x] Configure Tailwind CSS and shadcn/ui.
 
-### Task 16: Build the client listing page
+### Task 16: Define types and dummy data
 
--   [ ] Fetch and display clients.
--   [ ] Show a useful summary for each client.
--   [ ] Provide a way to open a client's details.
+-   [ ] Add TypeScript types in `lib/api/types.ts` that match the
+    FastAPI response models (clients, client details, recommendations,
+    excluded deals, feedback).
+-   [ ] Add dummy data in `lib/mock/` that uses those types, so swapping
+    to the real API later needs no component changes.
+-   [ ] Cover edge cases in the dummy data: a client with no ranked
+    deals, no excluded deals, no feedback, and an "unsure where to buy"
+    client.
 
-### Task 17: Build the client details and recommendations page
+### Task 17: Build the layout
 
--   [ ] Display the client's profile and preferences.
--   [ ] Display ranked deals.
--   [ ] Show client-specific cash needed.
--   [ ] Show low, mid, and high CoC.
--   [ ] Show the explanation for each recommendation.
+-   [ ] Replace the default metadata and page with the app shell.
+-   [ ] Add the sticky header (STR Search / Deal Desk, rep indicator).
+-   [ ] Add the two-column layout: sidebar and main area, wrapping on
+    small screens.
+-   [ ] Set up routes: `/clients/[id]` shows a client; `/` redirects to
+    the first client or shows an empty state.
+-   [ ] Keep the sidebar in the layout so it persists between clients.
 
-### Task 18: Display excluded deals
+### Task 18: Build the sidebar
 
--   [ ] Show deals that did not pass the filters.
--   [ ] Explain the exact rule each excluded deal broke.
+-   [ ] Show the client list with a count.
+-   [ ] Show a summary card per client: name, ID, focus, budget,
+    markets, and ranked/excluded counts.
+-   [ ] Add search by name, ID, or market.
+-   [ ] Add the filter chips.
+-   [ ] Highlight the selected client and link each card to its page.
+-   [ ] Show a "No clients match" state.
 
-### Task 19: Implement the feedback interface
+### Task 19: Build the client profile card
 
--   [ ] Add thumbs-up and thumbs-down controls.
--   [ ] Add an optional comment field.
--   [ ] Submit feedback to the backend.
+-   [ ] Show the name, ID, focus badge, and "Unsure where to buy" badge.
+-   [ ] Show the headline stats (ranked deals, excluded, reactions).
+-   [ ] Show the details grid (budget, min. bedrooms, renovation
+    appetite, etc.).
+-   [ ] Show the preference chips (preferred markets, avoided markets,
+    wow factors) with a "None given" state.
+-   [ ] Show the onboarding notes.
+
+### Task 20: Build the tabs and the Recommended tab
+
+-   [ ] Add tabs: Recommended, Excluded, Feedback, and Insights (Insights
+    is a placeholder until Phase 4) with counts.
+-   [ ] Show ranked deal cards: rank, title, ID, badges, and fit score.
+-   [ ] Show client-specific cash needed against the budget.
+-   [ ] Show low, mid, and high CoC with cash flow.
+-   [ ] Show the explanation and ranking factor chips.
+-   [ ] Add the expandable detail: cash needed breakdown, yearly cash
+    flow table, and analyst notes.
+-   [ ] Add "Show more" and the "No deals pass every hard rule" state.
+
+### Task 21: Build the Excluded and Feedback tabs
+
+-   [ ] Show the per-rule summary of excluded deals.
+-   [ ] Show each excluded deal with the exact rule(s) it broke.
+-   [ ] Show the "Every deal passes" state.
+-   [ ] Show the feedback history: reaction, deal, comment, and date.
+-   [ ] Show the "No feedback yet" state.
+
+### Task 22: Build the feedback controls (UI only)
+
+-   [ ] Add thumbs-up and thumbs-down controls on each deal card.
+-   [ ] Add the optional comment field with Cancel and Save.
+-   [ ] Show a toast after saving.
+-   [ ] Handle it with local state for now.
+
+### Task 23: Integrate the backend APIs
+
+-   [ ] Add the API client in `lib/api/` using `NEXT_PUBLIC_API_URL`.
+-   [ ] Replace dummy data with `GET /clients`, `GET /clients/{id}`, and
+    `GET /clients/{id}/recommendations`.
+-   [ ] Add loading skeletons (Suspense) and error states.
+-   [ ] Submit feedback with `POST /feedback`.
 -   [ ] Refresh recommendations after feedback is submitted.
+-   [ ] Run `npm run lint` and `npx tsc --noEmit` and fix all errors.
+-   [ ] Test the full flow by hand against the running backend.
 
 ## Phase 4 --- AI Features and Improved Recommendations (Part B)
 
@@ -172,21 +229,21 @@ Part B is open-ended. An LLM is not mandatory: rules, an LLM, a
 combination, or another reasonable approach are acceptable. Choose a
 focused feature you can explain clearly.
 
-### Task 20: Analyze call summaries
+### Task 24: Analyze call summaries
 
 -   [ ] Review call summaries for useful client preferences.
 -   [ ] Extract preferences such as property types, locations, budget
     flexibility, renovation appetite, and lifestyle requirements.
 -   [ ] Decide how extracted preferences will be represented and used.
 
-### Task 21: Analyze historical feedback
+### Task 25: Analyze historical feedback
 
 -   [ ] Review thumbs-up and thumbs-down reactions.
 -   [ ] Examine comments for recurring likes and dislikes.
 -   [ ] Identify useful preferences not captured by structured client
     fields.
 
-### Task 22: Improve recommendation ranking
+### Task 26: Improve recommendation ranking
 
 -   [ ] Combine structured preferences with useful information from
     calls and feedback.
@@ -195,15 +252,17 @@ focused feature you can explain clearly.
 -   [ ] Explain how additional signals influence ranking.
 -   [ ] Test the improved ranking with representative examples.
 
-### Task 23: Build a market suggestion feature
+### Task 27: Build a market suggestion feature
 
 -   [ ] Identify clients who are unsure where they want to buy.
 -   [ ] Use market settings and other provided market information to
     suggest suitable markets.
 -   [ ] Explain why each suggested market may fit the client's
     preferences.
+-   [ ] Build the Insights tab: where to buy, signals from calls and
+    feedback, and call summaries.
 
-### Task 24: Generate meaningful explanations
+### Task 28: Generate meaningful explanations
 
 -   [ ] Explain recommendations using evidence from structured data,
     feedback, and call summaries.
@@ -213,7 +272,7 @@ focused feature you can explain clearly.
 
 ## Phase 5 --- Finalization and Submission
 
-### Task 25: Review the complete application
+### Task 29: Review the complete application
 
 -   [ ] Test the complete user journey.
 -   [ ] Verify calculations against hand-worked examples.
@@ -221,7 +280,7 @@ focused feature you can explain clearly.
 -   [ ] Verify excluded deals have clear reasons.
 -   [ ] Verify feedback affects subsequent recommendations.
 
-### Task 26: Dockerize the application
+### Task 30: Dockerize the application
 
 -   [ ] Add Docker configuration for frontend and backend.
 -   [ ] Add Docker Compose configuration.
@@ -229,7 +288,7 @@ focused feature you can explain clearly.
 -   [ ] Verify the app starts with `docker compose up`.
 -   [ ] Document the test command.
 
-### Task 27: Prepare the README
+### Task 31: Prepare the README
 
 -   [ ] Explain how to run the application.
 -   [ ] Explain how recommendations work and why you chose that
@@ -242,7 +301,7 @@ focused feature you can explain clearly.
 -   [ ] Explain where AI tools helped.
 -   [ ] If the application uses an LLM, provide a rough cost per client.
 
-### Task 28: Prepare the demonstration video
+### Task 32: Prepare the demonstration video
 
 -   [ ] Record an approximately 10-minute video.
 -   [ ] Spend roughly the first five minutes demonstrating the
@@ -252,7 +311,7 @@ focused feature you can explain clearly.
 -   [ ] Include an example of an AI tool making a mistake and explain
     how you caught it.
 
-### Task 29: Final submission
+### Task 33: Final submission
 
 -   [ ] Publish a public Git repository containing frontend, backend,
     and tests.
