@@ -1,0 +1,119 @@
+// Types for the FastAPI backend. Each one mirrors a Pydantic model in
+// backend/app/schemas.py, keeping the API's snake_case field names.
+// Dates arrive as ISO strings ("2026-09-29").
+
+export type MainFocus = "cash_flow" | "tax_savings" | "appreciation" | "lifestyle";
+export type BudgetFlexibility = "flexible" | "strict";
+export type RenovationAppetite = "light" | "medium" | "heavy";
+export type Setting = "lake_mountain" | "beach_coastal" | "urban_hybrid";
+export type Reaction = "up" | "down";
+
+// ---- Clients ----
+
+/** One row of GET /clients. */
+export interface ClientSummary {
+  id: string;
+  name: string;
+  main_focus: MainFocus;
+  budget: number;
+  summary: string;
+}
+
+/** One thumbs-up/down in a client's feedback history. */
+export interface FeedbackItem {
+  id: number;
+  deal_id: string;
+  reaction: Reaction;
+  comment: string | null;
+  created_at: string;
+}
+
+/** GET /clients/{id}: the full client profile plus feedback history (newest first). */
+export interface ClientDetail {
+  id: string;
+  name: string;
+  budget_range: string;
+  budget: number;
+  budget_flexibility: BudgetFlexibility;
+  /** Fraction of the purchase price (0.2 = 20%). */
+  down_payment_pct: number;
+  /** Fraction of revenue (0.12 = 12%). */
+  cohost_fee_pct: number;
+  main_focus: MainFocus;
+  market_preferences: string[];
+  avoid_markets: string[];
+  /** 1 = the client's favourite setting. */
+  setting_rank: Record<Setting, number>;
+  renovation_appetite: RenovationAppetite;
+  wow_factors: string[];
+  wants_turnkey: boolean;
+  min_bedrooms: number;
+  notes: string | null;
+  onboarded_at: string;
+  feedback: FeedbackItem[];
+}
+
+// ---- Recommendations ----
+
+/** Cash-on-cash return as a fraction (0.05 = 5%). */
+export interface CocScenarios {
+  low: number;
+  mid: number;
+  high: number;
+}
+
+/** Yearly cash flow in dollars. */
+export interface CashFlowScenarios {
+  low: number;
+  mid: number;
+  high: number;
+}
+
+export interface RecommendedDeal {
+  rank: number;
+  deal_id: string;
+  city: string;
+  state: string;
+  market: string | null;
+  purchase_price: number;
+  bedrooms: number | null;
+  baths: number | null;
+  cash_needed: number;
+  coc: CocScenarios;
+  cash_flow: CashFlowScenarios;
+  score: number;
+  /** Score points added or removed by the client's own reactions. */
+  feedback_points: number;
+  explanation: string[];
+}
+
+export interface ExcludedDeal {
+  deal_id: string;
+  city: string;
+  state: string;
+  market: string | null;
+  /** One sentence per hard rule the deal broke. */
+  reasons: string[];
+}
+
+/** GET /clients/{id}/recommendations: ranked deals plus the deals that broke a hard rule. */
+export interface Recommendations {
+  client_id: string;
+  recommended: RecommendedDeal[];
+  excluded: ExcludedDeal[];
+}
+
+// ---- Feedback ----
+
+/** Body of POST /feedback. A blank comment is saved as null. */
+export interface FeedbackInput {
+  client_id: string;
+  deal_id: string;
+  reaction: Reaction;
+  comment?: string | null;
+}
+
+/** The saved feedback row returned by POST /feedback. */
+export interface FeedbackOut extends FeedbackItem {
+  client_id: string;
+}
