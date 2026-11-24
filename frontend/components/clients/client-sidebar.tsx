@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 
+import { ClientSummaryCard } from "@/components/clients/client-summary-card";
 import {
   Sidebar,
   SidebarContent,
@@ -36,11 +37,8 @@ async function ClientSidebarContent() {
           <SidebarMenu className="gap-0.5">
             {clients.map((client) => (
               <SidebarMenuItem key={client.id}>
-                <SidebarMenuButton className="h-auto items-baseline justify-between rounded-lg px-3 py-2.75">
-                  <span className="font-medium">{client.name}</span>
-                  <span className="font-mono text-[11px] text-muted-foreground/70">
-                    {client.id}
-                  </span>
+                <SidebarMenuButton className="h-auto rounded-lg px-3 py-2.75">
+                  <ClientSummaryCard client={client} />
                 </SidebarMenuButton>
               </SidebarMenuItem>
             ))}
@@ -68,9 +66,11 @@ function ClientSidebarSkeleton() {
         <SidebarGroup>
           <SidebarMenu className="gap-0.5">
             {Array.from({ length: 6 }, (_, i) => (
-              <SidebarMenuItem key={i} className="flex items-center justify-between px-3 py-2.75">
+              <SidebarMenuItem key={i} className="flex flex-col gap-2 px-3 py-2.75">
                 <Skeleton className="h-4 w-28" />
-                <Skeleton className="h-3 w-8" />
+                <Skeleton className="h-4 w-40" />
+                <Skeleton className="h-3 w-44" />
+                <Skeleton className="h-3 w-32" />
               </SidebarMenuItem>
             ))}
           </SidebarMenu>

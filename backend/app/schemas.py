@@ -28,6 +28,10 @@ class ClientSummary(BaseModel):
     name: str
     main_focus: MainFocus
     budget: float
+    budget_flexibility: BudgetFlexibility
+    market_preferences: list[str]
+    ranked_count: int
+    excluded_count: int
     summary: str
 
 
