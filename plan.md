@@ -169,7 +169,7 @@ the selected client. Build the whole UI with dummy data first (Tasks
 
 ### Task 18: Build the sidebar
 
--   [ ] Show the client list with a count.
+-   [x] Show the client list with a count.
 -   [ ] Show a summary card per client: name, ID, focus, budget,
     markets, and ranked/excluded counts.
 -   [ ] Add search by name, ID, or market.
