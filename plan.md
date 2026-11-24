@@ -153,7 +153,7 @@ the selected client. Build the whole UI with dummy data first (Tasks
     excluded deals, feedback).
 -   [x] Add dummy data in `lib/mock/` that uses those types, so swapping
     to the real API later needs no component changes.
--   [ ] Cover edge cases in the dummy data: a client with no ranked
+-   [x] Cover edge cases in the dummy data: a client with no ranked
     deals, no excluded deals, no feedback, and an "unsure where to buy"
     client.
 

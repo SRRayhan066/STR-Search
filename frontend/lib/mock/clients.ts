@@ -1,4 +1,7 @@
 // Dummy data copied from real API responses (trimmed). Replaced by lib/api calls in Task 23.
+// Edge cases: C-12 has no market preferences (unsure where to buy) and no feedback.
+// C-90 and C-91 are made up (not in the database), built with the backend's recommend():
+// C-90 has no ranked deals, C-91 has no excluded deals.
 
 import type { ClientDetail, ClientSummary } from "@/lib/api/types";
 
@@ -37,6 +40,27 @@ export const clientSummaries: ClientSummary[] = [
     main_focus: "lifestyle",
     budget: 250000,
     summary: "Lifestyle focus · $250,000 strict budget · Saint Augustine, Clearwater · 3+ bedrooms",
+  },
+  {
+    id: "C-12",
+    name: "Ben A.",
+    main_focus: "cash_flow",
+    budget: 350000,
+    summary: "Cash flow focus · $350,000 flexible budget · no market preference · 4+ bedrooms",
+  },
+  {
+    id: "C-90",
+    name: "Chris D.",
+    main_focus: "cash_flow",
+    budget: 50000,
+    summary: "Cash flow focus · $50,000 strict budget · Poconos · 3+ bedrooms",
+  },
+  {
+    id: "C-91",
+    name: "Alex R.",
+    main_focus: "cash_flow",
+    budget: 2000000,
+    summary: "Cash flow focus · $2,000,000 flexible budget · Smokies, Florida · 1+ bedrooms",
   },
 ];
 
@@ -340,5 +364,77 @@ export const clientDetails: Record<string, ClientDetail> = {
         created_at: "2026-09-20",
       },
     ],
+  },
+  "C-12": {
+    id: "C-12",
+    name: "Ben A.",
+    main_focus: "cash_flow",
+    budget: 350000,
+    budget_range: "$300K-$400K",
+    budget_flexibility: "flexible",
+    down_payment_pct: 0.1,
+    cohost_fee_pct: 0,
+    market_preferences: [],
+    avoid_markets: [],
+    setting_rank: {
+      beach_coastal: 2,
+      lake_mountain: 1,
+      urban_hybrid: 3,
+    },
+    renovation_appetite: "medium",
+    wow_factors: [],
+    wants_turnkey: false,
+    min_bedrooms: 4,
+    notes: "New client, onboarding call done, no deals sent yet.",
+    onboarded_at: "2026-11-10",
+    feedback: [],
+  },
+  "C-90": {
+    id: "C-90",
+    name: "Chris D.",
+    main_focus: "cash_flow",
+    budget: 50000,
+    budget_range: "$40K-$50K",
+    budget_flexibility: "strict",
+    down_payment_pct: 0.2,
+    cohost_fee_pct: 0.12,
+    market_preferences: ["Poconos"],
+    avoid_markets: [],
+    setting_rank: {
+      beach_coastal: 2,
+      lake_mountain: 1,
+      urban_hybrid: 3,
+    },
+    renovation_appetite: "light",
+    wow_factors: [],
+    wants_turnkey: false,
+    min_bedrooms: 3,
+    notes: "Budget is well below what any current deal needs.",
+    onboarded_at: "2026-11-10",
+    feedback: [],
+  },
+  "C-91": {
+    id: "C-91",
+    name: "Alex R.",
+    main_focus: "cash_flow",
+    budget: 2000000,
+    budget_range: "$1.5M-$2M",
+    budget_flexibility: "flexible",
+    down_payment_pct: 0.2,
+    cohost_fee_pct: 0.12,
+    market_preferences: ["Smokies", "Florida"],
+    avoid_markets: [],
+    setting_rank: {
+      beach_coastal: 2,
+      lake_mountain: 1,
+      urban_hybrid: 3,
+    },
+    renovation_appetite: "light",
+    wow_factors: [],
+    wants_turnkey: false,
+    min_bedrooms: 1,
+    notes: "Large budget, open to most deals.",
+    onboarded_at: "2026-11-10",
+    feedback: [],
   },
 };
