@@ -151,7 +151,7 @@ the selected client. Build the whole UI with dummy data first (Tasks
 -   [x] Add TypeScript types in `lib/api/types.ts` that match the
     FastAPI response models (clients, client details, recommendations,
     excluded deals, feedback).
--   [ ] Add dummy data in `lib/mock/` that uses those types, so swapping
+-   [x] Add dummy data in `lib/mock/` that uses those types, so swapping
     to the real API later needs no component changes.
 -   [ ] Cover edge cases in the dummy data: a client with no ranked
     deals, no excluded deals, no feedback, and an "unsure where to buy"
