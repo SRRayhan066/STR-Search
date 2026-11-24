@@ -32,6 +32,43 @@ def api():
         conn.close()
 
 
+def test_list_clients(api):
+    response = api.get("/clients")
+    assert response.status_code == 200
+    clients = response.json()
+    assert clients
+    assert set(clients[0]) == {"id", "name", "main_focus", "budget", "summary"}
+    assert [c["id"] for c in clients] == sorted(c["id"] for c in clients)
+
+
+def test_client_detail_has_profile_and_feedback(api):
+    response = api.get("/clients/C-01")
+    assert response.status_code == 200
+    client = response.json()
+    assert client["id"] == "C-01"
+    assert set(client["setting_rank"]) == {"lake_mountain", "beach_coastal", "urban_hybrid"}
+    assert isinstance(client["feedback"], list)
+    dates = [f["created_at"] for f in client["feedback"]]
+    assert dates == sorted(dates, reverse=True)
+
+
+def test_client_detail_for_unknown_client(api):
+    assert api.get("/clients/C-NOPE").status_code == 404
+
+
+@pytest.mark.parametrize("method, path, model", [
+    ("get", "/health", "HealthOut"),
+    ("get", "/clients", "ClientSummary"),
+    ("get", "/clients/{client_id}", "ClientDetail"),
+    ("get", "/clients/{client_id}/recommendations", "Recommendations"),
+    ("post", "/feedback", "FeedbackOut"),
+])
+def test_every_route_documents_its_response_model(api, method, path, model):
+    responses = api.get("/openapi.json").json()["paths"][path][method]["responses"]
+    success = responses["201" if method == "post" else "200"]
+    assert model in str(success["content"]["application/json"]["schema"])
+
+
 def test_post_feedback_is_saved_and_shows_in_history(api):
     response = api.post("/feedback", json={
         "client_id": "C-01", "deal_id": "D-101", "reaction": "up", "comment": "  Love the lanai  ",

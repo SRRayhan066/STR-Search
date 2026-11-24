@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from app.db import get_conn
 from app.domain.recommend import recommend
+from app.schemas import ClientDetail, ClientSummary, Recommendations
 
 router = APIRouter()
 
@@ -23,7 +24,7 @@ def client_summary(client: dict) -> str:
     )
 
 
-@router.get("/clients")
+@router.get("/clients", response_model=list[ClientSummary])
 def list_clients(conn=Depends(get_conn)):
     clients = conn.execute("SELECT * FROM clients ORDER BY id").fetchall()
     return [
@@ -38,7 +39,7 @@ def list_clients(conn=Depends(get_conn)):
     ]
 
 
-@router.get("/clients/{client_id}")
+@router.get("/clients/{client_id}", response_model=ClientDetail)
 def get_client(client_id: str, conn=Depends(get_conn)):
     client = load_client(conn, client_id)
     client["feedback"] = conn.execute(
@@ -53,7 +54,7 @@ def get_client(client_id: str, conn=Depends(get_conn)):
     return client
 
 
-@router.get("/clients/{client_id}/recommendations")
+@router.get("/clients/{client_id}/recommendations", response_model=Recommendations)
 def get_recommendations(client_id: str, conn=Depends(get_conn)):
     client = load_client(conn, client_id)
     deals = conn.execute("SELECT * FROM deals ORDER BY id").fetchall()
