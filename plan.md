@@ -159,7 +159,7 @@ the selected client. Build the whole UI with dummy data first (Tasks
 
 ### Task 17: Build the layout
 
--   [ ] Replace the default metadata and page with the app shell.
+-   [x] Replace the default metadata and page with the app shell.
 -   [ ] Add the sticky header (STR Search / Deal Desk, rep indicator).
 -   [ ] Add the two-column layout: sidebar and main area, wrapping on
     small screens.

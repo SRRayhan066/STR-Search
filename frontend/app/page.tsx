@@ -1,5 +1,7 @@
-import React from "react";
-
-export default function page() {
-  return <div>page</div>;
+export default function Page() {
+  return (
+    <main className="flex flex-1 items-center justify-center p-6">
+      <p className="text-sm text-muted-foreground">Select a client to see their deals.</p>
+    </main>
+  );
 }
