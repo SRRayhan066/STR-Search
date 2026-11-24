@@ -115,6 +115,8 @@ complete it.
     the rule each one broke.
 -   [x] `POST /feedback` --- record a thumbs-up or thumbs-down with an
     optional comment.
+-   [x] Add Pydantic response models for every endpoint
+    (`app/schemas.py`).
 -   [ ] Add other endpoints if your design needs them.
 
 ### Task 13: Make feedback affect recommendations
@@ -146,7 +148,7 @@ the selected client. Build the whole UI with dummy data first (Tasks
 
 ### Task 16: Define types and dummy data
 
--   [ ] Add TypeScript types in `lib/api/types.ts` that match the
+-   [x] Add TypeScript types in `lib/api/types.ts` that match the
     FastAPI response models (clients, client details, recommendations,
     excluded deals, feedback).
 -   [ ] Add dummy data in `lib/mock/` that uses those types, so swapping
