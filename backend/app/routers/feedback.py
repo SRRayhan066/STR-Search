@@ -1,29 +1,12 @@
-from typing import Literal
-
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, field_validator
 
 from app.db import get_conn
+from app.schemas import FeedbackIn, FeedbackOut
 
 router = APIRouter()
 
 
-class FeedbackIn(BaseModel):
-    client_id: str
-    deal_id: str
-    reaction: Literal["up", "down"]
-    comment: str | None = None
-
-    @field_validator("comment")
-    @classmethod
-    def blank_comment_is_none(cls, comment: str | None) -> str | None:
-        if comment is None:
-            return None
-        comment = comment.strip()
-        return comment or None
-
-
-@router.post("/feedback", status_code=201)
+@router.post("/feedback", status_code=201, response_model=FeedbackOut)
 def create_feedback(feedback: FeedbackIn, conn=Depends(get_conn)):
     if conn.execute("SELECT 1 FROM clients WHERE id = %s", (feedback.client_id,)).fetchone() is None:
         raise HTTPException(status_code=404, detail="Client not found")
