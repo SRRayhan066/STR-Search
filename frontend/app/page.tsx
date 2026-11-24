@@ -1,7 +1,7 @@
 export default function Page() {
   return (
-    <main className="flex flex-1 items-center justify-center p-6">
-      <p className="text-sm text-muted-foreground">Select a client to see their deals.</p>
-    </main>
+    <p className="py-24 text-center text-sm text-muted-foreground">
+      Select a client to see their deals.
+    </p>
   );
 }
