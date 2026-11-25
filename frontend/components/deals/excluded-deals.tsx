@@ -2,6 +2,7 @@ import { Fragment } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Separator } from "@/components/ui/separator";
 import type { ExcludedDeal, HardRule } from "@/lib/api/types";
 import { formatMoney, formatPercent, ruleLabels } from "@/lib/format";
@@ -23,7 +24,24 @@ const ruleBadgeStyles: Record<HardRule, string> = {
   returns: "bg-destructive/10 text-destructive",
 };
 
+const footnote =
+  "Hard rules are checked before ranking and never change with feedback or inferred signals.";
+
 export function ExcludedDeals({ deals }: { deals: ExcludedDeal[] }) {
+  if (deals.length === 0) {
+    return (
+      <div className="flex flex-col gap-3">
+        <Empty className="border bg-background">
+          <EmptyHeader>
+            <EmptyTitle>Every deal passes this client&apos;s hard rules</EmptyTitle>
+            <EmptyDescription>All deals are ranked on the Recommended tab.</EmptyDescription>
+          </EmptyHeader>
+        </Empty>
+        <p className="text-xs/normal text-muted-foreground">{footnote}</p>
+      </div>
+    );
+  }
+
   const summary = rules
     .map((rule) => ({
       rule,
@@ -40,7 +58,7 @@ export function ExcludedDeals({ deals }: { deals: ExcludedDeal[] }) {
               variant="outline"
               className="h-auto gap-1.5 rounded-md bg-background px-2.5 py-1 text-[12.5px] font-normal"
             >
-              <span className={cn("size-1.75 rounded-[2px]", ruleDotStyles[rule])} aria-hidden />
+              <span className={cn("size-1.75 rounded-xs", ruleDotStyles[rule])} aria-hidden />
               {ruleLabels[rule]}
               <span className="font-semibold tabular-nums">{count}</span>
             </Badge>
@@ -57,9 +75,7 @@ export function ExcludedDeals({ deals }: { deals: ExcludedDeal[] }) {
         ))}
       </Card>
 
-      <p className="text-xs/normal text-muted-foreground">
-        Hard rules are checked before ranking and never change with feedback or inferred signals.
-      </p>
+      <p className="text-xs/normal text-muted-foreground">{footnote}</p>
     </div>
   );
 }

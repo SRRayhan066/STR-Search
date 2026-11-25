@@ -1,3 +1,4 @@
+import { FeedbackHistory } from "@/components/clients/feedback-history";
 import { ExcludedDeals } from "@/components/deals/excluded-deals";
 import { RecommendedDeals } from "@/components/deals/recommended-deals";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
@@ -39,7 +40,9 @@ export function ClientTabs({
       <TabsContent value="excluded">
         <ExcludedDeals deals={recommendations.excluded} />
       </TabsContent>
-      <TabsContent value="feedback" />
+      <TabsContent value="feedback">
+        <FeedbackHistory feedback={client.feedback} recommendations={recommendations} />
+      </TabsContent>
       <TabsContent value="insights">
         <Empty className="border bg-background">
           <EmptyHeader>
