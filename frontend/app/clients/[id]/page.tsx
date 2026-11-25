@@ -2,8 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
-import { Skeleton } from "@/components/ui/skeleton";
-import { getClient } from "@/lib/mock";
+import {
+  ClientProfileCard,
+  ClientProfileCardSkeleton,
+} from "@/components/clients/client-profile-card";
+import { getClient, getRecommendations } from "@/lib/mock";
 
 export async function generateMetadata({
   params,
@@ -15,7 +18,7 @@ export async function generateMetadata({
 
 export default function Page({ params }: PageProps<"/clients/[id]">) {
   return (
-    <Suspense fallback={<ClientSkeleton />}>
+    <Suspense fallback={<ClientProfileCardSkeleton />}>
       <ClientView params={params} />
     </Suspense>
   );
@@ -23,25 +26,11 @@ export default function Page({ params }: PageProps<"/clients/[id]">) {
 
 async function ClientView({ params }: Pick<PageProps<"/clients/[id]">, "params">) {
   const { id } = await params;
-  const client = await getClient(id);
+  const [client, recommendations] = await Promise.all([getClient(id), getRecommendations(id)]);
 
-  if (!client) {
+  if (!client || !recommendations) {
     notFound();
   }
 
-  return (
-    <div className="flex items-baseline gap-2.5">
-      <h1 className="text-2xl font-semibold tracking-tight">{client.name}</h1>
-      <span className="font-mono text-xs text-muted-foreground">{client.id}</span>
-    </div>
-  );
-}
-
-function ClientSkeleton() {
-  return (
-    <div className="flex items-baseline gap-2.5">
-      <Skeleton className="h-8 w-48" />
-      <Skeleton className="h-4 w-10" />
-    </div>
-  );
+  return <ClientProfileCard client={client} recommendations={recommendations} />;
 }

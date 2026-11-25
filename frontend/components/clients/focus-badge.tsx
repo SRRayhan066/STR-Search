@@ -10,9 +10,18 @@ const focusStyles: Record<MainFocus, string> = {
   lifestyle: "border-focus-lifestyle/25 bg-focus-lifestyle/10 text-focus-lifestyle",
 };
 
-export function FocusBadge({ focus, className }: { focus: MainFocus; className?: string }) {
+export function FocusBadge({
+  focus,
+  prefix,
+  className,
+}: {
+  focus: MainFocus;
+  prefix?: string;
+  className?: string;
+}) {
   return (
     <Badge variant="outline" className={cn("rounded-sm", focusStyles[focus], className)}>
+      {prefix}
       {focusLabels[focus]}
     </Badge>
   );
