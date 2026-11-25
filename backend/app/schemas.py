@@ -117,6 +117,14 @@ class DealBreakdown(BaseModel):
     cohost_fee: MoneyScenarios
 
 
+class ScoreFactor(BaseModel):
+    """One part of a deal's fit score. A deal's factor points add up to its score."""
+    label: str
+    points: float
+    kind: Literal["money", "preference", "feedback"]
+    focus: bool
+
+
 class RecommendedDeal(BaseModel):
     rank: int
     deal_id: str
@@ -139,6 +147,7 @@ class RecommendedDeal(BaseModel):
     analyst_notes: str | None
     comps: list[Comp]
     score: float
+    score_factors: list[ScoreFactor]
     feedback_points: int
     explanation: list[str]
 

@@ -101,6 +101,38 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 89.7,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 59.7,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Poconos)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Client liked this deal",
+            points: 10,
+            kind: "feedback",
+            focus: false,
+          },
+          {
+            label: "Reactions to other Poconos deals",
+            points: -10,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 16.9% (best option: 19.8%)",
@@ -211,6 +243,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 88.7,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 48.7,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Blue Ridge)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Client liked this deal",
+            points: 10,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: 10,
         explanation: [
           "Mid CoC 13.8% (best option: 19.8%)",
@@ -327,6 +385,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 79.7,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 54.7,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Poconos)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Reactions to other Poconos deals",
+            points: -5,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -5,
         explanation: [
           "Mid CoC 15.5% (best option: 19.8%)",
@@ -432,6 +516,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 73.3,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 48.3,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Poconos)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Reactions to other Poconos deals",
+            points: -5,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -5,
         explanation: [
           "Mid CoC 13.7% (best option: 19.8%)",
@@ -551,6 +661,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 70,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 70,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Poconos)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Client passed on this deal",
+            points: -30,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -30,
         explanation: [
           "Mid CoC 19.8%, the best of 11 options",
@@ -662,6 +798,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 60.9,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 35.9,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Poconos)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Reactions to other Poconos deals",
+            points: -5,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -5,
         explanation: [
           "Mid CoC 10.2% (best option: 19.8%)",
@@ -767,6 +929,26 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 58,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 36,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Bradenton)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 10.2% (best option: 19.8%)",
@@ -877,6 +1059,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 52.6,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 27.6,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Poconos)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Reactions to other Poconos deals",
+            points: -5,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -5,
         explanation: [
           "Mid CoC 7.8% (best option: 19.8%)",
@@ -996,6 +1204,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 33.5,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 33.5,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Poconos)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Client passed on this deal",
+            points: -30,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -30,
         explanation: [
           "Mid CoC 9.5% (best option: 19.8%)",
@@ -1109,6 +1343,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 28.3,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 28.3,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 8.0% (best option: 19.8%)",
@@ -1214,6 +1456,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 23.8,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 31.8,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Clearwater Area)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Client passed on this deal",
+            points: -30,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -30,
         explanation: [
           "Mid CoC 9.0% (best option: 19.8%)",
@@ -1608,6 +1876,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 77.8,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 62.8,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $77,500, 40% of cash needed",
@@ -1713,6 +1995,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 73.5,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 66.5,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $93,800, 42% of cash needed",
@@ -1816,6 +2112,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 72.5,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 57.5,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $68,700, 37% of cash needed",
@@ -1917,6 +2227,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 71.9,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 56.9,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $75,900, 36% of cash needed",
@@ -2024,6 +2348,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 70.6,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 55.6,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $71,200, 35% of cash needed",
@@ -2137,6 +2475,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 68.1,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 53.1,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $67,000, 34% of cash needed",
@@ -2240,6 +2592,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 66.9,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 51.9,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $59,100, 33% of cash needed",
@@ -2349,6 +2715,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 66.9,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 51.9,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $53,800, 33% of cash needed",
@@ -2466,6 +2846,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 65.1,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 50.1,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $74,200, 32% of cash needed",
@@ -2573,6 +2967,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 64.2,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 49.2,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $73,000, 31% of cash needed",
@@ -2680,6 +3088,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 64.1,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 64.1,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $142,500, 41% of cash needed",
@@ -2797,6 +3213,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 63.5,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 48.5,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $61,400, 31% of cash needed",
@@ -2900,6 +3330,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 58.8,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 51.8,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $67,500, 33% of cash needed",
@@ -3009,6 +3453,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 50,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 70,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Client passed on this deal",
+            points: -30,
+            kind: "feedback",
+            focus: false,
+          },
+          {
+            label: "Reactions to other Smoky Mountains deals",
+            points: -5,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -35,
         explanation: [
           "Year-1 tax savings $95,600, 45% of cash needed",
@@ -3112,6 +3582,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 48.2,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 41.2,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $85,900, 26% of cash needed",
@@ -3225,6 +3709,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 46.5,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 39.5,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $87,200, 25% of cash needed",
@@ -3336,6 +3834,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 45.8,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 38.8,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $81,100, 25% of cash needed",
@@ -3433,6 +3945,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 45,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 65,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Client passed on this deal",
+            points: -30,
+            kind: "feedback",
+            focus: false,
+          },
+          {
+            label: "Reactions to other Smoky Mountains deals",
+            points: -5,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -35,
         explanation: [
           "Year-1 tax savings $93,400, 41% of cash needed",
@@ -3546,6 +4084,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 44.9,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 44.9,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $71,800, 29% of cash needed",
@@ -3663,6 +4209,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 42.3,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 42.3,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $84,500, 27% of cash needed",
@@ -3780,6 +4334,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 38.4,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 38.4,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Year-1 tax savings $68,700, 25% of cash needed",
@@ -3883,6 +4445,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 35.8,
+        score_factors: [
+          {
+            label: "Year-1 tax savings",
+            points: 60.8,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Client passed on this deal",
+            points: -30,
+            kind: "feedback",
+            focus: false,
+          },
+          {
+            label: "Reactions to other Catskills deals",
+            points: -10,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -40,
         explanation: [
           "Year-1 tax savings $83,100, 39% of cash needed",
@@ -4170,6 +4758,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 70,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 70,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 23.6%, the best of 14 options",
@@ -4273,6 +4869,26 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 65.2,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 35.2,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Bradenton)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Top setting (Beach / coastal)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 11.9% (best option: 23.6%)",
@@ -4377,6 +4993,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 61.2,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 61.2,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 20.6% (best option: 23.6%)",
@@ -4490,6 +5114,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 54.7,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 54.7,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 18.4% (best option: 23.6%)",
@@ -4599,6 +5231,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 54.5,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 47.5,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Second setting (Urban / hybrid)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 16.0% (best option: 23.6%)",
@@ -4704,6 +5350,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 52.5,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 32.5,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Clearwater Area)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Top setting (Beach / coastal)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Reactions to other Clearwater Area deals",
+            points: -10,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -10,
         explanation: [
           "Mid CoC 11.0% (best option: 23.6%)",
@@ -4807,6 +5479,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 49.7,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 29.7,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Clearwater Area)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Top setting (Beach / coastal)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Reactions to other Clearwater Area deals",
+            points: -10,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -10,
         explanation: [
           "Mid CoC 10.0% (best option: 23.6%)",
@@ -4912,6 +5610,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 47.5,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 47.5,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 16.0% (best option: 23.6%)",
@@ -5023,6 +5729,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 43.4,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 26.4,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (San Antonio)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Second setting (Urban / hybrid)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Reactions to other San Antonio deals",
+            points: -5,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -5,
         explanation: [
           "Mid CoC 8.9% (best option: 23.6%)",
@@ -5142,6 +5874,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 40.1,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 23.1,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (San Antonio)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Second setting (Urban / hybrid)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Reactions to other San Antonio deals",
+            points: -5,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -5,
         explanation: [
           "Mid CoC 7.8% (best option: 23.6%)",
@@ -5253,6 +6011,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 35.3,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 35.3,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 11.9% (best option: 23.6%)",
@@ -5370,6 +6136,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 31.8,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 31.8,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 10.7% (best option: 23.6%)",
@@ -5479,6 +6253,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 26.6,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 26.6,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 8.9% (best option: 23.6%)",
@@ -5590,6 +6372,38 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 15,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 25,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Clearwater Area)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Top setting (Beach / coastal)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Client passed on this deal",
+            points: -30,
+            kind: "feedback",
+            focus: false,
+          },
+          {
+            label: "Reactions to other Clearwater Area deals",
+            points: -10,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -40,
         explanation: [
           "Mid CoC 8.4% (best option: 23.6%)",
@@ -5949,6 +6763,32 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 95,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 70,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Scottsdale)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Top setting (Urban / hybrid)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Reactions to other Scottsdale deals",
+            points: -5,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -5,
         explanation: [
           "Scottsdale homes expected to grow 5.5% a year",
@@ -6064,6 +6904,26 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 85.6,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 63.6,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Bradenton)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Bradenton homes expected to grow 5.0% a year",
@@ -6168,6 +7028,26 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 85.6,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 63.6,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Bradenton)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Bradenton homes expected to grow 5.0% a year",
@@ -6266,6 +7146,26 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 85.6,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 63.6,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Clearwater Area)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Clearwater Area homes expected to grow 5.0% a year",
@@ -6378,6 +7278,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 72.3,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 57.3,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Urban / hybrid)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "San Antonio homes expected to grow 4.5% a year",
@@ -6495,6 +7409,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 72.3,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 57.3,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Urban / hybrid)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "San Antonio homes expected to grow 4.5% a year",
@@ -6612,6 +7540,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 65.9,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 50.9,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Urban / hybrid)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Columbus homes expected to grow 4.0% a year",
@@ -6721,6 +7663,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 60.5,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 60.5,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Smoky Mountains homes expected to grow 4.8% a year",
@@ -6818,6 +7768,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 60.5,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 60.5,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Smoky Mountains homes expected to grow 4.8% a year",
@@ -6923,6 +7881,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 57.3,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 57.3,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Blue Ridge homes expected to grow 4.5% a year",
@@ -7036,6 +8002,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 54.1,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 54.1,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Poconos homes expected to grow 4.2% a year",
@@ -7153,6 +8127,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 54.1,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 54.1,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Poconos homes expected to grow 4.2% a year",
@@ -7254,6 +8236,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 54.1,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 54.1,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Catskills homes expected to grow 4.2% a year",
@@ -7371,6 +8361,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 54.1,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 54.1,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Poconos homes expected to grow 4.2% a year",
@@ -7474,6 +8472,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 54.1,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 54.1,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Poconos homes expected to grow 4.2% a year",
@@ -7581,6 +8587,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 54.1,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 54.1,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Poconos homes expected to grow 4.2% a year",
@@ -7692,6 +8706,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 54.1,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 54.1,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Broken Bow homes expected to grow 4.2% a year",
@@ -7795,6 +8817,38 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 52,
+        score_factors: [
+          {
+            label: "Expected price growth",
+            points: 70,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Saint Augustine)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Client passed on this deal",
+            points: -30,
+            kind: "feedback",
+            focus: false,
+          },
+          {
+            label: "Reactions to other Saint Augustine deals",
+            points: -10,
+            kind: "feedback",
+            focus: false,
+          },
+        ],
         feedback_points: -40,
         explanation: [
           "Saint Augustine homes expected to grow 5.5% a year",
@@ -8100,6 +9154,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 30,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 30,
+            kind: "money",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Earns $40,275 a year even in the low case",
@@ -8213,6 +9275,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 27.8,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 27.8,
+            kind: "money",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Earns $33,794 a year even in the low case",
@@ -8316,6 +9386,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 24.2,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 24.2,
+            kind: "money",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Earns $27,259 a year even in the low case",
@@ -8425,6 +9503,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 20.1,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 20.1,
+            kind: "money",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Earns $25,209 a year even in the low case",
@@ -8542,6 +9628,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 17.8,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 17.8,
+            kind: "money",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Earns $24,079 a year even in the low case",
@@ -8651,6 +9745,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 17,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 17,
+            kind: "money",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Earns $17,396 a year even in the low case",
@@ -8748,6 +9850,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 15.3,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 15.3,
+            kind: "money",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Earns $16,399 a year even in the low case",
@@ -8855,6 +9965,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 11.1,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 11.1,
+            kind: "money",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Earns $13,646 a year even in the low case",
@@ -8960,6 +10078,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 9.6,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 9.6,
+            kind: "money",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Earns $7,760 a year even in the low case",
@@ -9342,6 +10468,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 85,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 70,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 29.9%, the best of 23 options",
@@ -9445,6 +10585,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 79.3,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 64.3,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 27.5% (best option: 29.9%)",
@@ -9558,6 +10712,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 73.1,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 58.1,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 24.9% (best option: 29.9%)",
@@ -9665,6 +10833,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 69.6,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 54.6,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 23.4% (best option: 29.9%)",
@@ -9768,6 +10950,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 65,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 50,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 21.4% (best option: 29.9%)",
@@ -9877,6 +11073,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 56.8,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 56.8,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 24.3% (best option: 29.9%)",
@@ -9987,6 +11191,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 56.7,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 41.7,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 17.8% (best option: 29.9%)",
@@ -10104,6 +11322,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 50.4,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 35.4,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 15.2% (best option: 29.9%)",
@@ -10209,6 +11441,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 50.1,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 43.1,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 18.4% (best option: 29.9%)",
@@ -10318,6 +11564,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 49,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 34,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 14.5% (best option: 29.9%)",
@@ -10421,6 +11681,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 47.1,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 40.1,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 17.2% (best option: 29.9%)",
@@ -10530,6 +11804,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 46.8,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 31.8,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 13.6% (best option: 29.9%)",
@@ -10633,6 +11921,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 42.5,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 27.5,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 11.8% (best option: 29.9%)",
@@ -10734,6 +12036,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 40.4,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 33.4,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 14.3% (best option: 29.9%)",
@@ -10835,6 +12151,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 40.1,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 25.1,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 10.7% (best option: 29.9%)",
@@ -10932,6 +12262,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 38.7,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 23.7,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 10.2% (best option: 29.9%)",
@@ -11039,6 +12383,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 35.8,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 20.8,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 8.9% (best option: 29.9%)",
@@ -11150,6 +12508,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 34.4,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 27.4,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 11.7% (best option: 29.9%)",
@@ -11261,6 +12633,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 30.5,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 30.5,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 13.0% (best option: 29.9%)",
@@ -11378,6 +12758,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 26.8,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 26.8,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 11.5% (best option: 29.9%)",
@@ -11491,6 +12879,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 24.9,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 17.9,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 7.6% (best option: 29.9%)",
@@ -11598,6 +13000,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 24.6,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 24.6,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 10.5% (best option: 29.9%)",
@@ -11715,6 +13125,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 16.7,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 16.7,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 7.1% (best option: 29.9%)",
@@ -12386,6 +13804,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 85,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 70,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 19.8%, the best of 21 options",
@@ -12489,6 +13921,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 74.7,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 59.7,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 16.9% (best option: 19.8%)",
@@ -12602,6 +14048,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 69.7,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 54.7,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 15.5% (best option: 19.8%)",
@@ -12709,6 +14169,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 63.7,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 48.7,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 13.8% (best option: 19.8%)",
@@ -12812,6 +14286,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 63.3,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 48.3,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 13.7% (best option: 19.8%)",
@@ -12915,6 +14403,26 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 58,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 36,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Bradenton)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 10.2% (best option: 19.8%)",
@@ -13013,6 +14521,26 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 54.8,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 32.8,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Panama City Beach)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 9.3% (best option: 19.8%)",
@@ -13121,6 +14649,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 54.1,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 39.1,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 11.1% (best option: 19.8%)",
@@ -13222,6 +14764,26 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 53.8,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 31.8,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Clearwater Area)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 9.0% (best option: 19.8%)",
@@ -13328,6 +14890,26 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 53.8,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 31.8,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Clearwater Area)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 9.0% (best option: 19.8%)",
@@ -13438,6 +15020,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 50.9,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 35.9,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 10.2% (best option: 19.8%)",
@@ -13549,6 +15145,26 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 49.4,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 27.4,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Preferred market (Clearwater Area)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+          {
+            label: "Second setting (Beach / coastal)",
+            points: 7,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 7.8% (best option: 19.8%)",
@@ -13667,6 +15283,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 48.5,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 33.5,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 9.5% (best option: 19.8%)",
@@ -13772,6 +15402,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 48.5,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 33.5,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 9.5% (best option: 19.8%)",
@@ -13881,6 +15525,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 43.6,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 43.6,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 12.4% (best option: 19.8%)",
@@ -13990,6 +15642,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 42.6,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 27.6,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 7.8% (best option: 19.8%)",
@@ -14087,6 +15753,20 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 40.2,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 25.2,
+            kind: "money",
+            focus: true,
+          },
+          {
+            label: "Top setting (Lake / mountain)",
+            points: 15,
+            kind: "preference",
+            focus: false,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 7.1% (best option: 19.8%)",
@@ -14198,6 +15878,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 28.3,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 28.3,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 8.0% (best option: 19.8%)",
@@ -14295,6 +15983,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 28,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 28,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 7.9% (best option: 19.8%)",
@@ -14400,6 +16096,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 25.5,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 25.5,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 7.2% (best option: 19.8%)",
@@ -14517,6 +16221,14 @@ export const recommendations: Record<string, Recommendations> = {
           },
         ],
         score: 25.2,
+        score_factors: [
+          {
+            label: "Mid cash-on-cash return",
+            points: 25.2,
+            kind: "money",
+            focus: true,
+          },
+        ],
         feedback_points: 0,
         explanation: [
           "Mid CoC 7.1% (best option: 19.8%)",

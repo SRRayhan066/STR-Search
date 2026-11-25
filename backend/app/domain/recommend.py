@@ -63,6 +63,7 @@ def recommended_view(rank: int, item: dict) -> dict:
         "analyst_notes": deal.get("analyst_notes") or None,
         "comps": deal.get("comps") or [],
         "score": round(item["score"], 1),
+        "score_factors": [{**factor, "points": round(factor["points"], 1)} for factor in item["factors"]],
         "feedback_points": item["feedback"]["points"],
         "explanation": item["explanation"],
     }

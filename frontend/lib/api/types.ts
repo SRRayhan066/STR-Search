@@ -108,6 +108,14 @@ export interface DealBreakdown {
   cohost_fee: MoneyScenarios;
 }
 
+/** One part of a deal's fit score. A deal's factor points add up to its score. */
+export interface ScoreFactor {
+  label: string;
+  points: number;
+  kind: "money" | "preference" | "feedback";
+  focus: boolean;
+}
+
 export interface RecommendedDeal {
   rank: number;
   deal_id: string;
@@ -130,6 +138,7 @@ export interface RecommendedDeal {
   analyst_notes: string | null;
   comps: Comp[];
   score: number;
+  score_factors: ScoreFactor[];
   /** Score points added or removed by the client's own reactions. */
   feedback_points: number;
   explanation: string[];

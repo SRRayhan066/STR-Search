@@ -191,12 +191,12 @@ the selected client. Build the whole UI with dummy data first (Tasks
 - [x] Add tabs: Recommended, Excluded, Feedback, and Insights (Insights
       is a placeholder until Phase 4) with counts.
 - [x] Show ranked deal cards: rank, title, ID, badges, and fit score.
-- [ ] Show client-specific cash needed against the budget.
-- [ ] Show low, mid, and high CoC with cash flow.
-- [ ] Show the explanation and ranking factor chips.
-- [ ] Add the expandable detail: cash needed breakdown, yearly cash
+- [x] Show client-specific cash needed against the budget.
+- [x] Show low, mid, and high CoC with cash flow.
+- [x] Show the explanation and ranking factor chips.
+- [x] Add the expandable detail: cash needed breakdown, yearly cash
       flow table, and analyst notes.
-- [ ] Add "Show more" and the "No deals pass every hard rule" state.
+- [x] Add "Show more" and the "No deals pass every hard rule" state.
 
 ### Task 21: Build the Excluded and Feedback tabs
 

@@ -33,7 +33,7 @@ export function ClientTabs({
         ))}
       </TabsList>
       <TabsContent value="recommended">
-        <RecommendedDeals deals={recommendations.recommended} feedback={client.feedback} />
+        <RecommendedDeals deals={recommendations.recommended} client={client} />
       </TabsContent>
       <TabsContent value="excluded" />
       <TabsContent value="feedback" />
