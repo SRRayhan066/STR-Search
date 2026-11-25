@@ -219,9 +219,9 @@ the selected client. Build the whole UI with dummy data first (Tasks
 - [x] Replace dummy data with `GET /clients`, `GET /clients/{id}`, and
       `GET /clients/{id}/recommendations`.
 - [x] Add loading skeletons (Suspense) and error states.
-- [ ] Submit feedback with `POST /feedback`.
-- [ ] Refresh recommendations after feedback is submitted.
-- [ ] Run `npm run lint` and `npx tsc --noEmit` and fix all errors.
+- [x] Submit feedback with `POST /feedback`.
+- [x] Refresh recommendations after feedback is submitted.
+- [x] Run `npm run lint` and `npx tsc --noEmit` and fix all errors.
 - [ ] Test the full flow by hand against the running backend.
 
 ## Phase 4 --- AI Features and Improved Recommendations (Part B)
