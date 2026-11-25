@@ -200,8 +200,8 @@ the selected client. Build the whole UI with dummy data first (Tasks
 
 ### Task 21: Build the Excluded and Feedback tabs
 
-- [ ] Show the per-rule summary of excluded deals.
-- [ ] Show each excluded deal with the exact rule(s) it broke.
+- [x] Show the per-rule summary of excluded deals.
+- [x] Show each excluded deal with the exact rule(s) it broke.
 - [ ] Show the "Every deal passes" state.
 - [ ] Show the feedback history: reaction, deal, comment, and date.
 - [ ] Show the "No feedback yet" state.

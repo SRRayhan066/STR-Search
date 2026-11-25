@@ -152,12 +152,22 @@ class RecommendedDeal(BaseModel):
     explanation: list[str]
 
 
+class BrokenRule(BaseModel):
+    rule: Literal["budget", "market", "bedrooms", "returns"]
+    detail: str
+
+
 class ExcludedDeal(BaseModel):
     deal_id: str
     city: str
     state: str
     market: str | None
+    purchase_price: float
+    bedrooms: int | None
+    cash_needed: int
+    coc_low: float
     reasons: list[str]
+    rules: list[BrokenRule]
 
 
 class Recommendations(BaseModel):

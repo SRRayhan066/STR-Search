@@ -144,13 +144,26 @@ export interface RecommendedDeal {
   explanation: string[];
 }
 
+export type HardRule = "budget" | "market" | "bedrooms" | "returns";
+
+export interface BrokenRule {
+  rule: HardRule;
+  detail: string;
+}
+
 export interface ExcludedDeal {
   deal_id: string;
   city: string;
   state: string;
   market: string | null;
+  purchase_price: number;
+  bedrooms: number | null;
+  cash_needed: number;
+  /** Low-case cash-on-cash return as a fraction. */
+  coc_low: number;
   /** One sentence per hard rule the deal broke. */
   reasons: string[];
+  rules: BrokenRule[];
 }
 
 /** GET /clients/{id}/recommendations: ranked deals plus the deals that broke a hard rule. */
