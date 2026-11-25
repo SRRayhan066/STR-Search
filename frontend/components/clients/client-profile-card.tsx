@@ -11,10 +11,9 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { ClientDetail, Recommendations, Setting } from "@/lib/api/types";
+import { budgetLimit } from "@/lib/budget";
 import { formatMoney, formatPercent, settingLabels } from "@/lib/format";
 import { cn } from "@/lib/utils";
-
-const FLEXIBLE_BUDGET_STRETCH = 1.1;
 
 export function ClientProfileCard({
   client,
@@ -38,7 +37,7 @@ export function ClientProfileCard({
       value: formatMoney(client.budget),
       sub:
         client.budget_flexibility === "flexible"
-          ? `Flexible · up to ${formatMoney(client.budget * FLEXIBLE_BUDGET_STRETCH)}`
+          ? `Flexible · up to ${formatMoney(budgetLimit(client))}`
           : "Strict",
     },
     {

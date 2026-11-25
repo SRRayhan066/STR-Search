@@ -6,6 +6,7 @@ import {
   ClientProfileCard,
   ClientProfileCardSkeleton,
 } from "@/components/clients/client-profile-card";
+import { ClientTabs, ClientTabsSkeleton } from "@/components/clients/client-tabs";
 import { getClient, getRecommendations } from "@/lib/mock";
 
 export async function generateMetadata({
@@ -18,7 +19,14 @@ export async function generateMetadata({
 
 export default function Page({ params }: PageProps<"/clients/[id]">) {
   return (
-    <Suspense fallback={<ClientProfileCardSkeleton />}>
+    <Suspense
+      fallback={
+        <>
+          <ClientProfileCardSkeleton />
+          <ClientTabsSkeleton />
+        </>
+      }
+    >
       <ClientView params={params} />
     </Suspense>
   );
@@ -32,5 +40,10 @@ async function ClientView({ params }: Pick<PageProps<"/clients/[id]">, "params">
     notFound();
   }
 
-  return <ClientProfileCard client={client} recommendations={recommendations} />;
+  return (
+    <>
+      <ClientProfileCard client={client} recommendations={recommendations} />
+      <ClientTabs client={client} recommendations={recommendations} />
+    </>
+  );
 }

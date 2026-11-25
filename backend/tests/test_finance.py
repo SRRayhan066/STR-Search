@@ -43,3 +43,21 @@ def test_deal_numbers_with_database_values():
     assert result["cash_needed"] == approx(304595)
     assert result["cash_flow"]["mid"] == approx(27414.98, abs=0.01)
     assert result["coc"]["low"] < result["coc"]["mid"] < result["coc"]["high"]
+
+
+def test_deal_numbers_breakdown_adds_up():
+    deal = {
+        "purchase_price": 836500, "interest_rate": 0.0675, "closing_cost_pct": 0.03, "annual_opex": 65700,
+        "setup_items": [{"item": "Paint", "cost": 10000}, {"item": "Furniture", "cost": 62000}, {"item": "Design", "cost": 30000}],
+        "revenue": {"low": 150000, "mid": 165000, "high": 180000},
+    }
+    result = deal_numbers(deal, {"down_payment_pct": 0.2, "cohost_fee_pct": 0.12})
+
+    assert result["down_payment"] == approx(167300)
+    assert result["closing_costs"] == approx(25095)
+    assert result["setup_with_buffer"] == approx(112200)
+    assert result["loan"] == approx(669200)
+    assert result["down_payment"] + result["closing_costs"] + result["setup_with_buffer"] == approx(result["cash_needed"])
+    for case in ("low", "mid", "high"):
+        expected = result["revenue"][case] - 65700 - result["cohost_fee"][case] - result["debt_service"]
+        assert result["cash_flow"][case] == approx(expected)
