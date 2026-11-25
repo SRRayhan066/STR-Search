@@ -119,6 +119,7 @@ def test_recommendations_shape(api):
     assert [r["rank"] for r in body["recommended"]] == list(range(1, len(body["recommended"]) + 1))
     assert all(r["explanation"] for r in body["recommended"])
     assert all(e["reasons"] for e in body["excluded"])
+    assert all([r["detail"] for r in e["rules"]] == e["reasons"] for e in body["excluded"])
 
 
 def test_recommended_deal_breakdown_matches_totals(api):

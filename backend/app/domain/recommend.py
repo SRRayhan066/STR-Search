@@ -3,7 +3,7 @@ from app.domain.feedback import feedback_adjustment, latest_reactions, market_ta
 from app.domain.finance import deal_numbers
 from app.domain.markets import find_market
 from app.domain.ranking import rank_deals
-from app.domain.rules import broken_rules
+from app.domain.rules import rule_checks
 
 
 def recommend(client: dict, deals: list[dict], markets: list[dict], feedback: list[dict] | None = None) -> dict:
@@ -16,10 +16,10 @@ def recommend(client: dict, deals: list[dict], markets: list[dict], feedback: li
     for deal in deals:
         numbers = deal_numbers(deal, client)
         market = find_market(deal["city"], markets)
-        reasons = broken_rules(deal, client, numbers, markets)
+        checks = rule_checks(deal, client, numbers, markets)
 
-        if reasons:
-            excluded.append({"deal": deal, "market": market, "reasons": reasons})
+        if checks:
+            excluded.append({"deal": deal, "numbers": numbers, "market": market, "checks": checks})
         else:
             candidates.append({
                 "deal": deal,
@@ -88,10 +88,16 @@ def breakdown_view(deal: dict, numbers: dict) -> dict:
 
 def excluded_view(item: dict) -> dict:
     deal = item["deal"]
+    numbers = item["numbers"]
     return {
         "deal_id": deal["id"],
         "city": deal["city"],
         "state": deal["state"],
         "market": item["market"]["name"] if item["market"] else None,
-        "reasons": item["reasons"],
+        "purchase_price": deal["purchase_price"],
+        "bedrooms": deal["bedrooms"],
+        "cash_needed": round(numbers["cash_needed"]),
+        "coc_low": round(numbers["coc"]["low"], 4),
+        "reasons": [check["detail"] for check in item["checks"]],
+        "rules": item["checks"],
     }
