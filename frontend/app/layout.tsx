@@ -4,6 +4,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ClientSidebar } from "@/components/clients/client-sidebar";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
 import "./globals.css";
@@ -34,22 +35,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-muted/50">
-        <TooltipProvider>
-          <SidebarProvider
-            className="flex-col [--header-height:calc(--spacing(14))]"
-            style={{ "--sidebar-width": "17.5rem" } as React.CSSProperties}
-          >
-            <SiteHeader />
-            <div className="flex flex-1">
-              <ClientSidebar />
-              <SidebarInset className="bg-transparent">
-                <div className="mx-auto flex w-full max-w-270 flex-col gap-5 px-4 pt-6 pb-16 sm:px-6 lg:px-8">
-                  {children}
-                </div>
-              </SidebarInset>
-            </div>
-          </SidebarProvider>
-        </TooltipProvider>
+        <Toaster>
+          <TooltipProvider>
+            <SidebarProvider
+              className="flex-col [--header-height:calc(--spacing(14))]"
+              style={{ "--sidebar-width": "17.5rem" } as React.CSSProperties}
+            >
+              <SiteHeader />
+              <div className="flex flex-1">
+                <ClientSidebar />
+                <SidebarInset className="bg-transparent">
+                  <div className="mx-auto flex w-full max-w-270 flex-col gap-5 px-4 pt-6 pb-16 sm:px-6 lg:px-8">
+                    {children}
+                  </div>
+                </SidebarInset>
+              </div>
+            </SidebarProvider>
+          </TooltipProvider>
+        </Toaster>
       </body>
     </html>
   );

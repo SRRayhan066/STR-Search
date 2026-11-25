@@ -1,6 +1,10 @@
+"use client";
+
 import { ThumbsDownIcon, ThumbsUpIcon } from "lucide-react";
 import { Fragment } from "react";
 
+import { useClientFeedback } from "@/components/clients/client-feedback";
+import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Separator } from "@/components/ui/separator";
@@ -15,7 +19,11 @@ export function FeedbackHistory({
   feedback: FeedbackItem[];
   recommendations: Recommendations;
 }) {
-  if (feedback.length === 0) {
+  const { saved } = useClientFeedback();
+  const savedIds = new Set(saved.map((item) => item.id));
+  const history = [...saved, ...feedback];
+
+  if (history.length === 0) {
     return (
       <Empty className="border bg-background">
         <EmptyHeader>
@@ -33,13 +41,14 @@ export function FeedbackHistory({
 
   return (
     <Card className="gap-0 py-0">
-      {feedback.map((item, index) => {
+      {history.map((item, index) => {
         const liked = item.reaction === "up";
+        const isNew = savedIds.has(item.id);
         const Icon = liked ? ThumbsUpIcon : ThumbsDownIcon;
         return (
           <Fragment key={item.id}>
             {index > 0 && <Separator className="bg-muted" />}
-            <div className="flex items-start gap-3.5 px-5 py-3.5">
+            <div className={cn("flex items-start gap-3.5 px-5 py-3.5", isNew && "bg-muted/50")}>
               <span
                 className={cn(
                   "grid size-7.5 shrink-0 place-items-center rounded-[7px]",
@@ -55,6 +64,9 @@ export function FeedbackHistory({
                   <span className="text-[12.5px] text-muted-foreground">
                     {places.get(item.deal_id) ?? "Earlier deal"}
                   </span>
+                  {isNew && (
+                    <Badge className="h-4 rounded-sm px-1.5 text-[10.5px] font-semibold">NEW</Badge>
+                  )}
                 </div>
                 <p
                   className={cn(

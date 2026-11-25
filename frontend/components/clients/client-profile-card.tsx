@@ -1,3 +1,4 @@
+import { FeedbackCount } from "@/components/clients/client-feedback";
 import { FocusBadge } from "@/components/clients/focus-badge";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -26,7 +27,7 @@ export function ClientProfileCard({
   const stats = [
     { label: "Ranked deals", value: recommendations.recommended.length },
     { label: "Excluded", value: recommendations.excluded.length },
-    { label: "Reactions", value: client.feedback.length },
+    { label: "Reactions", value: <FeedbackCount initial={client.feedback.length} /> },
   ];
   const settings = (Object.keys(client.setting_rank) as Setting[])
     .sort((a, b) => client.setting_rank[a] - client.setting_rank[b])

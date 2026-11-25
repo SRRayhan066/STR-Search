@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 
+import { ClientFeedbackProvider } from "@/components/clients/client-feedback";
 import {
   ClientProfileCard,
   ClientProfileCardSkeleton,
@@ -41,9 +42,9 @@ async function ClientView({ params }: Pick<PageProps<"/clients/[id]">, "params">
   }
 
   return (
-    <>
+    <ClientFeedbackProvider>
       <ClientProfileCard client={client} recommendations={recommendations} />
       <ClientTabs client={client} recommendations={recommendations} />
-    </>
+    </ClientFeedbackProvider>
   );
 }
