@@ -208,10 +208,10 @@ the selected client. Build the whole UI with dummy data first (Tasks
 
 ### Task 22: Build the feedback controls (UI only)
 
-- [ ] Add thumbs-up and thumbs-down controls on each deal card.
-- [ ] Add the optional comment field with Cancel and Save.
-- [ ] Show a toast after saving.
-- [ ] Handle it with local state for now.
+- [x] Add thumbs-up and thumbs-down controls on each deal card.
+- [x] Add the optional comment field with Cancel and Save.
+- [x] Show a toast after saving.
+- [x] Handle it with local state for now.
 
 ### Task 23: Integrate the backend APIs
 

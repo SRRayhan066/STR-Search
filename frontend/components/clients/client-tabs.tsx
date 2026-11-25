@@ -1,3 +1,4 @@
+import { FeedbackCount } from "@/components/clients/client-feedback";
 import { FeedbackHistory } from "@/components/clients/feedback-history";
 import { ExcludedDeals } from "@/components/deals/excluded-deals";
 import { RecommendedDeals } from "@/components/deals/recommended-deals";
@@ -16,7 +17,11 @@ export function ClientTabs({
   const tabs = [
     { value: "recommended", label: "Recommended", count: recommendations.recommended.length },
     { value: "excluded", label: "Excluded", count: recommendations.excluded.length },
-    { value: "feedback", label: "Feedback", count: client.feedback.length },
+    {
+      value: "feedback",
+      label: "Feedback",
+      count: <FeedbackCount initial={client.feedback.length} />,
+    },
     { value: "insights", label: "Insights" },
   ];
 

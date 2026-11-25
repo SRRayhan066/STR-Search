@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { useClientFeedback } from "@/components/clients/client-feedback";
 import { RecommendedDealCard } from "@/components/deals/recommended-deal-card";
 import { Button } from "@/components/ui/button";
 import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
@@ -17,6 +18,7 @@ export function RecommendedDeals({
   client: ClientDetail;
 }) {
   const [showAll, setShowAll] = useState(false);
+  const { saved } = useClientFeedback();
 
   if (deals.length === 0) {
     return (
@@ -30,7 +32,7 @@ export function RecommendedDeals({
   }
 
   const latestReaction = new Map<string, Reaction>();
-  for (const item of client.feedback) {
+  for (const item of [...saved, ...client.feedback]) {
     if (!latestReaction.has(item.deal_id)) {
       latestReaction.set(item.deal_id, item.reaction);
     }
