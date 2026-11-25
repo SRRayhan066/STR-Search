@@ -2,34 +2,27 @@
 
 import { createContext, type ReactNode, useContext, useState } from "react";
 
-import type { FeedbackItem, Reaction } from "@/lib/api/types";
-
-type NewFeedback = { deal_id: string; reaction: Reaction; comment: string };
-
 type ClientFeedbackContextValue = {
-  saved: FeedbackItem[];
-  addFeedback: (feedback: NewFeedback) => FeedbackItem;
+  newFeedbackIds: number[];
+  previousRanks: Record<string, number> | null;
+  recordChange: (previousOrder: string[], feedbackId?: number) => void;
 };
 
 const ClientFeedbackContext = createContext<ClientFeedbackContextValue | null>(null);
 
 export function ClientFeedbackProvider({ children }: { children: ReactNode }) {
-  const [saved, setSaved] = useState<FeedbackItem[]>([]);
+  const [newFeedbackIds, setNewFeedbackIds] = useState<number[]>([]);
+  const [previousRanks, setPreviousRanks] = useState<Record<string, number> | null>(null);
 
-  function addFeedback({ deal_id, reaction, comment }: NewFeedback): FeedbackItem {
-    const item: FeedbackItem = {
-      id: -(saved.length + 1),
-      deal_id,
-      reaction,
-      comment: comment.trim() || null,
-      created_at: new Date().toLocaleDateString("en-CA"),
-    };
-    setSaved((current) => [item, ...current]);
-    return item;
+  function recordChange(previousOrder: string[], feedbackId?: number) {
+    if (feedbackId !== undefined) {
+      setNewFeedbackIds((ids) => [feedbackId, ...ids]);
+    }
+    setPreviousRanks(Object.fromEntries(previousOrder.map((dealId, index) => [dealId, index + 1])));
   }
 
   return (
-    <ClientFeedbackContext.Provider value={{ saved, addFeedback }}>
+    <ClientFeedbackContext.Provider value={{ newFeedbackIds, previousRanks, recordChange }}>
       {children}
     </ClientFeedbackContext.Provider>
   );
@@ -41,9 +34,4 @@ export function useClientFeedback(): ClientFeedbackContextValue {
     throw new Error("useClientFeedback must be used inside ClientFeedbackProvider.");
   }
   return context;
-}
-
-export function FeedbackCount({ initial }: { initial: number }) {
-  const { saved } = useClientFeedback();
-  return <>{initial + saved.length}</>;
 }

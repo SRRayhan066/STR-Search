@@ -1,4 +1,3 @@
-import { FeedbackCount } from "@/components/clients/client-feedback";
 import { FeedbackHistory } from "@/components/clients/feedback-history";
 import { ExcludedDeals } from "@/components/deals/excluded-deals";
 import { RecommendedDeals } from "@/components/deals/recommended-deals";
@@ -17,11 +16,7 @@ export function ClientTabs({
   const tabs = [
     { value: "recommended", label: "Recommended", count: recommendations.recommended.length },
     { value: "excluded", label: "Excluded", count: recommendations.excluded.length },
-    {
-      value: "feedback",
-      label: "Feedback",
-      count: <FeedbackCount initial={client.feedback.length} />,
-    },
+    { value: "feedback", label: "Feedback", count: client.feedback.length },
     { value: "insights", label: "Insights" },
   ];
 
@@ -46,7 +41,11 @@ export function ClientTabs({
         <ExcludedDeals deals={recommendations.excluded} />
       </TabsContent>
       <TabsContent value="feedback">
-        <FeedbackHistory feedback={client.feedback} recommendations={recommendations} />
+        <FeedbackHistory
+          clientId={client.id}
+          feedback={client.feedback}
+          recommendations={recommendations}
+        />
       </TabsContent>
       <TabsContent value="insights">
         <Empty className="border bg-background">

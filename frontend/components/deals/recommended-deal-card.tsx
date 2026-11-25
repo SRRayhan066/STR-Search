@@ -1,8 +1,12 @@
 "use client";
 
 import { ChevronDownIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react";
-import { type SubmitEvent, useId, useState } from "react";
+import { type SubmitEvent, useId, useState, useTransition } from "react";
 
+import {
+  clearReaction as clearReactionAction,
+  saveFeedback as saveFeedbackAction,
+} from "@/app/clients/[id]/actions";
 import { useClientFeedback } from "@/components/clients/client-feedback";
 import { DealCashNeeded } from "@/components/deals/deal-cash-needed";
 import { DealCashOnCash } from "@/components/deals/deal-cash-on-cash";
@@ -24,28 +28,38 @@ import {
 } from "@/components/ui/collapsible";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Separator } from "@/components/ui/separator";
+import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { ClientDetail, Reaction, RecommendedDeal } from "@/lib/api/types";
+import { describeMove } from "@/lib/feedback";
 import { formatMoney, settingLabels } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
 export function RecommendedDealCard({
   deal,
   client,
+  order,
   reaction,
+  rankChange,
 }: {
   deal: RecommendedDeal;
   client: ClientDetail;
+  order: string[];
   reaction?: Reaction;
+  rankChange: number;
 }) {
   const [mathOpen, setMathOpen] = useState(false);
   const [draftReaction, setDraftReaction] = useState<Reaction | null>(null);
   const [comment, setComment] = useState("");
+  const [saving, startSaving] = useTransition();
+  const [clearing, startClearing] = useTransition();
   const commentId = useId();
   const firstName = client.name.split(" ")[0];
-  const { addFeedback } = useClientFeedback();
+  const place = `${deal.city}, ${deal.state}`;
+  const { recordChange } = useClientFeedback();
+  const shownReaction = draftReaction ?? reaction ?? null;
 
   function selectReaction(next: Reaction | null) {
     setDraftReaction(next);
@@ -54,18 +68,64 @@ export function RecommendedDealCard({
     }
   }
 
+  function pressThumb(next: Reaction | null) {
+    if (draftReaction) {
+      selectReaction(next === null || next === reaction ? null : next);
+      return;
+    }
+    if (next === null) {
+      clearReaction();
+      return;
+    }
+    selectReaction(next);
+  }
+
+  function clearReaction() {
+    startClearing(async () => {
+      const result = await clearReactionAction({
+        clientId: client.id,
+        dealId: deal.deal_id,
+        previousOrder: order,
+      });
+      if (!result.ok) {
+        toast.add({ title: "Couldn't remove the reaction", description: result.error, type: "error" });
+        return;
+      }
+      recordChange(order);
+      toast.add({
+        title: "Reaction removed · recommendations refreshed",
+        description: describeMove(place, deal.rank, result.newRank, result.movedCount),
+        timeout: 5000,
+      });
+    });
+  }
+
   function saveFeedback(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!draftReaction) {
       return;
     }
-    addFeedback({ deal_id: deal.deal_id, reaction: draftReaction, comment });
-    toast.add({
-      title: "Feedback saved",
-      description: `${draftReaction === "up" ? "Thumbs up" : "Thumbs down"} on ${deal.deal_id} · ${deal.city}, ${deal.state}. It now shows on the Feedback tab.`,
-      timeout: 5000,
+    const reactionToSave = draftReaction;
+    startSaving(async () => {
+      const result = await saveFeedbackAction({
+        clientId: client.id,
+        dealId: deal.deal_id,
+        reaction: reactionToSave,
+        comment,
+        previousOrder: order,
+      });
+      if (!result.ok) {
+        toast.add({ title: "Couldn't save feedback", description: result.error, type: "error" });
+        return;
+      }
+      recordChange(order, result.feedbackId);
+      selectReaction(null);
+      toast.add({
+        title: "Feedback saved · recommendations refreshed",
+        description: describeMove(place, deal.rank, result.newRank, result.movedCount),
+        timeout: 5000,
+      });
     });
-    selectReaction(null);
   }
 
   const details = [
@@ -125,6 +185,19 @@ export function RecommendedDealCard({
                   Client passed
                 </Badge>
               )}
+              {rankChange !== 0 && (
+                <Badge
+                  className={cn(
+                    "rounded-sm font-mono text-[11.5px] font-semibold",
+                    rankChange > 0
+                      ? "bg-positive/10 text-positive"
+                      : "bg-destructive/10 text-destructive",
+                  )}
+                  aria-label={`${rankChange > 0 ? "Up" : "Down"} ${Math.abs(rankChange)} since the last feedback`}
+                >
+                  {rankChange > 0 ? `↑${rankChange}` : `↓${-rankChange}`}
+                </Badge>
+              )}
             </CardTitle>
             <CardDescription className="text-[13px]">
               {details.join(" · ")}
@@ -167,14 +240,14 @@ export function RecommendedDealCard({
               {mathOpen ? "Hide the math" : "Show the math"}
             </CollapsibleTrigger>
             <div className="flex items-center gap-2">
+              {clearing && <Spinner className="size-3.5 text-muted-foreground" />}
               <span className="text-xs text-muted-foreground">
-                Client reaction
+                {clearing ? "Removing reaction" : "Client reaction"}
               </span>
               <ToggleGroup
-                value={draftReaction ? [draftReaction] : []}
-                onValueChange={(values) =>
-                  selectReaction(toReaction(values[0]))
-                }
+                value={shownReaction ? [shownReaction] : []}
+                onValueChange={(values) => pressThumb(toReaction(values[0]))}
+                disabled={saving || clearing}
                 variant="outline"
                 size="sm"
                 spacing={1.5}
@@ -182,14 +255,14 @@ export function RecommendedDealCard({
               >
                 <ToggleGroupItem
                   value="up"
-                  aria-label="Thumbs up"
+                  aria-label={reaction === "up" && !draftReaction ? "Remove thumbs up" : "Thumbs up"}
                   className="h-8 w-8.5 aria-pressed:border-positive aria-pressed:bg-positive aria-pressed:text-background aria-pressed:hover:bg-positive/90"
                 >
                   <ThumbsUpIcon />
                 </ToggleGroupItem>
                 <ToggleGroupItem
                   value="down"
-                  aria-label="Thumbs down"
+                  aria-label={reaction === "down" && !draftReaction ? "Remove thumbs down" : "Thumbs down"}
                   className="h-8 w-8.5 aria-pressed:border-destructive aria-pressed:bg-destructive aria-pressed:text-background aria-pressed:hover:bg-destructive/90"
                 >
                   <ThumbsDownIcon />
@@ -204,9 +277,11 @@ export function RecommendedDealCard({
                   htmlFor={commentId}
                   className="text-xs font-normal text-foreground/70"
                 >
-                  {draftReaction === "up"
-                    ? `Thumbs up from ${firstName}. Add a comment?`
-                    : `Thumbs down from ${firstName}. What didn't work?`}
+                  {reaction
+                    ? `Change ${firstName}'s reaction to a thumbs ${draftReaction}. This replaces the thumbs ${reaction}.`
+                    : draftReaction === "up"
+                      ? `Thumbs up from ${firstName}. Add a comment?`
+                      : `Thumbs down from ${firstName}. What didn't work?`}
                 </FieldLabel>
                 <Textarea
                   id={commentId}
@@ -226,7 +301,8 @@ export function RecommendedDealCard({
                 >
                   Cancel
                 </Button>
-                <Button type="submit" size="sm">
+                <Button type="submit" size="sm" disabled={saving}>
+                  {saving && <Spinner data-icon="inline-start" />}
                   Save feedback
                 </Button>
               </div>

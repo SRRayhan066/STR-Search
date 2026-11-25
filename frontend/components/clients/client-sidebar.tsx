@@ -9,8 +9,10 @@ import {
   SidebarMenu,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getClients } from "@/lib/mock";
+import { getClients } from "@/lib/api/client";
+import type { ClientSummary } from "@/lib/api/types";
 
 export function ClientSidebar() {
   return (
@@ -26,7 +28,26 @@ export function ClientSidebar() {
 }
 
 async function ClientSidebarContent() {
-  const clients = await getClients();
+  let clients: ClientSummary[];
+  try {
+    clients = await getClients();
+  } catch {
+    return (
+      <>
+        <ClientSidebarHeader />
+        <SidebarContent>
+          <Empty className="px-3 py-6">
+            <EmptyHeader>
+              <EmptyTitle>Couldn&apos;t load clients</EmptyTitle>
+              <EmptyDescription className="text-xs">
+                The backend didn&apos;t respond. Check that it&apos;s running, then reload.
+              </EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        </SidebarContent>
+      </>
+    );
+  }
   return <ClientList clients={clients} />;
 }
 
