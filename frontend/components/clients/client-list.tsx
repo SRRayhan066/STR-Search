@@ -13,11 +13,33 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-import type { ClientSummary } from "@/lib/api/types";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
+import type { ClientSummary, MainFocus } from "@/lib/api/types";
+
+type ClientFilter = "all" | MainFocus | "unsure";
+
+const filters: { value: ClientFilter; label: string }[] = [
+  { value: "all", label: "All" },
+  { value: "cash_flow", label: "Cash flow" },
+  { value: "tax_savings", label: "Tax" },
+  { value: "appreciation", label: "Appreciation" },
+  { value: "lifestyle", label: "Lifestyle" },
+  { value: "unsure", label: "Unsure where" },
+];
 
 export function ClientList({ clients }: { clients: ClientSummary[] }) {
   const [query, setQuery] = useState("");
-  const visible = clients.filter((client) => matchesQuery(client, query));
+  const [filter, setFilter] = useState<ClientFilter>("all");
+  const visible = clients.filter(
+    (client) => matchesFilter(client, filter) && matchesQuery(client, query),
+  );
+
+  function selectFilter(values: string[]) {
+    const next = filters.find((option) => option.value === values[0]);
+    if (next) {
+      setFilter(next.value);
+    }
+  }
 
   return (
     <>
@@ -33,6 +55,25 @@ export function ClientList({ clients }: { clients: ClientSummary[] }) {
             <SearchIcon />
           </InputGroupAddon>
         </InputGroup>
+        <ToggleGroup
+          value={[filter]}
+          onValueChange={selectFilter}
+          variant="outline"
+          size="sm"
+          spacing={1.5}
+          aria-label="Filter clients"
+          className="w-full flex-wrap"
+        >
+          {filters.map((option) => (
+            <ToggleGroupItem
+              key={option.value}
+              value={option.value}
+              className="h-6.5 min-w-0 rounded-full bg-background px-2.5 text-xs text-foreground/80 aria-pressed:border-foreground aria-pressed:bg-foreground aria-pressed:text-background aria-pressed:hover:bg-foreground/90"
+            >
+              {option.label}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
       </ClientSidebarHeader>
       <SidebarContent>
         <SidebarGroup>
@@ -49,6 +90,16 @@ export function ClientList({ clients }: { clients: ClientSummary[] }) {
       </SidebarContent>
     </>
   );
+}
+
+function matchesFilter(client: ClientSummary, filter: ClientFilter): boolean {
+  if (filter === "all") {
+    return true;
+  }
+  if (filter === "unsure") {
+    return client.market_preferences.length === 0;
+  }
+  return client.main_focus === filter;
 }
 
 function matchesQuery(client: ClientSummary, query: string): boolean {
