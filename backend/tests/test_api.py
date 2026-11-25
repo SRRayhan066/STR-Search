@@ -121,6 +121,16 @@ def test_recommendations_shape(api):
     assert all(e["reasons"] for e in body["excluded"])
 
 
+def test_recommended_deal_breakdown_matches_totals(api):
+    deal = api.get("/clients/C-01/recommendations").json()["recommended"][0]
+    b = deal["breakdown"]
+    assert abs(b["down_payment"] + b["closing_costs"] + b["setup_with_buffer"] - deal["cash_needed"]) <= 2
+    assert b["setup_costs"] == sum(item["cost"] for item in b["setup_items"])
+    mid = b["revenue"]["mid"] - b["annual_opex"] - b["cohost_fee"]["mid"] - b["debt_service"]
+    assert abs(mid - deal["cash_flow"]["mid"]) <= 3
+    assert deal["setting"] in {"lake_mountain", "beach_coastal", "urban_hybrid"}
+
+
 def test_new_feedback_changes_next_recommendations(api):
     before = api.get("/clients/C-12/recommendations").json()["recommended"]
     top_deal = before[0]["deal_id"]

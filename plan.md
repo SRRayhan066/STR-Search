@@ -188,9 +188,9 @@ the selected client. Build the whole UI with dummy data first (Tasks
 
 ### Task 20: Build the tabs and the Recommended tab
 
-- [ ] Add tabs: Recommended, Excluded, Feedback, and Insights (Insights
+- [x] Add tabs: Recommended, Excluded, Feedback, and Insights (Insights
       is a placeholder until Phase 4) with counts.
-- [ ] Show ranked deal cards: rank, title, ID, badges, and fit score.
+- [x] Show ranked deal cards: rank, title, ID, badges, and fit score.
 - [ ] Show client-specific cash needed against the budget.
 - [ ] Show low, mid, and high CoC with cash flow.
 - [ ] Show the explanation and ranking factor chips.

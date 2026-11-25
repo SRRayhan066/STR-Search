@@ -82,18 +82,62 @@ class CashFlowScenarios(BaseModel):
     high: int
 
 
+class MoneyScenarios(BaseModel):
+    """Yearly dollar amounts for the low, mid and high revenue cases."""
+    low: int
+    mid: int
+    high: int
+
+
+class SetupItem(BaseModel):
+    item: str
+    cost: int
+
+
+class Comp(BaseModel):
+    listing_id: str
+    revenue: int
+    bedrooms: int | None
+    sleeps: int | None
+
+
+class DealBreakdown(BaseModel):
+    """The numbers behind cash needed and cash flow for this client."""
+    down_payment: int
+    closing_cost_pct: float
+    closing_costs: int
+    setup_items: list[SetupItem]
+    setup_costs: int
+    setup_with_buffer: int
+    interest_rate: float
+    loan: int
+    debt_service: int
+    annual_opex: int
+    revenue: MoneyScenarios
+    cohost_fee: MoneyScenarios
+
+
 class RecommendedDeal(BaseModel):
     rank: int
     deal_id: str
+    address: str | None
     city: str
     state: str
     market: str | None
+    setting: Setting | None
     purchase_price: float
     bedrooms: int | None
     baths: float | None
+    lot_acres: float | None
+    turnkey: bool | None
     cash_needed: int
     coc: CocScenarios
     cash_flow: CashFlowScenarios
+    breakdown: DealBreakdown
+    est_year1_tax_savings: int | None
+    highlights: list[str]
+    analyst_notes: str | None
+    comps: list[Comp]
     score: float
     feedback_points: int
     explanation: list[str]

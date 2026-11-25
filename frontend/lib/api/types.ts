@@ -73,18 +73,62 @@ export interface CashFlowScenarios {
   high: number;
 }
 
+/** Yearly dollar amounts for the low, mid and high revenue cases. */
+export interface MoneyScenarios {
+  low: number;
+  mid: number;
+  high: number;
+}
+
+export interface SetupItem {
+  item: string;
+  cost: number;
+}
+
+export interface Comp {
+  listing_id: string;
+  revenue: number;
+  bedrooms: number | null;
+  sleeps: number | null;
+}
+
+/** The numbers behind cash needed and cash flow for this client. */
+export interface DealBreakdown {
+  down_payment: number;
+  closing_cost_pct: number;
+  closing_costs: number;
+  setup_items: SetupItem[];
+  setup_costs: number;
+  setup_with_buffer: number;
+  interest_rate: number;
+  loan: number;
+  debt_service: number;
+  annual_opex: number;
+  revenue: MoneyScenarios;
+  cohost_fee: MoneyScenarios;
+}
+
 export interface RecommendedDeal {
   rank: number;
   deal_id: string;
+  address: string | null;
   city: string;
   state: string;
   market: string | null;
+  setting: Setting | null;
   purchase_price: number;
   bedrooms: number | null;
   baths: number | null;
+  lot_acres: number | null;
+  turnkey: boolean | null;
   cash_needed: number;
   coc: CocScenarios;
   cash_flow: CashFlowScenarios;
+  breakdown: DealBreakdown;
+  est_year1_tax_savings: number | null;
+  highlights: string[];
+  analyst_notes: string | null;
+  comps: Comp[];
   score: number;
   /** Score points added or removed by the client's own reactions. */
   feedback_points: number;
