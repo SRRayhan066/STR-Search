@@ -34,19 +34,30 @@ async function errorDetail(response: Response): Promise<string> {
   return `${response.status} ${response.statusText}`;
 }
 
-async function request<T>(path: string, init?: RequestInit): Promise<T> {
+const REQUEST_TIMEOUT_MS = 15_000;
+
+async function send(path: string, init?: RequestInit): Promise<Response> {
   let response: Response;
   try {
     response = await fetch(`${apiBaseUrl()}${path}`, {
       ...init,
       headers: { "Content-Type": "application/json", ...init?.headers },
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     });
-  } catch {
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "TimeoutError") {
+      throw new ApiError(504, "The backend took too long to respond.");
+    }
     throw new ApiError(503, "The backend could not be reached.");
   }
   if (!response.ok) {
     throw new ApiError(response.status, await errorDetail(response));
   }
+  return response;
+}
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await send(path, init);
   return (await response.json()) as T;
 }
 
@@ -75,4 +86,15 @@ export function getRecommendations(id: string): Promise<Recommendations | null> 
 
 export function postFeedback(input: FeedbackInput): Promise<FeedbackOut> {
   return request<FeedbackOut>("/feedback", { method: "POST", body: JSON.stringify(input) });
+}
+
+export async function deleteFeedback(feedbackId: number): Promise<void> {
+  await send(`/feedback/${feedbackId}`, { method: "DELETE" });
+}
+
+export async function clearReaction(clientId: string, dealId: string): Promise<void> {
+  await send(
+    `/clients/${encodeURIComponent(clientId)}/deals/${encodeURIComponent(dealId)}/feedback`,
+    { method: "DELETE" },
+  );
 }

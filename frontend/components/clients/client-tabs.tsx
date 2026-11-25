@@ -41,7 +41,11 @@ export function ClientTabs({
         <ExcludedDeals deals={recommendations.excluded} />
       </TabsContent>
       <TabsContent value="feedback">
-        <FeedbackHistory feedback={client.feedback} recommendations={recommendations} />
+        <FeedbackHistory
+          clientId={client.id}
+          feedback={client.feedback}
+          recommendations={recommendations}
+        />
       </TabsContent>
       <TabsContent value="insights">
         <Empty className="border bg-background">

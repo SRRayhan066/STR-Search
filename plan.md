@@ -224,27 +224,45 @@ the selected client. Build the whole UI with dummy data first (Tasks
 - [x] Run `npm run lint` and `npx tsc --noEmit` and fix all errors.
 - [ ] Test the full flow by hand against the running backend.
 
+### Task 24: Toggle reactions and delete feedback
+
+Each deal has one current reaction per client. Pressing the active
+thumb again clears it; pressing the other thumb replaces it.
+
+- [x] Backend: make `POST /feedback` replace the client's earlier
+      reaction to the same deal, and add
+      `DELETE /clients/{id}/deals/{deal_id}/feedback` (clear a reaction)
+      and `DELETE /feedback/{id}` (delete one entry), with API tests.
+- [x] Frontend: add the delete calls to `lib/api/client.ts` and Server
+      Actions that refresh the recommendations.
+- [x] Frontend: show the current reaction on each card's thumbs; pressing
+      it again clears it, pressing the other one replaces it.
+- [x] Frontend: add a delete (×) button with a confirm dialog to each
+      Feedback row.
+- [x] Run `npm run lint` and `npx tsc --noEmit`, and test the flow
+      against the running backend.
+
 ## Phase 4 --- AI Features and Improved Recommendations (Part B)
 
 Part B is open-ended. An LLM is not mandatory: rules, an LLM, a
 combination, or another reasonable approach are acceptable. Choose a
 focused feature you can explain clearly.
 
-### Task 24: Analyze call summaries
+### Task 25: Analyze call summaries
 
 - [ ] Review call summaries for useful client preferences.
 - [ ] Extract preferences such as property types, locations, budget
       flexibility, renovation appetite, and lifestyle requirements.
 - [ ] Decide how extracted preferences will be represented and used.
 
-### Task 25: Analyze historical feedback
+### Task 26: Analyze historical feedback
 
 - [ ] Review thumbs-up and thumbs-down reactions.
 - [ ] Examine comments for recurring likes and dislikes.
 - [ ] Identify useful preferences not captured by structured client
       fields.
 
-### Task 26: Improve recommendation ranking
+### Task 27: Improve recommendation ranking
 
 - [ ] Combine structured preferences with useful information from
       calls and feedback.
@@ -253,7 +271,7 @@ focused feature you can explain clearly.
 - [ ] Explain how additional signals influence ranking.
 - [ ] Test the improved ranking with representative examples.
 
-### Task 27: Build a market suggestion feature
+### Task 28: Build a market suggestion feature
 
 - [ ] Identify clients who are unsure where they want to buy.
 - [ ] Use market settings and other provided market information to
@@ -263,7 +281,7 @@ focused feature you can explain clearly.
 - [ ] Build the Insights tab: where to buy, signals from calls and
       feedback, and call summaries.
 
-### Task 28: Generate meaningful explanations
+### Task 29: Generate meaningful explanations
 
 - [ ] Explain recommendations using evidence from structured data,
       feedback, and call summaries.
@@ -273,7 +291,7 @@ focused feature you can explain clearly.
 
 ## Phase 5 --- Finalization and Submission
 
-### Task 29: Review the complete application
+### Task 30: Review the complete application
 
 - [ ] Test the complete user journey.
 - [ ] Verify calculations against hand-worked examples.
@@ -281,7 +299,7 @@ focused feature you can explain clearly.
 - [ ] Verify excluded deals have clear reasons.
 - [ ] Verify feedback affects subsequent recommendations.
 
-### Task 30: Dockerize the application
+### Task 31: Dockerize the application
 
 - [ ] Add Docker configuration for frontend and backend.
 - [ ] Add Docker Compose configuration.
@@ -289,7 +307,7 @@ focused feature you can explain clearly.
 - [ ] Verify the app starts with `docker compose up`.
 - [ ] Document the test command.
 
-### Task 31: Prepare the README
+### Task 32: Prepare the README
 
 - [ ] Explain how to run the application.
 - [ ] Explain how recommendations work and why you chose that
@@ -302,7 +320,7 @@ focused feature you can explain clearly.
 - [ ] Explain where AI tools helped.
 - [ ] If the application uses an LLM, provide a rough cost per client.
 
-### Task 32: Prepare the demonstration video
+### Task 33: Prepare the demonstration video
 
 - [ ] Record an approximately 10-minute video.
 - [ ] Spend roughly the first five minutes demonstrating the
@@ -312,7 +330,7 @@ focused feature you can explain clearly.
 - [ ] Include an example of an AI tool making a mistake and explain
       how you caught it.
 
-### Task 33: Final submission
+### Task 34: Final submission
 
 - [ ] Publish a public Git repository containing frontend, backend,
       and tests.

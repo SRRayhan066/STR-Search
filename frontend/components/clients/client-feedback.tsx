@@ -5,7 +5,7 @@ import { createContext, type ReactNode, useContext, useState } from "react";
 type ClientFeedbackContextValue = {
   newFeedbackIds: number[];
   previousRanks: Record<string, number> | null;
-  recordSave: (feedbackId: number, previousOrder: string[]) => void;
+  recordChange: (previousOrder: string[], feedbackId?: number) => void;
 };
 
 const ClientFeedbackContext = createContext<ClientFeedbackContextValue | null>(null);
@@ -14,13 +14,15 @@ export function ClientFeedbackProvider({ children }: { children: ReactNode }) {
   const [newFeedbackIds, setNewFeedbackIds] = useState<number[]>([]);
   const [previousRanks, setPreviousRanks] = useState<Record<string, number> | null>(null);
 
-  function recordSave(feedbackId: number, previousOrder: string[]) {
-    setNewFeedbackIds((ids) => [feedbackId, ...ids]);
+  function recordChange(previousOrder: string[], feedbackId?: number) {
+    if (feedbackId !== undefined) {
+      setNewFeedbackIds((ids) => [feedbackId, ...ids]);
+    }
     setPreviousRanks(Object.fromEntries(previousOrder.map((dealId, index) => [dealId, index + 1])));
   }
 
   return (
-    <ClientFeedbackContext.Provider value={{ newFeedbackIds, previousRanks, recordSave }}>
+    <ClientFeedbackContext.Provider value={{ newFeedbackIds, previousRanks, recordChange }}>
       {children}
     </ClientFeedbackContext.Provider>
   );

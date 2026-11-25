@@ -3,7 +3,10 @@
 import { ChevronDownIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react";
 import { type SubmitEvent, useId, useState, useTransition } from "react";
 
-import { saveFeedback as saveFeedbackAction } from "@/app/clients/[id]/actions";
+import {
+  clearReaction as clearReactionAction,
+  saveFeedback as saveFeedbackAction,
+} from "@/app/clients/[id]/actions";
 import { useClientFeedback } from "@/components/clients/client-feedback";
 import { DealCashNeeded } from "@/components/deals/deal-cash-needed";
 import { DealCashOnCash } from "@/components/deals/deal-cash-on-cash";
@@ -30,6 +33,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import type { ClientDetail, Reaction, RecommendedDeal } from "@/lib/api/types";
+import { describeMove } from "@/lib/feedback";
 import { formatMoney, settingLabels } from "@/lib/format";
 import { cn } from "@/lib/utils";
 
@@ -50,15 +54,50 @@ export function RecommendedDealCard({
   const [draftReaction, setDraftReaction] = useState<Reaction | null>(null);
   const [comment, setComment] = useState("");
   const [saving, startSaving] = useTransition();
+  const [clearing, startClearing] = useTransition();
   const commentId = useId();
   const firstName = client.name.split(" ")[0];
-  const { recordSave } = useClientFeedback();
+  const place = `${deal.city}, ${deal.state}`;
+  const { recordChange } = useClientFeedback();
+  const shownReaction = draftReaction ?? reaction ?? null;
 
   function selectReaction(next: Reaction | null) {
     setDraftReaction(next);
     if (!next) {
       setComment("");
     }
+  }
+
+  function pressThumb(next: Reaction | null) {
+    if (draftReaction) {
+      selectReaction(next === null || next === reaction ? null : next);
+      return;
+    }
+    if (next === null) {
+      clearReaction();
+      return;
+    }
+    selectReaction(next);
+  }
+
+  function clearReaction() {
+    startClearing(async () => {
+      const result = await clearReactionAction({
+        clientId: client.id,
+        dealId: deal.deal_id,
+        previousOrder: order,
+      });
+      if (!result.ok) {
+        toast.add({ title: "Couldn't remove the reaction", description: result.error, type: "error" });
+        return;
+      }
+      recordChange(order);
+      toast.add({
+        title: "Reaction removed · recommendations refreshed",
+        description: describeMove(place, deal.rank, result.newRank, result.movedCount),
+        timeout: 5000,
+      });
+    });
   }
 
   function saveFeedback(event: SubmitEvent<HTMLFormElement>) {
@@ -79,11 +118,11 @@ export function RecommendedDealCard({
         toast.add({ title: "Couldn't save feedback", description: result.error, type: "error" });
         return;
       }
-      recordSave(result.feedbackId, order);
+      recordChange(order, result.feedbackId);
       selectReaction(null);
       toast.add({
         title: "Feedback saved · recommendations refreshed",
-        description: describeMove(deal, result.newRank, result.movedCount),
+        description: describeMove(place, deal.rank, result.newRank, result.movedCount),
         timeout: 5000,
       });
     });
@@ -201,14 +240,14 @@ export function RecommendedDealCard({
               {mathOpen ? "Hide the math" : "Show the math"}
             </CollapsibleTrigger>
             <div className="flex items-center gap-2">
+              {clearing && <Spinner className="size-3.5 text-muted-foreground" />}
               <span className="text-xs text-muted-foreground">
-                Client reaction
+                {clearing ? "Removing reaction" : "Client reaction"}
               </span>
               <ToggleGroup
-                value={draftReaction ? [draftReaction] : []}
-                onValueChange={(values) =>
-                  selectReaction(toReaction(values[0]))
-                }
+                value={shownReaction ? [shownReaction] : []}
+                onValueChange={(values) => pressThumb(toReaction(values[0]))}
+                disabled={saving || clearing}
                 variant="outline"
                 size="sm"
                 spacing={1.5}
@@ -216,14 +255,14 @@ export function RecommendedDealCard({
               >
                 <ToggleGroupItem
                   value="up"
-                  aria-label="Thumbs up"
+                  aria-label={reaction === "up" && !draftReaction ? "Remove thumbs up" : "Thumbs up"}
                   className="h-8 w-8.5 aria-pressed:border-positive aria-pressed:bg-positive aria-pressed:text-background aria-pressed:hover:bg-positive/90"
                 >
                   <ThumbsUpIcon />
                 </ToggleGroupItem>
                 <ToggleGroupItem
                   value="down"
-                  aria-label="Thumbs down"
+                  aria-label={reaction === "down" && !draftReaction ? "Remove thumbs down" : "Thumbs down"}
                   className="h-8 w-8.5 aria-pressed:border-destructive aria-pressed:bg-destructive aria-pressed:text-background aria-pressed:hover:bg-destructive/90"
                 >
                   <ThumbsDownIcon />
@@ -238,9 +277,11 @@ export function RecommendedDealCard({
                   htmlFor={commentId}
                   className="text-xs font-normal text-foreground/70"
                 >
-                  {draftReaction === "up"
-                    ? `Thumbs up from ${firstName}. Add a comment?`
-                    : `Thumbs down from ${firstName}. What didn't work?`}
+                  {reaction
+                    ? `Change ${firstName}'s reaction to a thumbs ${draftReaction}. This replaces the thumbs ${reaction}.`
+                    : draftReaction === "up"
+                      ? `Thumbs up from ${firstName}. Add a comment?`
+                      : `Thumbs down from ${firstName}. What didn't work?`}
                 </FieldLabel>
                 <Textarea
                   id={commentId}
@@ -271,18 +312,6 @@ export function RecommendedDealCard({
       </Collapsible>
     </Card>
   );
-}
-
-function describeMove(deal: RecommendedDeal, newRank: number | null, movedCount: number): string {
-  const place = `${deal.city}, ${deal.state}`;
-  const moved = `${movedCount} ${movedCount === 1 ? "deal" : "deals"} changed position.`;
-  if (newRank === null) {
-    return `${place} is no longer ranked. ${moved}`;
-  }
-  if (newRank === deal.rank) {
-    return `${place} stays at #${newRank}. ${moved}`;
-  }
-  return `${place} moved from #${deal.rank} to #${newRank}. ${moved}`;
 }
 
 function toReaction(value: unknown): Reaction | null {
