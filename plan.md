@@ -215,10 +215,10 @@ the selected client. Build the whole UI with dummy data first (Tasks
 
 ### Task 23: Integrate the backend APIs
 
-- [ ] Add the API client in `lib/api/` using `NEXT_PUBLIC_API_URL`.
-- [ ] Replace dummy data with `GET /clients`, `GET /clients/{id}`, and
+- [x] Add the API client in `lib/api/` using `NEXT_PUBLIC_API_URL`.
+- [x] Replace dummy data with `GET /clients`, `GET /clients/{id}`, and
       `GET /clients/{id}/recommendations`.
-- [ ] Add loading skeletons (Suspense) and error states.
+- [x] Add loading skeletons (Suspense) and error states.
 - [ ] Submit feedback with `POST /feedback`.
 - [ ] Refresh recommendations after feedback is submitted.
 - [ ] Run `npm run lint` and `npx tsc --noEmit` and fix all errors.

@@ -19,11 +19,9 @@ export function FeedbackHistory({
   feedback: FeedbackItem[];
   recommendations: Recommendations;
 }) {
-  const { saved } = useClientFeedback();
-  const savedIds = new Set(saved.map((item) => item.id));
-  const history = [...saved, ...feedback];
+  const { newFeedbackIds } = useClientFeedback();
 
-  if (history.length === 0) {
+  if (feedback.length === 0) {
     return (
       <Empty className="border bg-background">
         <EmptyHeader>
@@ -41,9 +39,9 @@ export function FeedbackHistory({
 
   return (
     <Card className="gap-0 py-0">
-      {history.map((item, index) => {
+      {feedback.map((item, index) => {
         const liked = item.reaction === "up";
-        const isNew = savedIds.has(item.id);
+        const isNew = newFeedbackIds.includes(item.id);
         const Icon = liked ? ThumbsUpIcon : ThumbsDownIcon;
         return (
           <Fragment key={item.id}>

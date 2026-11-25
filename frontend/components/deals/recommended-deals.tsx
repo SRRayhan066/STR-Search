@@ -18,7 +18,7 @@ export function RecommendedDeals({
   client: ClientDetail;
 }) {
   const [showAll, setShowAll] = useState(false);
-  const { saved } = useClientFeedback();
+  const { previousRanks } = useClientFeedback();
 
   if (deals.length === 0) {
     return (
@@ -32,24 +32,30 @@ export function RecommendedDeals({
   }
 
   const latestReaction = new Map<string, Reaction>();
-  for (const item of [...saved, ...client.feedback]) {
+  for (const item of client.feedback) {
     if (!latestReaction.has(item.deal_id)) {
       latestReaction.set(item.deal_id, item.reaction);
     }
   }
+  const order = deals.map((deal) => deal.deal_id);
   const visible = showAll ? deals : deals.slice(0, INITIAL_COUNT);
   const hidden = deals.length - visible.length;
 
   return (
     <div className="flex flex-col gap-3">
-      {visible.map((deal) => (
-        <RecommendedDealCard
-          key={deal.deal_id}
-          deal={deal}
-          client={client}
-          reaction={latestReaction.get(deal.deal_id)}
-        />
-      ))}
+      {visible.map((deal) => {
+        const previousRank = previousRanks?.[deal.deal_id];
+        return (
+          <RecommendedDealCard
+            key={deal.deal_id}
+            deal={deal}
+            client={client}
+            order={order}
+            reaction={latestReaction.get(deal.deal_id)}
+            rankChange={previousRank === undefined ? 0 : previousRank - deal.rank}
+          />
+        );
+      })}
       {hidden > 0 && (
         <Button
           variant="outline"

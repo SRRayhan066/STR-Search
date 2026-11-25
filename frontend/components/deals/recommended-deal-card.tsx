@@ -1,8 +1,9 @@
 "use client";
 
 import { ChevronDownIcon, ThumbsDownIcon, ThumbsUpIcon } from "lucide-react";
-import { type SubmitEvent, useId, useState } from "react";
+import { type SubmitEvent, useId, useState, useTransition } from "react";
 
+import { saveFeedback as saveFeedbackAction } from "@/app/clients/[id]/actions";
 import { useClientFeedback } from "@/components/clients/client-feedback";
 import { DealCashNeeded } from "@/components/deals/deal-cash-needed";
 import { DealCashOnCash } from "@/components/deals/deal-cash-on-cash";
@@ -24,6 +25,7 @@ import {
 } from "@/components/ui/collapsible";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { Separator } from "@/components/ui/separator";
+import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -34,18 +36,23 @@ import { cn } from "@/lib/utils";
 export function RecommendedDealCard({
   deal,
   client,
+  order,
   reaction,
+  rankChange,
 }: {
   deal: RecommendedDeal;
   client: ClientDetail;
+  order: string[];
   reaction?: Reaction;
+  rankChange: number;
 }) {
   const [mathOpen, setMathOpen] = useState(false);
   const [draftReaction, setDraftReaction] = useState<Reaction | null>(null);
   const [comment, setComment] = useState("");
+  const [saving, startSaving] = useTransition();
   const commentId = useId();
   const firstName = client.name.split(" ")[0];
-  const { addFeedback } = useClientFeedback();
+  const { recordSave } = useClientFeedback();
 
   function selectReaction(next: Reaction | null) {
     setDraftReaction(next);
@@ -59,13 +66,27 @@ export function RecommendedDealCard({
     if (!draftReaction) {
       return;
     }
-    addFeedback({ deal_id: deal.deal_id, reaction: draftReaction, comment });
-    toast.add({
-      title: "Feedback saved",
-      description: `${draftReaction === "up" ? "Thumbs up" : "Thumbs down"} on ${deal.deal_id} · ${deal.city}, ${deal.state}. It now shows on the Feedback tab.`,
-      timeout: 5000,
+    const reactionToSave = draftReaction;
+    startSaving(async () => {
+      const result = await saveFeedbackAction({
+        clientId: client.id,
+        dealId: deal.deal_id,
+        reaction: reactionToSave,
+        comment,
+        previousOrder: order,
+      });
+      if (!result.ok) {
+        toast.add({ title: "Couldn't save feedback", description: result.error, type: "error" });
+        return;
+      }
+      recordSave(result.feedbackId, order);
+      selectReaction(null);
+      toast.add({
+        title: "Feedback saved · recommendations refreshed",
+        description: describeMove(deal, result.newRank, result.movedCount),
+        timeout: 5000,
+      });
     });
-    selectReaction(null);
   }
 
   const details = [
@@ -123,6 +144,19 @@ export function RecommendedDealCard({
                   className="rounded-sm text-[11.5px]"
                 >
                   Client passed
+                </Badge>
+              )}
+              {rankChange !== 0 && (
+                <Badge
+                  className={cn(
+                    "rounded-sm font-mono text-[11.5px] font-semibold",
+                    rankChange > 0
+                      ? "bg-positive/10 text-positive"
+                      : "bg-destructive/10 text-destructive",
+                  )}
+                  aria-label={`${rankChange > 0 ? "Up" : "Down"} ${Math.abs(rankChange)} since the last feedback`}
+                >
+                  {rankChange > 0 ? `↑${rankChange}` : `↓${-rankChange}`}
                 </Badge>
               )}
             </CardTitle>
@@ -226,7 +260,8 @@ export function RecommendedDealCard({
                 >
                   Cancel
                 </Button>
-                <Button type="submit" size="sm">
+                <Button type="submit" size="sm" disabled={saving}>
+                  {saving && <Spinner data-icon="inline-start" />}
                   Save feedback
                 </Button>
               </div>
@@ -236,6 +271,18 @@ export function RecommendedDealCard({
       </Collapsible>
     </Card>
   );
+}
+
+function describeMove(deal: RecommendedDeal, newRank: number | null, movedCount: number): string {
+  const place = `${deal.city}, ${deal.state}`;
+  const moved = `${movedCount} ${movedCount === 1 ? "deal" : "deals"} changed position.`;
+  if (newRank === null) {
+    return `${place} is no longer ranked. ${moved}`;
+  }
+  if (newRank === deal.rank) {
+    return `${place} stays at #${newRank}. ${moved}`;
+  }
+  return `${place} moved from #${deal.rank} to #${newRank}. ${moved}`;
 }
 
 function toReaction(value: unknown): Reaction | null {

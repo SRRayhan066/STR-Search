@@ -8,14 +8,18 @@ import {
   ClientProfileCardSkeleton,
 } from "@/components/clients/client-profile-card";
 import { ClientTabs, ClientTabsSkeleton } from "@/components/clients/client-tabs";
-import { getClient, getRecommendations } from "@/lib/mock";
+import { getClient, getRecommendations } from "@/lib/api/client";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/clients/[id]">): Promise<Metadata> {
   const { id } = await params;
-  const client = await getClient(id);
-  return { title: client?.name ?? "Client not found" };
+  try {
+    const client = await getClient(id);
+    return { title: client?.name ?? "Client not found" };
+  } catch {
+    return {};
+  }
 }
 
 export default function Page({ params }: PageProps<"/clients/[id]">) {
