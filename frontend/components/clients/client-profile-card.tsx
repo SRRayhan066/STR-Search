@@ -8,9 +8,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { ClientDetail, Recommendations, Setting } from "@/lib/api/types";
 import { formatMoney, formatPercent, settingLabels } from "@/lib/format";
+import { cn } from "@/lib/utils";
 
 const FLEXIBLE_BUDGET_STRETCH = 1.1;
 
@@ -57,6 +59,11 @@ export function ClientProfileCard({
     },
     { label: "Setting ranking", value: settings[0], sub: `then ${settings.slice(1).join(", ")}` },
   ];
+  const chipGroups = [
+    { label: "Preferred markets", items: client.market_preferences, avoided: false },
+    { label: "Avoid", items: client.avoid_markets, avoided: true },
+    { label: "Wow factors", items: client.wow_factors, avoided: false },
+  ];
 
   return (
     <Card className="[--card-spacing:--spacing(6)]">
@@ -89,7 +96,7 @@ export function ClientProfileCard({
           </dl>
         </CardAction>
       </CardHeader>
-      <CardContent>
+      <CardContent className="flex flex-col gap-4.5">
         <dl className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-x-6 gap-y-4">
           {details.map((detail) => (
             <div key={detail.label} className="flex flex-col gap-1">
@@ -99,6 +106,40 @@ export function ClientProfileCard({
             </div>
           ))}
         </dl>
+        <Separator />
+        <dl className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-6 gap-y-4">
+          {chipGroups.map((group) => (
+            <div key={group.label} className="flex flex-col gap-2">
+              <dt className="text-xs text-muted-foreground">{group.label}</dt>
+              <dd className="flex flex-wrap gap-1.5">
+                {group.items.length > 0 ? (
+                  group.items.map((item) => (
+                    <Badge
+                      key={item}
+                      variant="outline"
+                      className={cn(
+                        "h-6 rounded-md px-2 text-[12.5px]",
+                        group.avoided && "bg-muted/50 text-muted-foreground line-through",
+                      )}
+                    >
+                      {item}
+                    </Badge>
+                  ))
+                ) : (
+                  <span className="text-[13px] text-muted-foreground/70">None given</span>
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <section className="flex flex-col gap-1.5 rounded-lg border border-muted bg-muted/50 px-3.5 py-3">
+          <h2 className="text-xs text-muted-foreground">Onboarding notes</h2>
+          {client.notes ? (
+            <p className="text-sm/normal text-pretty">{client.notes}</p>
+          ) : (
+            <p className="text-sm text-muted-foreground/70">No onboarding notes recorded.</p>
+          )}
+        </section>
       </CardContent>
     </Card>
   );
@@ -126,14 +167,26 @@ export function ClientProfileCardSkeleton() {
           ))}
         </CardAction>
       </CardHeader>
-      <CardContent className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-x-6 gap-y-4">
-        {Array.from({ length: 6 }, (_, i) => (
-          <div key={i} className="flex flex-col gap-1.5">
-            <Skeleton className="h-3 w-20" />
-            <Skeleton className="h-4 w-24" />
-            <Skeleton className="h-3 w-28" />
-          </div>
-        ))}
+      <CardContent className="flex flex-col gap-4.5">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(160px,1fr))] gap-x-6 gap-y-4">
+          {Array.from({ length: 6 }, (_, i) => (
+            <div key={i} className="flex flex-col gap-1.5">
+              <Skeleton className="h-3 w-20" />
+              <Skeleton className="h-4 w-24" />
+              <Skeleton className="h-3 w-28" />
+            </div>
+          ))}
+        </div>
+        <Separator />
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(220px,1fr))] gap-x-6 gap-y-4">
+          {Array.from({ length: 3 }, (_, i) => (
+            <div key={i} className="flex flex-col gap-2">
+              <Skeleton className="h-3 w-24" />
+              <Skeleton className="h-6 w-40" />
+            </div>
+          ))}
+        </div>
+        <Skeleton className="h-16 w-full rounded-lg" />
       </CardContent>
     </Card>
   );
