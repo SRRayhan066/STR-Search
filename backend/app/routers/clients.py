@@ -1,3 +1,5 @@
+from collections import defaultdict
+
 from fastapi import APIRouter, Depends, HTTPException
 
 from app.db import get_conn
@@ -27,16 +29,27 @@ def client_summary(client: dict) -> str:
 @router.get("/clients", response_model=list[ClientSummary])
 def list_clients(conn=Depends(get_conn)):
     clients = conn.execute("SELECT * FROM clients ORDER BY id").fetchall()
-    return [
-        {
+    deals = conn.execute("SELECT * FROM deals ORDER BY id").fetchall()
+    markets = conn.execute("SELECT * FROM markets ORDER BY id").fetchall()
+    feedback_by_client = defaultdict(list)
+    for row in conn.execute("SELECT id, client_id, deal_id, reaction, comment, created_at FROM feedback").fetchall():
+        feedback_by_client[row["client_id"]].append(row)
+
+    summaries = []
+    for client in clients:
+        result = recommend(client, deals, markets, feedback_by_client[client["id"]])
+        summaries.append({
             "id": client["id"],
             "name": client["name"],
             "main_focus": client["main_focus"],
             "budget": client["budget"],
+            "budget_flexibility": client["budget_flexibility"],
+            "market_preferences": client["market_preferences"],
+            "ranked_count": len(result["recommended"]),
+            "excluded_count": len(result["excluded"]),
             "summary": client_summary(client),
-        }
-        for client in clients
-    ]
+        })
+    return summaries
 
 
 @router.get("/clients/{client_id}", response_model=ClientDetail)

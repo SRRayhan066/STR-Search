@@ -16,6 +16,10 @@ export interface ClientSummary {
   name: string;
   main_focus: MainFocus;
   budget: number;
+  budget_flexibility: BudgetFlexibility;
+  market_preferences: string[];
+  ranked_count: number;
+  excluded_count: number;
   summary: string;
 }
 

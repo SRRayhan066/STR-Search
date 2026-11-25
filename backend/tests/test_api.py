@@ -37,8 +37,18 @@ def test_list_clients(api):
     assert response.status_code == 200
     clients = response.json()
     assert clients
-    assert set(clients[0]) == {"id", "name", "main_focus", "budget", "summary"}
+    assert set(clients[0]) == {
+        "id", "name", "main_focus", "budget", "budget_flexibility",
+        "market_preferences", "ranked_count", "excluded_count", "summary",
+    }
     assert [c["id"] for c in clients] == sorted(c["id"] for c in clients)
+
+
+def test_list_clients_counts_match_recommendations(api):
+    summary = next(c for c in api.get("/clients").json() if c["id"] == "C-01")
+    recommendations = api.get("/clients/C-01/recommendations").json()
+    assert summary["ranked_count"] == len(recommendations["recommended"])
+    assert summary["excluded_count"] == len(recommendations["excluded"])
 
 
 def test_client_detail_has_profile_and_feedback(api):
