@@ -178,9 +178,9 @@ the selected client. Build the whole UI with dummy data first (Tasks
 
 ### Task 19: Build the client profile card
 
-- [ ] Show the name, ID, focus badge, and "Unsure where to buy" badge.
-- [ ] Show the headline stats (ranked deals, excluded, reactions).
-- [ ] Show the details grid (budget, min. bedrooms, renovation
+- [x] Show the name, ID, focus badge, and "Unsure where to buy" badge.
+- [x] Show the headline stats (ranked deals, excluded, reactions).
+- [x] Show the details grid (budget, min. bedrooms, renovation
       appetite, etc.).
 - [ ] Show the preference chips (preferred markets, avoided markets,
       wow factors) with a "None given" state.
