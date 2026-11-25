@@ -38,9 +38,12 @@ function ClientSidebarSkeleton() {
       </ClientSidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarMenu className="gap-0.5">
+          <SidebarMenu className="gap-1.5">
             {Array.from({ length: 6 }, (_, i) => (
-              <SidebarMenuItem key={i} className="flex flex-col gap-2 px-3 py-2.75">
+              <SidebarMenuItem
+                key={i}
+                className="flex flex-col gap-2 rounded-lg border border-sidebar-border/60 px-3 py-2.75"
+              >
                 <Skeleton className="h-4 w-28" />
                 <Skeleton className="h-4 w-40" />
                 <Skeleton className="h-3 w-44" />

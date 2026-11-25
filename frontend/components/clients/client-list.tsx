@@ -1,7 +1,9 @@
 "use client";
 
 import { SearchIcon } from "lucide-react";
-import { useState } from "react";
+import Link from "next/link";
+import { useParams } from "next/navigation";
+import { Suspense, useState } from "react";
 
 import { ClientSidebarHeader } from "@/components/clients/client-sidebar-header";
 import { ClientSummaryCard } from "@/components/clients/client-summary-card";
@@ -77,18 +79,39 @@ export function ClientList({ clients }: { clients: ClientSummary[] }) {
       </ClientSidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <SidebarMenu className="gap-0.5">
-            {visible.map((client) => (
-              <SidebarMenuItem key={client.id}>
-                <SidebarMenuButton className="h-auto rounded-lg px-3 py-2.75">
-                  <ClientSummaryCard client={client} />
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
+          <Suspense fallback={<ClientMenu clients={visible} />}>
+            <ActiveClientMenu clients={visible} />
+          </Suspense>
         </SidebarGroup>
       </SidebarContent>
     </>
+  );
+}
+
+function ActiveClientMenu({ clients }: { clients: ClientSummary[] }) {
+  const params = useParams<{ id?: string }>();
+  return <ClientMenu clients={clients} activeId={params.id} />;
+}
+
+function ClientMenu({ clients, activeId }: { clients: ClientSummary[]; activeId?: string }) {
+  return (
+    <SidebarMenu className="gap-1.5">
+      {clients.map((client) => {
+        const active = client.id === activeId;
+        return (
+          <SidebarMenuItem key={client.id}>
+            <SidebarMenuButton
+              render={<Link href={`/clients/${client.id}`} />}
+              isActive={active}
+              aria-current={active ? "page" : undefined}
+              className="h-auto rounded-lg border border-sidebar-border/60 px-3 py-2.75 data-active:border-sidebar-border"
+            >
+              <ClientSummaryCard client={client} />
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        );
+      })}
+    </SidebarMenu>
   );
 }
 
