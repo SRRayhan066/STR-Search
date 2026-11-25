@@ -76,3 +76,26 @@ def test_feedback_points_shift_the_score():
 
 def test_no_candidates():
     assert rank_deals(make_client(), []) == []
+
+
+def test_score_factors_add_up_to_score():
+    client = make_client(main_focus="cash_flow", market_preferences=["Poconos"])
+    liked = {**candidate("D-A", "Poconos", coc_mid=0.08), "feedback": {
+        "points": 10, "notes": [], "parts": [{"label": "Client liked this deal", "points": 10}],
+    }}
+    ranked = rank_deals(client, [liked, candidate("D-B", "Clearwater Area", coc_mid=0.12)])
+
+    for item in ranked:
+        assert sum(f["points"] for f in item["factors"]) == item["score"]
+    top = next(item for item in ranked if item["deal"]["id"] == "D-A")
+    assert [f["label"] for f in top["factors"]] == [
+        "Mid cash-on-cash return", "Preferred market (Poconos)", "Top setting (Lake / mountain)", "Client liked this deal",
+    ]
+    assert [f["focus"] for f in top["factors"]] == [True, False, False, False]
+
+
+def test_lifestyle_focus_is_on_preferences():
+    client = make_client(main_focus="lifestyle", market_preferences=["Poconos"])
+    factors = rank_deals(client, [candidate("D-A", "Poconos")])[0]["factors"]
+    assert [f["focus"] for f in factors] == [False, True, True]
+    assert sum(f["points"] for f in factors) == rank_deals(client, [candidate("D-A", "Poconos")])[0]["score"]

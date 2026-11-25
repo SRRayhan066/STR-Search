@@ -32,6 +32,7 @@ def market_tallies(reactions: dict[str, dict], deals: list[dict], markets: list[
 def feedback_adjustment(deal: dict, market: dict | None, reactions: dict[str, dict], tallies: dict[str, dict]) -> dict:
     points = 0
     notes = []
+    parts = []
 
     own = reactions.get(deal["id"])
     if own is not None:
@@ -39,9 +40,11 @@ def feedback_adjustment(deal: dict, market: dict | None, reactions: dict[str, di
         if own["reaction"] == "down":
             points += DEAL_DOWN_POINTS
             notes.append(f"Client gave this deal a thumbs-down{comment}")
+            parts.append({"label": "Client passed on this deal", "points": DEAL_DOWN_POINTS})
         else:
             points += DEAL_UP_POINTS
             notes.append(f"Client gave this deal a thumbs-up{comment}")
+            parts.append({"label": "Client liked this deal", "points": DEAL_UP_POINTS})
 
     if market is not None and market["name"] in tallies:
         tally = tallies[market["name"]]
@@ -52,5 +55,6 @@ def feedback_adjustment(deal: dict, market: dict | None, reactions: dict[str, di
         if market_points:
             points += market_points
             notes.append(f"Client's reactions to other {market['name']} deals: {ups} thumbs-up, {downs} thumbs-down")
+            parts.append({"label": f"Reactions to other {market['name']} deals", "points": market_points})
 
-    return {"points": points, "notes": notes}
+    return {"points": points, "notes": notes, "parts": parts}

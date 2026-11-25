@@ -37,8 +37,18 @@ def test_list_clients(api):
     assert response.status_code == 200
     clients = response.json()
     assert clients
-    assert set(clients[0]) == {"id", "name", "main_focus", "budget", "summary"}
+    assert set(clients[0]) == {
+        "id", "name", "main_focus", "budget", "budget_flexibility",
+        "market_preferences", "ranked_count", "excluded_count", "summary",
+    }
     assert [c["id"] for c in clients] == sorted(c["id"] for c in clients)
+
+
+def test_list_clients_counts_match_recommendations(api):
+    summary = next(c for c in api.get("/clients").json() if c["id"] == "C-01")
+    recommendations = api.get("/clients/C-01/recommendations").json()
+    assert summary["ranked_count"] == len(recommendations["recommended"])
+    assert summary["excluded_count"] == len(recommendations["excluded"])
 
 
 def test_client_detail_has_profile_and_feedback(api):
@@ -83,6 +93,46 @@ def test_post_feedback_is_saved_and_shows_in_history(api):
     assert history[0]["id"] == saved["id"]
 
 
+def deal_history(api, client_id, deal_id):
+    return [f for f in api.get(f"/clients/{client_id}").json()["feedback"] if f["deal_id"] == deal_id]
+
+
+def test_post_feedback_replaces_the_earlier_reaction_to_that_deal(api):
+    api.post("/feedback", json={"client_id": "C-01", "deal_id": "D-117", "reaction": "up"})
+    switched = api.post("/feedback", json={"client_id": "C-01", "deal_id": "D-117", "reaction": "down"})
+
+    assert switched.status_code == 201
+    history = deal_history(api, "C-01", "D-117")
+    assert [(f["id"], f["reaction"]) for f in history] == [(switched.json()["id"], "down")]
+
+
+def test_clear_reaction_leaves_the_deal_blank(api):
+    assert len(deal_history(api, "C-15", "D-101")) == 2
+
+    response = api.delete("/clients/C-15/deals/D-101/feedback")
+
+    assert response.status_code == 204
+    assert deal_history(api, "C-15", "D-101") == []
+    deal = next(r for r in api.get("/clients/C-15/recommendations").json()["recommended"] if r["deal_id"] == "D-101")
+    assert not any(f["kind"] == "feedback" and "this deal" in f["label"] for f in deal["score_factors"])
+
+
+@pytest.mark.parametrize("path", [
+    "/clients/C-NOPE/deals/D-101/feedback",
+    "/clients/C-01/deals/D-NOPE/feedback",
+])
+def test_clear_reaction_for_unknown_client_or_deal(api, path):
+    assert api.delete(path).status_code == 404
+
+
+def test_delete_feedback_removes_one_entry(api):
+    saved = api.post("/feedback", json={"client_id": "C-01", "deal_id": "D-117", "reaction": "up"}).json()
+
+    assert api.delete(f"/feedback/{saved['id']}").status_code == 204
+    assert deal_history(api, "C-01", "D-117") == []
+    assert api.delete(f"/feedback/{saved['id']}").status_code == 404
+
+
 def test_post_feedback_without_comment(api):
     response = api.post("/feedback", json={"client_id": "C-01", "deal_id": "D-101", "reaction": "down"})
     assert response.status_code == 201
@@ -109,6 +159,17 @@ def test_recommendations_shape(api):
     assert [r["rank"] for r in body["recommended"]] == list(range(1, len(body["recommended"]) + 1))
     assert all(r["explanation"] for r in body["recommended"])
     assert all(e["reasons"] for e in body["excluded"])
+    assert all([r["detail"] for r in e["rules"]] == e["reasons"] for e in body["excluded"])
+
+
+def test_recommended_deal_breakdown_matches_totals(api):
+    deal = api.get("/clients/C-01/recommendations").json()["recommended"][0]
+    b = deal["breakdown"]
+    assert abs(b["down_payment"] + b["closing_costs"] + b["setup_with_buffer"] - deal["cash_needed"]) <= 2
+    assert b["setup_costs"] == sum(item["cost"] for item in b["setup_items"])
+    mid = b["revenue"]["mid"] - b["annual_opex"] - b["cohost_fee"]["mid"] - b["debt_service"]
+    assert abs(mid - deal["cash_flow"]["mid"]) <= 3
+    assert deal["setting"] in {"lake_mountain", "beach_coastal", "urban_hybrid"}
 
 
 def test_new_feedback_changes_next_recommendations(api):

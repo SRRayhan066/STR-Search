@@ -1,5 +1,5 @@
 from app.domain.finance import deal_numbers
-from app.domain.rules import broken_rules
+from app.domain.rules import broken_rules, rule_checks
 from tests.factories import MARKETS, make_client, make_deal, make_numbers
 
 
@@ -73,3 +73,12 @@ def test_every_broken_rule_is_reported():
     client = make_client(avoid_markets=["Poconos"], min_bedrooms=6)
     reasons = broken_rules(make_deal(), client, make_numbers(cash_needed=400000, coc_low=0.01), MARKETS)
     assert len(reasons) == 4
+
+
+def test_rule_checks_name_the_rule_for_each_reason():
+    client = make_client(avoid_markets=["Poconos"], min_bedrooms=5)
+    checks = rule_checks(make_deal(), client, make_numbers(cash_needed=310000, coc_low=0.01), MARKETS)
+    assert [check["rule"] for check in checks] == ["budget", "market", "bedrooms", "returns"]
+    assert [check["detail"] for check in checks] == broken_rules(
+        make_deal(), client, make_numbers(cash_needed=310000, coc_low=0.01), MARKETS,
+    )

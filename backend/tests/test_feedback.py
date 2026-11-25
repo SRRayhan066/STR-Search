@@ -37,7 +37,7 @@ def test_same_day_reactions_use_highest_id():
 
 
 def test_no_feedback_means_no_adjustment():
-    assert adjustment("D-1", []) == {"points": 0, "notes": []}
+    assert adjustment("D-1", []) == {"points": 0, "notes": [], "parts": []}
 
 
 def test_thumbs_down_on_deal():
@@ -48,7 +48,11 @@ def test_thumbs_down_on_deal():
 
 def test_thumbs_up_on_deal():
     result = adjustment("D-1", [reaction("D-1", "up")])
-    assert result == {"points": 10, "notes": ["Client gave this deal a thumbs-up"]}
+    assert result == {
+        "points": 10,
+        "notes": ["Client gave this deal a thumbs-up"],
+        "parts": [{"label": "Client liked this deal", "points": 10}],
+    }
 
 
 def test_reactions_to_other_deals_in_the_same_market():
