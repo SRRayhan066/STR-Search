@@ -174,7 +174,7 @@ the selected client. Build the whole UI with dummy data first (Tasks
 - [x] Add search by name, ID, or market.
 - [x] Add the filter chips.
 - [x] Highlight the selected client and link each card to its page.
-- [ ] Show a "No clients match" state.
+- [x] Show a "No clients match" state.
 
 ### Task 19: Build the client profile card
 

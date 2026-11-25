@@ -7,6 +7,14 @@ import { Suspense, useState } from "react";
 
 import { ClientSidebarHeader } from "@/components/clients/client-sidebar-header";
 import { ClientSummaryCard } from "@/components/clients/client-summary-card";
+import { Button } from "@/components/ui/button";
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from "@/components/ui/empty";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import {
   SidebarContent,
@@ -41,6 +49,11 @@ export function ClientList({ clients }: { clients: ClientSummary[] }) {
     if (next) {
       setFilter(next.value);
     }
+  }
+
+  function clearSearchAndFilter() {
+    setQuery("");
+    setFilter("all");
   }
 
   return (
@@ -79,9 +92,25 @@ export function ClientList({ clients }: { clients: ClientSummary[] }) {
       </ClientSidebarHeader>
       <SidebarContent>
         <SidebarGroup>
-          <Suspense fallback={<ClientMenu clients={visible} />}>
-            <ActiveClientMenu clients={visible} />
-          </Suspense>
+          {visible.length > 0 ? (
+            <Suspense fallback={<ClientMenu clients={visible} />}>
+              <ActiveClientMenu clients={visible} />
+            </Suspense>
+          ) : (
+            <Empty className="gap-3 px-3 py-6">
+              <EmptyHeader>
+                <EmptyTitle>No clients match</EmptyTitle>
+                <EmptyDescription className="text-xs">
+                  Try a different search or filter.
+                </EmptyDescription>
+              </EmptyHeader>
+              <EmptyContent>
+                <Button variant="outline" size="sm" onClick={clearSearchAndFilter}>
+                  Clear search and filter
+                </Button>
+              </EmptyContent>
+            </Empty>
+          )}
         </SidebarGroup>
       </SidebarContent>
     </>
