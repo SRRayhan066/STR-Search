@@ -250,13 +250,13 @@ them. Deal math and hard rules stay exactly as in Part A.
 
 ### Task 25: Set up Gemini
 
-- [ ] Get a free API key from Google AI Studio.
-- [ ] Add `GEMINI_API_KEY` and `GEMINI_MODEL` to `backend/.env` and
+- [x] Get a free API key from Google AI Studio.
+- [x] Add `GEMINI_API_KEY` and `GEMINI_MODEL` to `backend/.env` and
       `.env.example`.
-- [ ] Install the Google Gen AI SDK.
-- [ ] Keep every Gemini call in one module, so the provider can be
+- [x] Install the Google Gen AI SDK.
+- [x] Keep every Gemini call in one module, so the provider can be
       swapped later.
-- [ ] If Gemini fails or there is no key, fall back to the Part A
+- [x] If Gemini fails or there is no key, fall back to the Part A
       ranking.
 
 ### Task 26: Define the signal shape
