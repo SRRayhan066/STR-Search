@@ -184,3 +184,28 @@ def test_new_feedback_changes_next_recommendations(api):
     disliked = next(r for r in after if r["deal_id"] == top_deal)
     assert disliked["feedback_points"] <= -30
     assert disliked["rank"] > 1
+
+
+def test_new_feedback_refreshes_the_clients_notes(api, monkeypatch):
+    from app import signal_store
+    from app.domain.signals import ClientExtraction
+
+    seen = {}
+
+    def fake_extract(client, calls, feedback):
+        seen["comments"] = [f["comment"] for f in feedback]
+        return ClientExtraction.model_validate({"signals": [{
+            "feature": "privacy", "sentiment": "wants", "quote": "Too close to the neighbors.",
+            "source_kind": "feedback", "source_ref": "D-101", "origin": "inferred",
+        }], "alerts": []})
+
+    monkeypatch.setattr(signal_store.llm, "enabled", lambda: True)
+    monkeypatch.setattr(signal_store, "extract_client", fake_extract)
+
+    body = {"client_id": "C-01", "deal_id": "D-101", "reaction": "down", "comment": "Too close to the neighbors."}
+    assert api.post("/feedback", json=body).status_code == 201
+
+    assert "Too close to the neighbors." in seen["comments"]  # Gemini got the new comment
+    conn = app.dependency_overrides[get_conn]()
+    row = conn.execute("SELECT signals FROM client_signals WHERE client_id = 'C-01'").fetchone()
+    assert row["signals"][0]["feature"] == "privacy"

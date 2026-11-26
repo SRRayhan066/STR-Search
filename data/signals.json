@@ -1,0 +1,1002 @@
+{
+  "clients": {
+    "C-01": {
+      "signals": [
+        {
+          "feature": "cabin_feel",
+          "sentiment": "wants",
+          "quote": "newer cabins",
+          "source_kind": "call",
+          "source_ref": "2026-09-29",
+          "origin": "stated"
+        },
+        {
+          "feature": "views",
+          "sentiment": "wants",
+          "quote": "newer cabins with views",
+          "source_kind": "call",
+          "source_ref": "2026-09-29",
+          "origin": "stated"
+        },
+        {
+          "feature": "big_renovation",
+          "sentiment": "avoids",
+          "quote": "not the bigger renovation version of it",
+          "source_kind": "call",
+          "source_ref": "2026-10-15",
+          "origin": "stated"
+        },
+        {
+          "feature": "room_to_add",
+          "sentiment": "wants",
+          "quote": "Backyard feels too small for what we'd want to add.",
+          "source_kind": "feedback",
+          "source_ref": "D-141",
+          "origin": "inferred"
+        },
+        {
+          "feature": "privacy",
+          "sentiment": "wants",
+          "quote": "Too close to the neighbors.",
+          "source_kind": "feedback",
+          "source_ref": "D-120",
+          "origin": "inferred"
+        },
+        {
+          "feature": "views",
+          "sentiment": "wants",
+          "quote": "Great views, this is the vibe we want.",
+          "source_kind": "feedback",
+          "source_ref": "D-139",
+          "origin": "stated"
+        }
+      ],
+      "alerts": [
+        {
+          "kind": "budget",
+          "message": "Profile budget is $300K, but client said she wants to keep total cash under about $320K.",
+          "quote": "Wants to keep total cash under about $320K.",
+          "source_kind": "call",
+          "source_ref": "2026-10-15",
+          "due_date": null
+        }
+      ]
+    },
+    "C-02": {
+      "signals": [
+        {
+          "feature": "big_renovation",
+          "sentiment": "wants",
+          "quote": "Fine managing a heavier renovation if the tax benefit is there.",
+          "source_kind": "call",
+          "source_ref": "2026-08-14",
+          "origin": "stated"
+        }
+      ],
+      "alerts": []
+    },
+    "C-03": {
+      "signals": [
+        {
+          "feature": "waterfront",
+          "sentiment": "wants",
+          "quote": "Leaning beach.",
+          "source_kind": "call",
+          "source_ref": "2026-09-02",
+          "origin": "inferred"
+        },
+        {
+          "feature": "cabin_feel",
+          "sentiment": "avoids",
+          "quote": "Not interested in mountain cabins.",
+          "source_kind": "call",
+          "source_ref": "2026-09-02",
+          "origin": "stated"
+        }
+      ],
+      "alerts": [
+        {
+          "kind": "budget",
+          "message": "Profile budget range is $300K-$400K, but client said their range is $300K to $400K, and they have $500K available.",
+          "quote": "Their range is $300K to $400K, but later mentioned they have $500K available from a home sale.",
+          "source_kind": "call",
+          "source_ref": "2026-09-02",
+          "due_date": null
+        }
+      ]
+    },
+    "C-04": {
+      "signals": [
+        {
+          "feature": "move_in_ready",
+          "sentiment": "wants",
+          "quote": "turnkey",
+          "source_kind": "call",
+          "source_ref": "2026-10-01",
+          "origin": "stated"
+        },
+        {
+          "feature": "big_renovation",
+          "sentiment": "avoids",
+          "quote": "Oh sure, I'd love to fix a 1970s kitchen on vacation. Pass.",
+          "source_kind": "feedback",
+          "source_ref": "D-104",
+          "origin": "stated"
+        },
+        {
+          "feature": "big_renovation",
+          "sentiment": "avoids",
+          "quote": "Too much renovation for us.",
+          "source_kind": "feedback",
+          "source_ref": "D-122",
+          "origin": "stated"
+        },
+        {
+          "feature": "views",
+          "sentiment": "wants",
+          "quote": "Great views, this is the vibe we want.",
+          "source_kind": "feedback",
+          "source_ref": "D-120",
+          "origin": "stated"
+        }
+      ],
+      "alerts": []
+    },
+    "C-05": {
+      "signals": [
+        {
+          "feature": "waterfront",
+          "sentiment": "wants",
+          "quote": "Being on the water is a must for us now.",
+          "source_kind": "feedback",
+          "source_ref": "D-133",
+          "origin": "stated"
+        },
+        {
+          "feature": "waterfront",
+          "sentiment": "wants",
+          "quote": "The dock sold us.",
+          "source_kind": "feedback",
+          "source_ref": "D-138",
+          "origin": "inferred"
+        }
+      ],
+      "alerts": []
+    },
+    "C-06": {
+      "signals": [
+        {
+          "feature": "cabin_feel",
+          "sentiment": "wants",
+          "quote": "Doesn't have a cabin feel inside.",
+          "source_kind": "feedback",
+          "source_ref": "D-118",
+          "origin": "stated"
+        }
+      ],
+      "alerts": []
+    },
+    "C-07": {
+      "signals": [
+        {
+          "feature": "privacy",
+          "sentiment": "avoids",
+          "quote": "Too close to the neighbors.",
+          "source_kind": "feedback",
+          "source_ref": "D-129",
+          "origin": "stated"
+        }
+      ],
+      "alerts": []
+    },
+    "C-08": {
+      "signals": [
+        {
+          "feature": "ski_access",
+          "sentiment": "wants",
+          "quote": "wants a ski house within three hours",
+          "source_kind": "call",
+          "source_ref": "2026-09-10",
+          "origin": "stated"
+        },
+        {
+          "feature": "ski_access",
+          "sentiment": "wants",
+          "quote": "Still wants skiing above all.",
+          "source_kind": "call",
+          "source_ref": "2026-10-20",
+          "origin": "stated"
+        },
+        {
+          "feature": "cabin_feel",
+          "sentiment": "wants",
+          "quote": "Doesn't have a cabin feel inside.",
+          "source_kind": "feedback",
+          "source_ref": "D-128",
+          "origin": "inferred"
+        }
+      ],
+      "alerts": []
+    },
+    "C-09": {
+      "signals": [
+        {
+          "feature": "party_travel",
+          "sentiment": "avoids",
+          "quote": "Strong concern about parties damaging the house. Want somewhere families visit.",
+          "source_kind": "call",
+          "source_ref": "2026-10-08",
+          "origin": "stated"
+        },
+        {
+          "feature": "things_to_do",
+          "sentiment": "wants",
+          "quote": "Too far from anything to do.",
+          "source_kind": "feedback",
+          "source_ref": "D-145",
+          "origin": "inferred"
+        },
+        {
+          "feature": "party_travel",
+          "sentiment": "avoids",
+          "quote": "This is a party town, not what we want.",
+          "source_kind": "feedback",
+          "source_ref": "D-118",
+          "origin": "stated"
+        },
+        {
+          "feature": "privacy",
+          "sentiment": "wants",
+          "quote": "Too close to the neighbors.",
+          "source_kind": "feedback",
+          "source_ref": "D-127",
+          "origin": "inferred"
+        },
+        {
+          "feature": "privacy",
+          "sentiment": "wants",
+          "quote": "Too close to the neighbors.",
+          "source_kind": "feedback",
+          "source_ref": "D-105",
+          "origin": "inferred"
+        }
+      ],
+      "alerts": []
+    },
+    "C-10": {
+      "signals": [
+        {
+          "feature": "cabin_feel",
+          "sentiment": "wants",
+          "quote": "Doesn't have a cabin feel inside.",
+          "source_kind": "feedback",
+          "source_ref": "D-143",
+          "origin": "stated"
+        },
+        {
+          "feature": "cabin_feel",
+          "sentiment": "wants",
+          "quote": "Doesn't have a cabin feel inside.",
+          "source_kind": "feedback",
+          "source_ref": "D-104",
+          "origin": "stated"
+        }
+      ],
+      "alerts": []
+    },
+    "C-11": {
+      "signals": [
+        {
+          "feature": "newer_build",
+          "sentiment": "wants",
+          "quote": "Wants Shenandoah or north Georgia, newer build, light work only. Budget $260K.",
+          "source_kind": "call",
+          "source_ref": "2026-09-25",
+          "origin": "stated"
+        },
+        {
+          "feature": "privacy",
+          "sentiment": "avoids",
+          "quote": "Too close to the neighbors.",
+          "source_kind": "feedback",
+          "source_ref": "D-113",
+          "origin": "stated"
+        },
+        {
+          "feature": "privacy",
+          "sentiment": "avoids",
+          "quote": "Too close to the neighbors.",
+          "source_kind": "feedback",
+          "source_ref": "D-124",
+          "origin": "stated"
+        }
+      ],
+      "alerts": []
+    },
+    "C-12": {
+      "signals": [
+        {
+          "feature": "other",
+          "sentiment": "wants",
+          "quote": "somewhere we'd actually want to vacation, maybe mountains or a lake.",
+          "source_kind": "call",
+          "source_ref": "2026-11-10",
+          "origin": "stated"
+        }
+      ],
+      "alerts": []
+    },
+    "C-13": {
+      "signals": [
+        {
+          "feature": "privacy",
+          "sentiment": "wants",
+          "quote": "Likes secluded cabins",
+          "source_kind": "call",
+          "source_ref": "2026-10-20",
+          "origin": "stated"
+        },
+        {
+          "feature": "cabin_feel",
+          "sentiment": "wants",
+          "quote": "Likes secluded cabins",
+          "source_kind": "call",
+          "source_ref": "2026-10-20",
+          "origin": "stated"
+        },
+        {
+          "feature": "views",
+          "sentiment": "wants",
+          "quote": "Great views, this is the vibe we want.",
+          "source_kind": "feedback",
+          "source_ref": "D-110",
+          "origin": "stated"
+        },
+        {
+          "feature": "big_renovation",
+          "sentiment": "avoids",
+          "quote": "Too much renovation for us.",
+          "source_kind": "feedback",
+          "source_ref": "D-105",
+          "origin": "stated"
+        },
+        {
+          "feature": "room_to_add",
+          "sentiment": "wants",
+          "quote": "What would the hot tub add?",
+          "source_kind": "feedback",
+          "source_ref": "D-138",
+          "origin": "inferred"
+        }
+      ],
+      "alerts": [
+        {
+          "kind": "deadline",
+          "message": "Must identify a property by December 20 for the 1031 exchange.",
+          "quote": "Must identify a property by December 20.",
+          "source_kind": "call",
+          "source_ref": "2026-10-20",
+          "due_date": "2026-12-20"
+        }
+      ]
+    },
+    "C-14": {
+      "signals": [
+        {
+          "feature": "things_to_do",
+          "sentiment": "avoids",
+          "quote": "Too far from anything to do.",
+          "source_kind": "feedback",
+          "source_ref": "D-137",
+          "origin": "stated"
+        }
+      ],
+      "alerts": []
+    },
+    "C-15": {
+      "signals": [
+        {
+          "feature": "waterfront",
+          "sentiment": "wants",
+          "quote": "Wants a second on the water, Florida panhandle or Gulf coast.",
+          "source_kind": "call",
+          "source_ref": "2026-08-28",
+          "origin": "stated"
+        },
+        {
+          "feature": "big_renovation",
+          "sentiment": "wants",
+          "quote": "Comfortable with a big renovation.",
+          "source_kind": "call",
+          "source_ref": "2026-08-28",
+          "origin": "stated"
+        },
+        {
+          "feature": "things_to_do",
+          "sentiment": "avoids",
+          "quote": "Too far from anything to do.",
+          "source_kind": "feedback",
+          "source_ref": "D-111",
+          "origin": "inferred"
+        },
+        {
+          "feature": "privacy",
+          "sentiment": "avoids",
+          "quote": "Too close to the neighbors.",
+          "source_kind": "feedback",
+          "source_ref": "D-103",
+          "origin": "inferred"
+        }
+      ],
+      "alerts": []
+    }
+  },
+  "deals": {
+    "D-101": [
+      {
+        "feature": "room_to_add",
+        "quote": "Large fenced backyard ready for a pool"
+      }
+    ],
+    "D-102": [
+      {
+        "feature": "move_in_ready",
+        "quote": "Updated kitchen and baths"
+      },
+      {
+        "feature": "near_water",
+        "quote": "Fifteen minutes to the beach"
+      },
+      {
+        "feature": "newer_build",
+        "quote": "Roof replaced in 2022"
+      }
+    ],
+    "D-103": [
+      {
+        "feature": "move_in_ready",
+        "quote": "Updated kitchen and baths"
+      }
+    ],
+    "D-104": [
+      {
+        "feature": "room_to_add",
+        "quote": "Garage can convert to a bedroom"
+      },
+      {
+        "feature": "move_in_ready",
+        "quote": "Recently updated interior"
+      },
+      {
+        "feature": "big_renovation",
+        "quote": "Interior dated; budgeted paint and fixtures"
+      }
+    ],
+    "D-105": [
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      },
+      {
+        "feature": "room_to_add",
+        "quote": "Flat backyard with room for a sauna"
+      },
+      {
+        "feature": "ski_access",
+        "quote": "Ten minutes to ski lifts"
+      }
+    ],
+    "D-106": [
+      {
+        "feature": "things_to_do",
+        "quote": "Walkable to event venues"
+      },
+      {
+        "feature": "move_in_ready",
+        "quote": "Recently updated interior"
+      },
+      {
+        "feature": "room_to_add",
+        "quote": "Garage can convert to a bedroom"
+      }
+    ],
+    "D-107": [
+      {
+        "feature": "newer_build",
+        "quote": "Newer build with low maintenance"
+      },
+      {
+        "feature": "cabin_feel",
+        "quote": "Classic log-cabin interior"
+      },
+      {
+        "feature": "ski_access",
+        "quote": "Ten minutes to ski lifts"
+      },
+      {
+        "feature": "newer_build",
+        "quote": "Roof replaced in 2022"
+      }
+    ],
+    "D-108": [
+      {
+        "feature": "newer_build",
+        "quote": "Newer build with low maintenance"
+      },
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      },
+      {
+        "feature": "room_to_add",
+        "quote": "Flat backyard with room for a sauna"
+      },
+      {
+        "feature": "big_renovation",
+        "quote": "Interior dated; budgeted paint and fixtures"
+      }
+    ],
+    "D-109": [
+      {
+        "feature": "privacy",
+        "quote": "Wooded lot with good privacy"
+      },
+      {
+        "feature": "room_to_add",
+        "quote": "Flat backyard with room for a sauna"
+      },
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      }
+    ],
+    "D-110": [
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      },
+      {
+        "feature": "cabin_feel",
+        "quote": "Classic log-cabin interior"
+      },
+      {
+        "feature": "views",
+        "quote": "Long-range mountain views from the main deck"
+      }
+    ],
+    "D-111": [
+      {
+        "feature": "near_water",
+        "quote": "Fifteen minutes to the beach"
+      }
+    ],
+    "D-112": [
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      },
+      {
+        "feature": "views",
+        "quote": "Long-range mountain views from the main deck"
+      },
+      {
+        "feature": "cabin_feel",
+        "quote": "Classic log-cabin interior"
+      }
+    ],
+    "D-113": [
+      {
+        "feature": "privacy",
+        "quote": "Wooded lot with good privacy"
+      },
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      },
+      {
+        "feature": "newer_build",
+        "quote": "Newer build with low maintenance"
+      }
+    ],
+    "D-114": [
+      {
+        "feature": "room_to_add",
+        "quote": "Garage can convert to a bedroom"
+      },
+      {
+        "feature": "move_in_ready",
+        "quote": "Recently updated interior"
+      },
+      {
+        "feature": "things_to_do",
+        "quote": "Close to downtown dining"
+      },
+      {
+        "feature": "newer_build",
+        "quote": "Roof replaced in 2022"
+      }
+    ],
+    "D-115": [
+      {
+        "feature": "move_in_ready",
+        "quote": "Updated kitchen and baths"
+      }
+    ],
+    "D-116": [
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      },
+      {
+        "feature": "newer_build",
+        "quote": "Newer build with low maintenance"
+      },
+      {
+        "feature": "privacy",
+        "quote": "Wooded lot with good privacy"
+      },
+      {
+        "feature": "room_to_add",
+        "quote": "adds game room and sauna"
+      }
+    ],
+    "D-117": [
+      {
+        "feature": "views",
+        "quote": "Long-range mountain views from the main deck"
+      },
+      {
+        "feature": "newer_build",
+        "quote": "Newer build with low maintenance"
+      },
+      {
+        "feature": "privacy",
+        "quote": "Wooded lot with good privacy"
+      }
+    ],
+    "D-118": [
+      {
+        "feature": "things_to_do",
+        "quote": "Close to downtown dining"
+      },
+      {
+        "feature": "room_to_add",
+        "quote": "Big backyard for pickleball and mini golf"
+      }
+    ],
+    "D-119": [
+      {
+        "feature": "room_to_add",
+        "quote": "Flat backyard with room for a sauna"
+      },
+      {
+        "feature": "ski_access",
+        "quote": "Ten minutes to ski lifts"
+      },
+      {
+        "feature": "privacy",
+        "quote": "Wooded lot with good privacy"
+      }
+    ],
+    "D-120": [
+      {
+        "feature": "privacy",
+        "quote": "Wooded lot with good privacy"
+      },
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      },
+      {
+        "feature": "ski_access",
+        "quote": "Ten minutes to ski lifts"
+      }
+    ],
+    "D-121": [
+      {
+        "feature": "things_to_do",
+        "quote": "Close to downtown dining"
+      },
+      {
+        "feature": "room_to_add",
+        "quote": "Big backyard for pickleball and mini golf"
+      },
+      {
+        "feature": "move_in_ready",
+        "quote": "Recently updated interior"
+      }
+    ],
+    "D-122": [
+      {
+        "feature": "newer_build",
+        "quote": "Newer build with low maintenance"
+      },
+      {
+        "feature": "ski_access",
+        "quote": "Ten minutes to ski lifts"
+      },
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      }
+    ],
+    "D-123": [
+      {
+        "feature": "room_to_add",
+        "quote": "Flat backyard with room for a sauna"
+      },
+      {
+        "feature": "ski_access",
+        "quote": "Ten minutes to ski lifts"
+      },
+      {
+        "feature": "views",
+        "quote": "Long-range mountain views from the main deck"
+      }
+    ],
+    "D-124": [
+      {
+        "feature": "privacy",
+        "quote": "Wooded lot with good privacy"
+      },
+      {
+        "feature": "ski_access",
+        "quote": "Ten minutes to ski lifts"
+      },
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      }
+    ],
+    "D-125": [
+      {
+        "feature": "party_travel",
+        "quote": "Walkable to event venues"
+      },
+      {
+        "feature": "room_to_add",
+        "quote": "Big backyard for pickleball and mini golf"
+      }
+    ],
+    "D-126": [
+      {
+        "feature": "privacy",
+        "quote": "Wooded lot with good privacy"
+      },
+      {
+        "feature": "views",
+        "quote": "Long-range mountain views from the main deck"
+      },
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      }
+    ],
+    "D-127": [
+      {
+        "feature": "move_in_ready",
+        "quote": "Recently updated interior"
+      },
+      {
+        "feature": "room_to_add",
+        "quote": "Garage can convert to a bedroom"
+      }
+    ],
+    "D-128": [
+      {
+        "feature": "views",
+        "quote": "Long-range mountain views from the main deck"
+      },
+      {
+        "feature": "ski_access",
+        "quote": "Ten minutes to ski lifts"
+      },
+      {
+        "feature": "room_to_add",
+        "quote": "Flat backyard with room for a sauna"
+      }
+    ],
+    "D-129": [
+      {
+        "feature": "room_to_add",
+        "quote": "Large fenced backyard ready for a pool"
+      }
+    ],
+    "D-130": [
+      {
+        "feature": "move_in_ready",
+        "quote": "Updated kitchen and baths"
+      }
+    ],
+    "D-131": [
+      {
+        "feature": "waterfront",
+        "quote": "Lakefront with private dock"
+      },
+      {
+        "feature": "privacy",
+        "quote": "Wooded lot with good privacy"
+      },
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      },
+      {
+        "feature": "big_renovation",
+        "quote": "Interior dated; budgeted paint and fixtures."
+      }
+    ],
+    "D-132": [
+      {
+        "feature": "newer_build",
+        "quote": "Newer build with low maintenance"
+      },
+      {
+        "feature": "ski_access",
+        "quote": "Ten minutes to ski lifts"
+      },
+      {
+        "feature": "views",
+        "quote": "Long-range mountain views from the main deck"
+      }
+    ],
+    "D-133": [
+      {
+        "feature": "waterfront",
+        "quote": "Lakefront with private dock"
+      },
+      {
+        "feature": "newer_build",
+        "quote": "Newer build with low maintenance"
+      },
+      {
+        "feature": "cabin_feel",
+        "quote": "Classic log-cabin interior"
+      }
+    ],
+    "D-134": [
+      {
+        "feature": "things_to_do",
+        "quote": "Walkable to event venues"
+      },
+      {
+        "feature": "things_to_do",
+        "quote": "Close to downtown dining"
+      }
+    ],
+    "D-135": [
+      {
+        "feature": "room_to_add",
+        "quote": "office converts to 5th bedroom"
+      },
+      {
+        "feature": "room_to_add",
+        "quote": "Large fenced backyard ready for a pool"
+      }
+    ],
+    "D-136": [
+      {
+        "feature": "privacy",
+        "quote": "Wooded lot with good privacy"
+      },
+      {
+        "feature": "room_to_add",
+        "quote": "Flat backyard with room for a sauna"
+      },
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      },
+      {
+        "feature": "big_renovation",
+        "quote": "Interior dated; budgeted paint and fixtures."
+      }
+    ],
+    "D-137": [
+      {
+        "feature": "newer_build",
+        "quote": "Newer build with low maintenance"
+      },
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      },
+      {
+        "feature": "views",
+        "quote": "Long-range mountain views from the main deck"
+      }
+    ],
+    "D-138": [
+      {
+        "feature": "waterfront",
+        "quote": "Lakefront with private dock"
+      },
+      {
+        "feature": "privacy",
+        "quote": "Wooded lot with good privacy"
+      },
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      }
+    ],
+    "D-139": [
+      {
+        "feature": "move_in_ready",
+        "quote": "Updated kitchen and baths"
+      },
+      {
+        "feature": "room_to_add",
+        "quote": "Large fenced backyard ready for a pool"
+      }
+    ],
+    "D-140": [
+      {
+        "feature": "newer_build",
+        "quote": "Newer build with low maintenance"
+      },
+      {
+        "feature": "near_water",
+        "quote": "Short walk to lake access"
+      },
+      {
+        "feature": "room_to_add",
+        "quote": "Flat backyard with room for a sauna"
+      }
+    ],
+    "D-141": [
+      {
+        "feature": "move_in_ready",
+        "quote": "Updated kitchen and baths"
+      }
+    ],
+    "D-142": [
+      {
+        "feature": "room_to_add",
+        "quote": "Large fenced backyard ready for a pool"
+      }
+    ],
+    "D-143": [
+      {
+        "feature": "things_to_do",
+        "quote": "Close to downtown dining"
+      },
+      {
+        "feature": "move_in_ready",
+        "quote": "Recently updated interior"
+      },
+      {
+        "feature": "big_renovation",
+        "quote": "Interior dated; budgeted paint and fixtures."
+      }
+    ],
+    "D-144": [
+      {
+        "feature": "waterfront",
+        "quote": "Lakefront with private dock"
+      },
+      {
+        "feature": "views",
+        "quote": "Long-range mountain views from the main deck"
+      },
+      {
+        "feature": "ski_access",
+        "quote": "Ten minutes to ski lifts"
+      }
+    ],
+    "D-145": [
+      {
+        "feature": "ski_access",
+        "quote": "Ten minutes to ski lifts"
+      },
+      {
+        "feature": "newer_build",
+        "quote": "Newer build with low maintenance"
+      },
+      {
+        "feature": "cabin_feel",
+        "quote": "Classic log-cabin interior"
+      }
+    ]
+  }
+}

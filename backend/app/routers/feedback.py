@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from app.db import get_conn
 from app.schemas import FeedbackIn, FeedbackOut
+from app.signal_store import refresh_client
 
 router = APIRouter()
 
@@ -20,7 +21,7 @@ def create_feedback(feedback: FeedbackIn, conn=Depends(get_conn)):
         "DELETE FROM feedback WHERE client_id = %s AND deal_id = %s",
         (feedback.client_id, feedback.deal_id),
     )
-    return conn.execute(
+    saved = conn.execute(
         """
         INSERT INTO feedback (client_id, deal_id, reaction, comment, created_at)
         VALUES (%s, %s, %s, %s, CURRENT_DATE)
@@ -28,6 +29,9 @@ def create_feedback(feedback: FeedbackIn, conn=Depends(get_conn)):
         """,
         (feedback.client_id, feedback.deal_id, feedback.reaction, feedback.comment),
     ).fetchone()
+    # Part B: read the client's words again so the new comment shapes their notes
+    refresh_client(conn, feedback.client_id)
+    return saved
 
 
 @router.delete("/feedback/{feedback_id}", status_code=204)

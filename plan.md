@@ -274,14 +274,14 @@ them. Deal math and hard rules stay exactly as in Part A.
 
 ### Task 27: Extract signals with Gemini
 
-- [ ] Write the prompt that turns a client's calls and comments into
+- [x] Write the prompt that turns a client's calls and comments into
       signals and alerts, built from the feature list.
-- [ ] Tag each deal's highlights and analyst notes with features.
-- [ ] Check that every quote appears in its source text; drop any
+- [x] Tag each deal's highlights and analyst notes with features.
+- [x] Check that every quote appears in its source text; drop any
       that don't.
-- [ ] Save signals and deal features in the database.
-- [ ] Re-extract a client's signals when new feedback is posted.
-- [ ] Save the extracted signals for the seed data, so the app shows
+- [x] Save signals and deal features in the database.
+- [x] Re-extract a client's signals when new feedback is posted.
+- [x] Save the extracted signals for the seed data, so the app shows
       Part B without an API key.
 
 ### Task 28: Use signals in ranking

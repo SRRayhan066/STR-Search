@@ -31,7 +31,7 @@ def test_client_signal_rejects_unknown_feature():
     with pytest.raises(ValidationError):
         ClientSignal(
             feature="hot_tub",
-            sentiment="liked",
+            sentiment="wants",
             quote="What would the hot tub add?",
             source_kind="feedback",
             source_ref="D-132",
@@ -43,7 +43,7 @@ def test_extraction_parses_gemini_style_json():
     extraction = ClientExtraction.model_validate_json("""
     {
       "signals": [{
-        "feature": "ski_access", "sentiment": "liked", "quote": "Still wants skiing above all.",
+        "feature": "ski_access", "sentiment": "wants", "quote": "Still wants skiing above all.",
         "source_kind": "call", "source_ref": "2026-10-20", "origin": "stated"
       }],
       "alerts": [{

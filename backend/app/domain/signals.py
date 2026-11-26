@@ -36,7 +36,7 @@ FEATURES: dict[Feature, str] = {
     "other": "A preference that fits none of the features above. Shown to the rep; never scored.",
 }
 
-Sentiment = Literal["liked", "disliked"]
+Sentiment = Literal["wants", "avoids"]
 SourceKind = Literal["call", "feedback"]
 Origin = Literal["stated", "inferred"]
 AlertKind = Literal["deadline", "budget", "other"]
@@ -44,7 +44,9 @@ AlertKind = Literal["deadline", "budget", "other"]
 
 class ClientSignal(BaseModel):
     feature: Feature
-    sentiment: Sentiment
+    sentiment: Sentiment = Field(
+        description="wants if the client wants this feature in a property, avoids if they want a property without it."
+    )
     quote: str = Field(description="Exact words copied from the source text.")
     source_kind: SourceKind = Field(description="call for a call summary, feedback for a deal comment.")
     source_ref: str = Field(description="The call date (YYYY-MM-DD) or the deal id (e.g. D-110).")
@@ -53,7 +55,9 @@ class ClientSignal(BaseModel):
 
 class RepAlert(BaseModel):
     kind: AlertKind
-    message: str = Field(description="One short sentence for the rep.")
+    message: str = Field(
+        description="One short sentence for the rep. For a profile difference, say what the profile says and what the client said."
+    )
     quote: str = Field(description="Exact words copied from the source text.")
     source_kind: SourceKind
     source_ref: str = Field(description="The call date (YYYY-MM-DD) or the deal id (e.g. D-110).")
@@ -73,3 +77,7 @@ class DealFeatureTag(BaseModel):
 class DealFeatures(BaseModel):
     deal_id: str
     features: list[DealFeatureTag]
+
+
+class DealTagging(BaseModel):
+    deals: list[DealFeatures]
