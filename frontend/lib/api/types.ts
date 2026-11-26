@@ -189,3 +189,60 @@ export interface FeedbackInput {
 export interface FeedbackOut extends FeedbackItem {
   client_id: string;
 }
+
+export type Feature =
+  | "ski_access"
+  | "waterfront"
+  | "near_water"
+  | "views"
+  | "privacy"
+  | "newer_build"
+  | "move_in_ready"
+  | "big_renovation"
+  | "room_to_add"
+  | "cabin_feel"
+  | "party_travel"
+  | "things_to_do"
+  | "other";
+
+export interface ClientSignal {
+  feature: Feature;
+  sentiment: "wants" | "avoids";
+  quote: string;
+  source_kind: "call" | "feedback";
+  source_ref: string;
+  origin: "stated" | "inferred";
+}
+
+export interface RepAlert {
+  kind: "deadline" | "budget" | "other";
+  message: string;
+  quote: string;
+  source_kind: "call" | "feedback";
+  source_ref: string;
+  due_date: string | null;
+}
+
+export interface MarketSuggestion {
+  market: string;
+  state: string;
+  setting: Setting;
+  deal_count: number;
+  deal_ids: string[];
+  preferred: boolean;
+  reasons: string[];
+}
+
+export interface CallSummary {
+  call_date: string;
+  summary: string;
+}
+
+export interface Insights {
+  client_id: string;
+  where_to_buy: MarketSuggestion[];
+  signals: ClientSignal[];
+  other: ClientSignal[];
+  alerts: RepAlert[];
+  calls: CallSummary[];
+}

@@ -198,6 +198,15 @@ export function RecommendedDealCard({
                   {rankChange > 0 ? `↑${rankChange}` : `↓${-rankChange}`}
                 </Badge>
               )}
+              {deal.part_a_rank !== deal.rank && (
+                <Badge
+                  variant="outline"
+                  className="rounded-sm font-mono text-[11.5px] text-muted-foreground"
+                  aria-label={`Rank ${deal.part_a_rank} without what the client said`}
+                >
+                  Part A #{deal.part_a_rank}
+                </Badge>
+              )}
             </CardTitle>
             <CardDescription className="text-[13px]">
               {details.join(" · ")}

@@ -3,40 +3,16 @@
 Work through these phases in order and check off each task as you
 complete it.
 
-## Phase 0 --- Technology Preparation
-
-### Task 1: Quick overview of FastAPI
-
-- [ ] Understand what FastAPI is and compare it at a high level with
-      Express.js/NestJS.
-- [ ] Create a basic FastAPI project.
-- [ ] Learn routing and HTTP methods.
-- [ ] Understand path parameters, query parameters, request bodies,
-      and response models.
-- [ ] Learn Pydantic validation.
-- [ ] Understand routers and basic project organization.
-- [ ] Learn how FastAPI connects to PostgreSQL.
-
-### Task 2: Quick overview of Supabase
-
-- [ ] Understand Supabase and its relationship with PostgreSQL.
-- [ ] Create a Supabase project.
-- [ ] Learn tables, rows, columns, and relationships.
-- [ ] Explore the SQL Editor and basic SQL CRUD operations.
-- [ ] Learn how FastAPI connects to Supabase PostgreSQL.
-- [ ] Learn how to run the provided `seed.sql`.
-- [ ] Skip Supabase Auth; authentication is out of scope.
-
 ## Phase 1 --- Understanding the Data
 
-### Task 3: Inspect the provided files
+### Task 1: Inspect the provided files
 
 - [x] Read `deals.json`, `clients.json`, `markets.json`,
       `feedback.json`, and `call_summaries.json`.
 - [x] Inspect `seed.sql`.
 - [x] Read the provided README.
 
-### Task 4: Understand the data relationships
+### Task 2: Understand the data relationships
 
 - [x] Identify how clients, deals, and markets relate.
 - [x] Identify how feedback connects a client to a deal.
@@ -44,7 +20,7 @@ complete it.
 - [x] Note missing, inconsistent, or messy data.
 - [x] Preserve the original record IDs.
 
-### Task 5: Understand the financial calculations
+### Task 3: Understand the financial calculations
 
 - [x] Understand cash needed.
 - [x] Understand yearly debt service for a 30-year fixed loan.
@@ -54,21 +30,21 @@ complete it.
 
 ## Phase 2 --- Backend Development
 
-### Task 6: Initialize the backend
+### Task 4: Initialize the backend
 
 - [x] Create a FastAPI project and Python virtual environment.
 - [x] Install dependencies.
 - [x] Configure environment variables.
 - [x] Set up the database connection.
 
-### Task 7: Set up the database
+### Task 5: Set up the database
 
 - [x] Create/configure the PostgreSQL database in Supabase.
 - [x] Run the provided `seed.sql`.
 - [x] Verify inserted records and table relationships.
 - [x] Preserve original record IDs.
 
-### Task 8: Implement financial calculations
+### Task 6: Implement financial calculations
 
 - [x] Calculate cash needed for each client-deal combination.
 - [x] Calculate yearly debt service.
@@ -77,7 +53,7 @@ complete it.
 - [x] Keep calculation functions separate from API route handlers.
 - [x] Add tests for calculations.
 
-### Task 9: Implement hard-rule filtering
+### Task 7: Implement hard-rule filtering
 
 - [x] Exclude deals where cash needed exceeds the client's budget.
 - [x] Allow flexible-budget clients up to 10% over budget.
@@ -89,7 +65,7 @@ complete it.
       be zero or higher.
 - [x] Record the specific reason each deal was excluded.
 
-### Task 10: Implement the ranking algorithm
+### Task 8: Implement the ranking algorithm
 
 - [x] Rank deals that pass all hard rules.
 - [x] Reflect the client's main focus: cash flow, tax savings,
@@ -98,14 +74,14 @@ complete it.
 - [x] Keep ranking logic understandable and testable.
 - [ ] Document ranking assumptions.
 
-### Task 11: Generate recommendation explanations
+### Task 9: Generate recommendation explanations
 
 - [x] Give each recommended deal a short, human-readable explanation.
 - [x] Explain which client preferences or financial factors influenced
       its ranking.
 - [x] Avoid unsupported claims.
 
-### Task 12: Implement API endpoints
+### Task 10: Implement API endpoints
 
 - [x] `GET /clients` --- list clients with a short summary each.
 - [x] `GET /clients/{id}` --- return a client's profile and feedback
@@ -119,14 +95,14 @@ complete it.
       (`app/schemas.py`).
 - [ ] Add other endpoints if your design needs them.
 
-### Task 13: Make feedback affect recommendations
+### Task 11: Make feedback affect recommendations
 
 - [x] Save new feedback in the database.
 - [x] Consider relevant feedback when generating the next
       recommendations.
 - [x] Verify that new feedback can change the next recommendation set.
 
-### Task 14: Write backend tests
+### Task 12: Write backend tests
 
 - [x] Test financial calculations.
 - [x] Test hard-rule filtering and exclusion reasons.
@@ -139,14 +115,14 @@ complete it.
 The UI follows the completed design in `frontend/design/` (Deal Desk):
 a single screen with a header, a client sidebar, and a main area showing
 the selected client. Build the whole UI with dummy data first (Tasks
-16--22), then connect the real APIs (Task 23).
+14--20), then connect the real APIs (Task 21).
 
-### Task 15: Initialize the Next.js project
+### Task 13: Initialize the Next.js project
 
 - [x] Set up Next.js with TypeScript.
 - [x] Configure Tailwind CSS and shadcn/ui.
 
-### Task 16: Define types and dummy data
+### Task 14: Define types and dummy data
 
 - [x] Add TypeScript types in `lib/api/types.ts` that match the
       FastAPI response models (clients, client details, recommendations,
@@ -157,7 +133,7 @@ the selected client. Build the whole UI with dummy data first (Tasks
       deals, no excluded deals, no feedback, and an "unsure where to buy"
       client.
 
-### Task 17: Build the layout
+### Task 15: Build the layout
 
 - [x] Replace the default metadata and page with the app shell.
 - [x] Add the sticky header (STR Search / Deal Desk, rep indicator).
@@ -167,7 +143,7 @@ the selected client. Build the whole UI with dummy data first (Tasks
       the first client or shows an empty state.
 - [x] Keep the sidebar in the layout so it persists between clients.
 
-### Task 18: Build the sidebar
+### Task 16: Build the sidebar
 
 - [x] Show the client list with a count.
 - [x] Show a summary card per client: name, ID, focus, budget, markets, and ranked/excluded counts.
@@ -176,7 +152,7 @@ the selected client. Build the whole UI with dummy data first (Tasks
 - [x] Highlight the selected client and link each card to its page.
 - [x] Show a "No clients match" state.
 
-### Task 19: Build the client profile card
+### Task 17: Build the client profile card
 
 - [x] Show the name, ID, focus badge, and "Unsure where to buy" badge.
 - [x] Show the headline stats (ranked deals, excluded, reactions).
@@ -186,7 +162,7 @@ the selected client. Build the whole UI with dummy data first (Tasks
       wow factors) with a "None given" state.
 - [x] Show the onboarding notes.
 
-### Task 20: Build the tabs and the Recommended tab
+### Task 18: Build the tabs and the Recommended tab
 
 - [x] Add tabs: Recommended, Excluded, Feedback, and Insights (Insights
       is a placeholder until Phase 4) with counts.
@@ -198,7 +174,7 @@ the selected client. Build the whole UI with dummy data first (Tasks
       flow table, and analyst notes.
 - [x] Add "Show more" and the "No deals pass every hard rule" state.
 
-### Task 21: Build the Excluded and Feedback tabs
+### Task 19: Build the Excluded and Feedback tabs
 
 - [x] Show the per-rule summary of excluded deals.
 - [x] Show each excluded deal with the exact rule(s) it broke.
@@ -206,14 +182,14 @@ the selected client. Build the whole UI with dummy data first (Tasks
 - [x] Show the feedback history: reaction, deal, comment, and date.
 - [x] Show the "No feedback yet" state.
 
-### Task 22: Build the feedback controls (UI only)
+### Task 20: Build the feedback controls (UI only)
 
 - [x] Add thumbs-up and thumbs-down controls on each deal card.
 - [x] Add the optional comment field with Cancel and Save.
 - [x] Show a toast after saving.
 - [x] Handle it with local state for now.
 
-### Task 23: Integrate the backend APIs
+### Task 21: Integrate the backend APIs
 
 - [x] Add the API client in `lib/api/` using `NEXT_PUBLIC_API_URL`.
 - [x] Replace dummy data with `GET /clients`, `GET /clients/{id}`, and
@@ -224,7 +200,7 @@ the selected client. Build the whole UI with dummy data first (Tasks
 - [x] Run `npm run lint` and `npx tsc --noEmit` and fix all errors.
 - [ ] Test the full flow by hand against the running backend.
 
-### Task 24: Toggle reactions and delete feedback
+### Task 22: Toggle reactions and delete feedback
 
 Each deal has one current reaction per client. Pressing the active
 thumb again clears it; pressing the other thumb replaces it.
@@ -248,7 +224,7 @@ Approach: Gemini (Google AI Studio, free tier) reads call summaries
 and feedback comments into structured signals; Python code scores
 them. Deal math and hard rules stay exactly as in Part A.
 
-### Task 25: Set up Gemini
+### Task 23: Set up Gemini
 
 - [x] Get a free API key from Google AI Studio.
 - [x] Add `GEMINI_API_KEY` and `GEMINI_MODEL` to `backend/.env` and
@@ -259,7 +235,7 @@ them. Deal math and hard rules stay exactly as in Part A.
 - [x] If Gemini fails or there is no key, fall back to the Part A
       ranking.
 
-### Task 26: Define the signal shape
+### Task 24: Define the signal shape
 
 - [x] Choose a fixed list of features the business cares about (e.g.
       ski access, waterfront, privacy, newer build, renovation size,
@@ -272,7 +248,7 @@ them. Deal math and hard rules stay exactly as in Part A.
 - [x] Add a Pydantic model for rep alerts (deadlines, budget notes).
 - [x] Add a Pydantic model for a deal's features.
 
-### Task 27: Extract signals with Gemini
+### Task 25: Extract signals with Gemini
 
 - [x] Write the prompt that turns a client's calls and comments into
       signals and alerts, built from the feature list.
@@ -284,7 +260,7 @@ them. Deal math and hard rules stay exactly as in Part A.
 - [x] Save the extracted signals for the seed data, so the app shows
       Part B without an API key.
 
-### Task 28: Use signals in ranking
+### Task 26: Use signals in ranking
 
 - [x] Add a capped score nudge for deals that match or clash with a
       client's signals.
@@ -293,23 +269,23 @@ them. Deal math and hard rules stay exactly as in Part A.
 - [x] Test with saved signals (no live Gemini calls in tests), e.g.
       C-08's ski deal moves up.
 
-### Task 29: Where to buy and the Insights tab
+### Task 27: Where to buy and the Insights tab
 
-- [ ] Suggest the top markets for unsure clients, using setting,
+- [x] Suggest the top markets for unsure clients, using setting,
       typical traveler, signals, and how many deals pass for them.
-- [ ] Explain each suggested market; only suggest markets from the
+- [x] Explain each suggested market; only suggest markets from the
       data.
-- [ ] Update the frontend types for the new response fields.
-- [ ] Build the Insights tab: where to buy, signals with their source
+- [x] Update the frontend types for the new response fields.
+- [x] Build the Insights tab: where to buy, signals with their source
       (stated vs. inferred), "other" mentions, rep alerts, and call
       summaries.
-- [ ] Show each deal's rank change from Part A on its card.
-- [ ] Note the approach and its limits for the README, including how
+- [x] Show each deal's rank change from Part A on its card.
+- [x] Note the approach and its limits for the README, including how
       new features are added (a person approves them from "other").
 
 ## Phase 5 --- Finalization and Submission
 
-### Task 30: Review the complete application
+### Task 28: Review the complete application
 
 - [ ] Test the complete user journey.
 - [ ] Verify calculations against hand-worked examples.
@@ -317,7 +293,7 @@ them. Deal math and hard rules stay exactly as in Part A.
 - [ ] Verify excluded deals have clear reasons.
 - [ ] Verify feedback affects subsequent recommendations.
 
-### Task 31: Dockerize the application
+### Task 29: Dockerize the application
 
 - [ ] Add Docker configuration for frontend and backend.
 - [ ] Add Docker Compose configuration.
@@ -325,7 +301,7 @@ them. Deal math and hard rules stay exactly as in Part A.
 - [ ] Verify the app starts with `docker compose up`.
 - [ ] Document the test command.
 
-### Task 32: Prepare the README
+### Task 30: Prepare the README
 
 - [ ] Explain how to run the application.
 - [ ] Explain how recommendations work and why you chose that
@@ -338,7 +314,7 @@ them. Deal math and hard rules stay exactly as in Part A.
 - [ ] Explain where AI tools helped.
 - [ ] If the application uses an LLM, provide a rough cost per client.
 
-### Task 33: Prepare the demonstration video
+### Task 31: Prepare the demonstration video
 
 - [ ] Record an approximately 10-minute video.
 - [ ] Spend roughly the first five minutes demonstrating the
@@ -348,7 +324,7 @@ them. Deal math and hard rules stay exactly as in Part A.
 - [ ] Include an example of an AI tool making a mistake and explain
       how you caught it.
 
-### Task 34: Final submission
+### Task 32: Final submission
 
 - [ ] Publish a public Git repository containing frontend, backend,
       and tests.

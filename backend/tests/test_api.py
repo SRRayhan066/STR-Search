@@ -71,6 +71,7 @@ def test_client_detail_for_unknown_client(api):
     ("get", "/clients", "ClientSummary"),
     ("get", "/clients/{client_id}", "ClientDetail"),
     ("get", "/clients/{client_id}/recommendations", "Recommendations"),
+    ("get", "/clients/{client_id}/insights", "Insights"),
     ("post", "/feedback", "FeedbackOut"),
 ])
 def test_every_route_documents_its_response_model(api, method, path, model):
@@ -209,3 +210,21 @@ def test_new_feedback_refreshes_the_clients_notes(api, monkeypatch):
     conn = app.dependency_overrides[get_conn]()
     row = conn.execute("SELECT signals FROM client_signals WHERE client_id = 'C-01'").fetchone()
     assert row["signals"][0]["feature"] == "privacy"
+
+
+def test_insights_shape(api):
+    response = api.get("/clients/C-13/insights")
+    assert response.status_code == 200
+    insights = response.json()
+    assert set(insights) == {"client_id", "where_to_buy", "signals", "other", "alerts", "calls"}
+    assert all(s["feature"] != "other" for s in insights["signals"])
+    assert all(s["feature"] == "other" for s in insights["other"])
+    assert insights["calls"] == sorted(insights["calls"], key=lambda c: c["call_date"], reverse=True)
+    recommended = {d["deal_id"] for d in api.get("/clients/C-13/recommendations").json()["recommended"]}
+    for market in insights["where_to_buy"]:
+        assert market["deal_count"] == len(market["deal_ids"]) > 0
+        assert set(market["deal_ids"]) <= recommended
+
+
+def test_insights_for_unknown_client(api):
+    assert api.get("/clients/C-404/insights").status_code == 404

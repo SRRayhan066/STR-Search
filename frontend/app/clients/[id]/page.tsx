@@ -8,7 +8,7 @@ import {
   ClientProfileCardSkeleton,
 } from "@/components/clients/client-profile-card";
 import { ClientTabs, ClientTabsSkeleton } from "@/components/clients/client-tabs";
-import { getClient, getRecommendations } from "@/lib/api/client";
+import { getClient, getInsights, getRecommendations } from "@/lib/api/client";
 
 export async function generateMetadata({
   params,
@@ -39,16 +39,20 @@ export default function Page({ params }: PageProps<"/clients/[id]">) {
 
 async function ClientView({ params }: Pick<PageProps<"/clients/[id]">, "params">) {
   const { id } = await params;
-  const [client, recommendations] = await Promise.all([getClient(id), getRecommendations(id)]);
+  const [client, recommendations, insights] = await Promise.all([
+    getClient(id),
+    getRecommendations(id),
+    getInsights(id),
+  ]);
 
-  if (!client || !recommendations) {
+  if (!client || !recommendations || !insights) {
     notFound();
   }
 
   return (
     <ClientFeedbackProvider>
       <ClientProfileCard client={client} recommendations={recommendations} />
-      <ClientTabs client={client} recommendations={recommendations} />
+      <ClientTabs client={client} recommendations={recommendations} insights={insights} />
     </ClientFeedbackProvider>
   );
 }

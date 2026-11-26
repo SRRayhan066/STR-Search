@@ -1,23 +1,25 @@
+import { ClientInsights } from "@/components/clients/client-insights";
 import { FeedbackHistory } from "@/components/clients/feedback-history";
 import { ExcludedDeals } from "@/components/deals/excluded-deals";
 import { RecommendedDeals } from "@/components/deals/recommended-deals";
-import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@/components/ui/empty";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import type { ClientDetail, Recommendations } from "@/lib/api/types";
+import type { ClientDetail, Insights, Recommendations } from "@/lib/api/types";
 
 export function ClientTabs({
   client,
   recommendations,
+  insights,
 }: {
   client: ClientDetail;
   recommendations: Recommendations;
+  insights: Insights;
 }) {
   const tabs = [
     { value: "recommended", label: "Recommended", count: recommendations.recommended.length },
     { value: "excluded", label: "Excluded", count: recommendations.excluded.length },
     { value: "feedback", label: "Feedback", count: client.feedback.length },
-    { value: "insights", label: "Insights" },
+    { value: "insights", label: "Insights", count: insights.alerts.length || undefined },
   ];
 
   return (
@@ -48,14 +50,7 @@ export function ClientTabs({
         />
       </TabsContent>
       <TabsContent value="insights">
-        <Empty className="border bg-background">
-          <EmptyHeader>
-            <EmptyTitle>Insights are coming soon</EmptyTitle>
-            <EmptyDescription>
-              Market suggestions and signals from calls and feedback will appear here.
-            </EmptyDescription>
-          </EmptyHeader>
-        </Empty>
+        <ClientInsights insights={insights} />
       </TabsContent>
     </Tabs>
   );

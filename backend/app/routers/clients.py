@@ -4,7 +4,9 @@ from fastapi import APIRouter, Depends, HTTPException
 
 from app.db import get_conn
 from app.domain.recommend import recommend
-from app.schemas import ClientDetail, ClientSummary, Recommendations
+from app.domain.signal_points import client_wishes
+from app.domain.where_to_buy import suggest_markets
+from app.schemas import ClientDetail, ClientSummary, Insights, Recommendations
 
 router = APIRouter()
 
@@ -67,20 +69,55 @@ def get_client(client_id: str, conn=Depends(get_conn)):
     return client
 
 
-@router.get("/clients/{client_id}/recommendations", response_model=Recommendations)
-def get_recommendations(client_id: str, conn=Depends(get_conn)):
-    client = load_client(conn, client_id)
-    deals = conn.execute("SELECT * FROM deals ORDER BY id").fetchall()
-    markets = conn.execute("SELECT * FROM markets ORDER BY id").fetchall()
-    feedback = conn.execute(
-        "SELECT id, deal_id, reaction, comment, created_at FROM feedback WHERE client_id = %s",
-        (client_id,),
-    ).fetchall()
+def load_notes(conn, client_id: str) -> dict:
+    row = conn.execute(
+        "SELECT signals, alerts FROM client_signals WHERE client_id = %s", (client_id,)
+    ).fetchone()
+    return row or {"signals": [], "alerts": []}
 
-    row =conn.execute("SELECT signals FROM client_signals WHERE client_id = %s", (client_id,)).fetchone()
-    signals = row["signals"] if row else []
-    deal_features = {
+
+def load_deal_features(conn) -> dict[str, list[str]]:
+    return {
         r["deal_id"]: [tag["feature"] for tag in r["features"]]
         for r in conn.execute("SELECT deal_id, features FROM deal_features").fetchall()
     }
-    return recommend(client, deals, markets, feedback, signals, deal_features)
+
+
+def client_recommendations(conn, client: dict, notes: dict, deal_features: dict, markets: list[dict]) -> dict:
+    deals = conn.execute("SELECT * FROM deals ORDER BY id").fetchall()
+    feedback = conn.execute(
+        "SELECT id, deal_id, reaction, comment, created_at FROM feedback WHERE client_id = %s",
+        (client["id"],),
+    ).fetchall()
+    return recommend(client, deals, markets, feedback, notes["signals"], deal_features)
+
+
+@router.get("/clients/{client_id}/recommendations", response_model=Recommendations)
+def get_recommendations(client_id: str, conn=Depends(get_conn)):
+    client = load_client(conn, client_id)
+    markets = conn.execute("SELECT * FROM markets ORDER BY id").fetchall()
+    return client_recommendations(conn, client, load_notes(conn, client_id), load_deal_features(conn), markets)
+
+
+@router.get("/clients/{client_id}/insights", response_model=Insights)
+def get_insights(client_id: str, conn=Depends(get_conn)):
+    client = load_client(conn, client_id)
+    markets = conn.execute("SELECT * FROM markets ORDER BY id").fetchall()
+    notes = load_notes(conn, client_id)
+    deal_features = load_deal_features(conn)
+    recommendations = client_recommendations(conn, client, notes, deal_features, markets)
+    calls = conn.execute(
+        "SELECT call_date, summary FROM call_summaries WHERE client_id = %s ORDER BY call_date DESC",
+        (client_id,),
+    ).fetchall()
+
+    return {
+        "client_id": client_id,
+        "where_to_buy": suggest_markets(
+            client, markets, recommendations["recommended"], deal_features, client_wishes(notes["signals"])
+        ),
+        "signals": [s for s in notes["signals"] if s["feature"] != "other"],
+        "other": [s for s in notes["signals"] if s["feature"] == "other"],
+        "alerts": notes["alerts"],
+        "calls": calls,
+    }
