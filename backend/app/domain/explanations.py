@@ -47,6 +47,9 @@ def explain(client: dict, item: dict, best_value: float, option_count: int) -> l
     if "feedback" in item:
         phrases.extend(item["feedback"]["notes"])
 
+    if "signals" in item:
+        phrases.extend(item["signals"]["notes"])
+
     return phrases
 
 

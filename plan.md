@@ -286,11 +286,11 @@ them. Deal math and hard rules stay exactly as in Part A.
 
 ### Task 28: Use signals in ranking
 
-- [ ] Add a capped score nudge for deals that match or clash with a
+- [x] Add a capped score nudge for deals that match or clash with a
       client's signals.
-- [ ] Add signal factor chips and explanations that cite the source.
-- [ ] Return each deal's Part A rank alongside its new rank.
-- [ ] Test with saved signals (no live Gemini calls in tests), e.g.
+- [x] Add signal factor chips and explanations that cite the source.
+- [x] Return each deal's Part A rank alongside its new rank.
+- [x] Test with saved signals (no live Gemini calls in tests), e.g.
       C-08's ski deal moves up.
 
 ### Task 29: Where to buy and the Insights tab

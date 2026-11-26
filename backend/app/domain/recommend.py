@@ -4,11 +4,21 @@ from app.domain.finance import deal_numbers
 from app.domain.markets import find_market
 from app.domain.ranking import rank_deals
 from app.domain.rules import rule_checks
+from app.domain.signal_points import client_wishes, signal_adjustment
 
 
-def recommend(client: dict, deals: list[dict], markets: list[dict], feedback: list[dict] | None = None) -> dict:
+def recommend(
+    client: dict,
+    deals: list[dict],
+    markets: list[dict],
+    feedback: list[dict] | None = None,
+    signals: list[dict] | None = None,
+    deal_features: dict[str, list[str]] | None = None,
+) -> dict:
     reactions = latest_reactions(feedback or [])
     tallies = market_tallies(reactions, deals, markets)
+    wishes = client_wishes(signals or [])
+    deal_features = deal_features or {}
 
     candidates = []
     excluded = []
@@ -26,23 +36,31 @@ def recommend(client: dict, deals: list[dict], markets: list[dict], feedback: li
                 "numbers": numbers,
                 "market": market,
                 "feedback": feedback_adjustment(deal, market, reactions, tallies),
+                "signals": signal_adjustment(set(deal_features.get(deal["id"], [])), wishes),
             })
 
     ranked = add_explanations(client, rank_deals(client, candidates))
 
+    part_a =rank_deals(client, [{k: v for k, v in c.items() if k != "signals"} for c in candidates])
+    part_a_rank = {item["deal"]["id"]: rank for rank, item in enumerate(part_a, start=1)}
+
     return {
         "client_id": client["id"],
-        "recommended": [recommended_view(rank, item) for rank, item in enumerate(ranked, start=1)],
+        "recommended": [
+            recommended_view(rank, item, part_a_rank[item["deal"]["id"]])
+            for rank, item in enumerate(ranked, start=1)
+        ],
         "excluded": [excluded_view(item) for item in excluded],
     }
 
 
-def recommended_view(rank: int, item: dict) -> dict:
+def recommended_view(rank: int, item: dict, part_a_rank: int) -> dict:
     deal = item["deal"]
     numbers = item["numbers"]
     market = item["market"]
     return {
         "rank": rank,
+        "part_a_rank": part_a_rank,
         "deal_id": deal["id"],
         "address": deal.get("address"),
         "city": deal["city"],
@@ -65,6 +83,7 @@ def recommended_view(rank: int, item: dict) -> dict:
         "score": round(item["score"], 1),
         "score_factors": [{**factor, "points": round(factor["points"], 1)} for factor in item["factors"]],
         "feedback_points": item["feedback"]["points"],
+        "signal_points": round(item["signals"]["points"], 1),
         "explanation": item["explanation"],
     }
 

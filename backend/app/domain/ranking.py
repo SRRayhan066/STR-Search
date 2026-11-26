@@ -77,6 +77,9 @@ def score_factors(client: dict, candidate: dict, money_share: float) -> list[dic
     for part in candidate.get("feedback", {}).get("parts", []):
         factors.append({"label": part["label"], "points": part["points"], "kind": "feedback", "focus": False})
 
+    for part in candidate.get("signals", {}).get("parts", []):
+        factors.append({"label": part["label"], "points": part["points"], "kind": "signal", "focus": False})
+
     return factors
 
 
@@ -102,6 +105,9 @@ def rank_deals(client: dict, candidates: list[dict]) -> list[dict]:
         # The client's own thumbs-up/down reactions shift the score (see domain/feedback.py)
         if "feedback" in candidate:
             score += candidate["feedback"]["points"]
+
+        if "signals" in candidate:
+            score += candidate["signals"]["points"]
 
         factors = score_factors(client, candidate, money_share)
         ranked.append({

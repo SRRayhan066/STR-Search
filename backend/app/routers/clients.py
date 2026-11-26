@@ -76,4 +76,11 @@ def get_recommendations(client_id: str, conn=Depends(get_conn)):
         "SELECT id, deal_id, reaction, comment, created_at FROM feedback WHERE client_id = %s",
         (client_id,),
     ).fetchall()
-    return recommend(client, deals, markets, feedback)
+
+    row =conn.execute("SELECT signals FROM client_signals WHERE client_id = %s", (client_id,)).fetchone()
+    signals = row["signals"] if row else []
+    deal_features = {
+        r["deal_id"]: [tag["feature"] for tag in r["features"]]
+        for r in conn.execute("SELECT deal_id, features FROM deal_features").fetchall()
+    }
+    return recommend(client, deals, markets, feedback, signals, deal_features)

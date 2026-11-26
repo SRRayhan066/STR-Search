@@ -112,12 +112,13 @@ export interface DealBreakdown {
 export interface ScoreFactor {
   label: string;
   points: number;
-  kind: "money" | "preference" | "feedback";
+  kind: "money" | "preference" | "feedback" | "signal";
   focus: boolean;
 }
 
 export interface RecommendedDeal {
   rank: number;
+  part_a_rank: number;
   deal_id: string;
   address: string | null;
   city: string;
@@ -141,6 +142,7 @@ export interface RecommendedDeal {
   score_factors: ScoreFactor[];
   /** Score points added or removed by the client's own reactions. */
   feedback_points: number;
+  signal_points: number;
   explanation: string[];
 }
 

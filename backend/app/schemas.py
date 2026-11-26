@@ -121,12 +121,13 @@ class ScoreFactor(BaseModel):
     """One part of a deal's fit score. A deal's factor points add up to its score."""
     label: str
     points: float
-    kind: Literal["money", "preference", "feedback"]
+    kind: Literal["money", "preference", "feedback", "signal"]
     focus: bool
 
 
 class RecommendedDeal(BaseModel):
     rank: int
+    part_a_rank: int
     deal_id: str
     address: str | None
     city: str
@@ -149,6 +150,7 @@ class RecommendedDeal(BaseModel):
     score: float
     score_factors: list[ScoreFactor]
     feedback_points: int
+    signal_points: float
     explanation: list[str]
 
 
