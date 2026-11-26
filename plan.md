@@ -261,16 +261,16 @@ them. Deal math and hard rules stay exactly as in Part A.
 
 ### Task 26: Define the signal shape
 
-- [ ] Choose a fixed list of features the business cares about (e.g.
+- [x] Choose a fixed list of features the business cares about (e.g.
       ski access, waterfront, privacy, newer build, renovation size,
       family vs. party, views, things to do nearby).
-- [ ] Add an "other" feature for anything that fits no box; it is
+- [x] Add an "other" feature for anything that fits no box; it is
       shown to the rep but does not change the score.
-- [ ] Add a Pydantic model for a client signal: feature, liked or
+- [x] Add a Pydantic model for a client signal: feature, liked or
       disliked, quote, source (call date or deal id), and stated or
       inferred.
-- [ ] Add a Pydantic model for rep alerts (deadlines, budget notes).
-- [ ] Add a Pydantic model for a deal's features.
+- [x] Add a Pydantic model for rep alerts (deadlines, budget notes).
+- [x] Add a Pydantic model for a deal's features.
 
 ### Task 27: Extract signals with Gemini
 
