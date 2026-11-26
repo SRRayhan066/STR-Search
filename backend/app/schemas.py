@@ -9,6 +9,8 @@ from typing import Literal
 
 from pydantic import BaseModel, field_validator
 
+from app.domain.signals import ClientSignal, RepAlert
+
 MainFocus = Literal["cash_flow", "tax_savings", "appreciation", "lifestyle"]
 BudgetFlexibility = Literal["flexible", "strict"]
 RenovationAppetite = Literal["light", "medium", "heavy"]
@@ -121,12 +123,13 @@ class ScoreFactor(BaseModel):
     """One part of a deal's fit score. A deal's factor points add up to its score."""
     label: str
     points: float
-    kind: Literal["money", "preference", "feedback"]
+    kind: Literal["money", "preference", "feedback", "signal"]
     focus: bool
 
 
 class RecommendedDeal(BaseModel):
     rank: int
+    part_a_rank: int
     deal_id: str
     address: str | None
     city: str
@@ -149,6 +152,7 @@ class RecommendedDeal(BaseModel):
     score: float
     score_factors: list[ScoreFactor]
     feedback_points: int
+    signal_points: float
     explanation: list[str]
 
 
@@ -175,6 +179,32 @@ class Recommendations(BaseModel):
     client_id: str
     recommended: list[RecommendedDeal]
     excluded: list[ExcludedDeal]
+
+
+# ---- Insights ----
+
+class MarketSuggestion(BaseModel):
+    market: str
+    state: str
+    setting: Setting
+    deal_count: int
+    deal_ids: list[str]
+    preferred: bool
+    reasons: list[str]
+
+
+class CallSummary(BaseModel):
+    call_date: date
+    summary: str
+
+
+class Insights(BaseModel):
+    client_id: str
+    where_to_buy: list[MarketSuggestion]
+    signals: list[ClientSignal]
+    other: list[ClientSignal]
+    alerts: list[RepAlert]
+    calls: list[CallSummary]
 
 
 # ---- Feedback ----

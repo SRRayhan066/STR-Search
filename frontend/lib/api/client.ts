@@ -3,6 +3,7 @@ import type {
   ClientSummary,
   FeedbackInput,
   FeedbackOut,
+  Insights,
   Recommendations,
 } from "@/lib/api/types";
 
@@ -82,6 +83,10 @@ export function getClient(id: string): Promise<ClientDetail | null> {
 
 export function getRecommendations(id: string): Promise<Recommendations | null> {
   return orNullOn404(request<Recommendations>(`/clients/${encodeURIComponent(id)}/recommendations`));
+}
+
+export function getInsights(id: string): Promise<Insights | null> {
+  return orNullOn404(request<Insights>(`/clients/${encodeURIComponent(id)}/insights`));
 }
 
 export function postFeedback(input: FeedbackInput): Promise<FeedbackOut> {

@@ -71,6 +71,7 @@ def test_client_detail_for_unknown_client(api):
     ("get", "/clients", "ClientSummary"),
     ("get", "/clients/{client_id}", "ClientDetail"),
     ("get", "/clients/{client_id}/recommendations", "Recommendations"),
+    ("get", "/clients/{client_id}/insights", "Insights"),
     ("post", "/feedback", "FeedbackOut"),
 ])
 def test_every_route_documents_its_response_model(api, method, path, model):
@@ -184,3 +185,46 @@ def test_new_feedback_changes_next_recommendations(api):
     disliked = next(r for r in after if r["deal_id"] == top_deal)
     assert disliked["feedback_points"] <= -30
     assert disliked["rank"] > 1
+
+
+def test_new_feedback_refreshes_the_clients_notes(api, monkeypatch):
+    from app import signal_store
+    from app.domain.signals import ClientExtraction
+
+    seen = {}
+
+    def fake_extract(client, calls, feedback):
+        seen["comments"] = [f["comment"] for f in feedback]
+        return ClientExtraction.model_validate({"signals": [{
+            "feature": "privacy", "sentiment": "wants", "quote": "Too close to the neighbors.",
+            "source_kind": "feedback", "source_ref": "D-101", "origin": "inferred",
+        }], "alerts": []})
+
+    monkeypatch.setattr(signal_store.llm, "enabled", lambda: True)
+    monkeypatch.setattr(signal_store, "extract_client", fake_extract)
+
+    body = {"client_id": "C-01", "deal_id": "D-101", "reaction": "down", "comment": "Too close to the neighbors."}
+    assert api.post("/feedback", json=body).status_code == 201
+
+    assert "Too close to the neighbors." in seen["comments"]  # Gemini got the new comment
+    conn = app.dependency_overrides[get_conn]()
+    row = conn.execute("SELECT signals FROM client_signals WHERE client_id = 'C-01'").fetchone()
+    assert row["signals"][0]["feature"] == "privacy"
+
+
+def test_insights_shape(api):
+    response = api.get("/clients/C-13/insights")
+    assert response.status_code == 200
+    insights = response.json()
+    assert set(insights) == {"client_id", "where_to_buy", "signals", "other", "alerts", "calls"}
+    assert all(s["feature"] != "other" for s in insights["signals"])
+    assert all(s["feature"] == "other" for s in insights["other"])
+    assert insights["calls"] == sorted(insights["calls"], key=lambda c: c["call_date"], reverse=True)
+    recommended = {d["deal_id"] for d in api.get("/clients/C-13/recommendations").json()["recommended"]}
+    for market in insights["where_to_buy"]:
+        assert market["deal_count"] == len(market["deal_ids"]) > 0
+        assert set(market["deal_ids"]) <= recommended
+
+
+def test_insights_for_unknown_client(api):
+    assert api.get("/clients/C-404/insights").status_code == 404
