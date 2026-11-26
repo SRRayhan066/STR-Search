@@ -244,50 +244,68 @@ thumb again clears it; pressing the other thumb replaces it.
 
 ## Phase 4 --- AI Features and Improved Recommendations (Part B)
 
-Part B is open-ended. An LLM is not mandatory: rules, an LLM, a
-combination, or another reasonable approach are acceptable. Choose a
-focused feature you can explain clearly.
+Approach: Gemini (Google AI Studio, free tier) reads call summaries
+and feedback comments into structured signals; Python code scores
+them. Deal math and hard rules stay exactly as in Part A.
 
-### Task 25: Analyze call summaries
+### Task 25: Set up Gemini
 
-- [ ] Review call summaries for useful client preferences.
-- [ ] Extract preferences such as property types, locations, budget
-      flexibility, renovation appetite, and lifestyle requirements.
-- [ ] Decide how extracted preferences will be represented and used.
+- [ ] Get a free API key from Google AI Studio.
+- [ ] Add `GEMINI_API_KEY` and `GEMINI_MODEL` to `backend/.env` and
+      `.env.example`.
+- [ ] Install the Google Gen AI SDK.
+- [ ] Keep every Gemini call in one module, so the provider can be
+      swapped later.
+- [ ] If Gemini fails or there is no key, fall back to the Part A
+      ranking.
 
-### Task 26: Analyze historical feedback
+### Task 26: Define the signal shape
 
-- [ ] Review thumbs-up and thumbs-down reactions.
-- [ ] Examine comments for recurring likes and dislikes.
-- [ ] Identify useful preferences not captured by structured client
-      fields.
+- [ ] Choose a fixed list of features the business cares about (e.g.
+      ski access, waterfront, privacy, newer build, renovation size,
+      family vs. party, views, things to do nearby).
+- [ ] Add an "other" feature for anything that fits no box; it is
+      shown to the rep but does not change the score.
+- [ ] Add a Pydantic model for a client signal: feature, liked or
+      disliked, quote, source (call date or deal id), and stated or
+      inferred.
+- [ ] Add a Pydantic model for rep alerts (deadlines, budget notes).
+- [ ] Add a Pydantic model for a deal's features.
 
-### Task 27: Improve recommendation ranking
+### Task 27: Extract signals with Gemini
 
-- [ ] Combine structured preferences with useful information from
-      calls and feedback.
-- [ ] Keep mandatory financial calculations and hard-rule checks
-      deterministic.
-- [ ] Explain how additional signals influence ranking.
-- [ ] Test the improved ranking with representative examples.
+- [ ] Write the prompt that turns a client's calls and comments into
+      signals and alerts, built from the feature list.
+- [ ] Tag each deal's highlights and analyst notes with features.
+- [ ] Check that every quote appears in its source text; drop any
+      that don't.
+- [ ] Save signals and deal features in the database.
+- [ ] Re-extract a client's signals when new feedback is posted.
+- [ ] Save the extracted signals for the seed data, so the app shows
+      Part B without an API key.
 
-### Task 28: Build a market suggestion feature
+### Task 28: Use signals in ranking
 
-- [ ] Identify clients who are unsure where they want to buy.
-- [ ] Use market settings and other provided market information to
-      suggest suitable markets.
-- [ ] Explain why each suggested market may fit the client's
-      preferences.
-- [ ] Build the Insights tab: where to buy, signals from calls and
-      feedback, and call summaries.
+- [ ] Add a capped score nudge for deals that match or clash with a
+      client's signals.
+- [ ] Add signal factor chips and explanations that cite the source.
+- [ ] Return each deal's Part A rank alongside its new rank.
+- [ ] Test with saved signals (no live Gemini calls in tests), e.g.
+      C-08's ski deal moves up.
 
-### Task 29: Generate meaningful explanations
+### Task 29: Where to buy and the Insights tab
 
-- [ ] Explain recommendations using evidence from structured data,
-      feedback, and call summaries.
-- [ ] Distinguish facts from inferred preferences.
-- [ ] Check AI-generated output for unsupported claims.
-- [ ] Document the approach and its limitations.
+- [ ] Suggest the top markets for unsure clients, using setting,
+      typical traveler, signals, and how many deals pass for them.
+- [ ] Explain each suggested market; only suggest markets from the
+      data.
+- [ ] Update the frontend types for the new response fields.
+- [ ] Build the Insights tab: where to buy, signals with their source
+      (stated vs. inferred), "other" mentions, rep alerts, and call
+      summaries.
+- [ ] Show each deal's rank change from Part A on its card.
+- [ ] Note the approach and its limits for the README, including how
+      new features are added (a person approves them from "other").
 
 ## Phase 5 --- Finalization and Submission
 
