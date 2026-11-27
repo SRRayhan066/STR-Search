@@ -287,19 +287,19 @@ them. Deal math and hard rules stay exactly as in Part A.
 
 ### Task 28: Review the complete application
 
-- [ ] Test the complete user journey.
-- [ ] Verify calculations against hand-worked examples.
-- [ ] Check API error handling and edge cases.
-- [ ] Verify excluded deals have clear reasons.
-- [ ] Verify feedback affects subsequent recommendations.
+- [x] Test the complete user journey.
+- [x] Verify calculations against hand-worked examples.
+- [x] Check API error handling and edge cases.
+- [x] Verify excluded deals have clear reasons.
+- [x] Verify feedback affects subsequent recommendations.
 
 ### Task 29: Dockerize the application
 
-- [ ] Add Docker configuration for frontend and backend.
-- [ ] Add Docker Compose configuration.
-- [ ] Configure environment variables safely.
-- [ ] Verify the app starts with `docker compose up`.
-- [ ] Document the test command.
+- [x] Add Docker configuration for frontend and backend.
+- [x] Add Docker Compose configuration.
+- [x] Configure environment variables safely.
+- [x] Verify the app starts with `docker compose up`.
+- [x] Document the test command.
 
 ### Task 30: Prepare the README
 
