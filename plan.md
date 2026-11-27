@@ -72,7 +72,7 @@ complete it.
       appreciation, or lifestyle.
 - [x] Consider relevant client preferences.
 - [x] Keep ranking logic understandable and testable.
-- [ ] Document ranking assumptions.
+- [x] Document ranking assumptions.
 
 ### Task 9: Generate recommendation explanations
 
@@ -304,15 +304,15 @@ them. Deal math and hard rules stay exactly as in Part A.
 ### Task 30: Prepare the README
 
 - [x] Explain how to run the application.
-- [ ] Explain how recommendations work and why you chose that
+- [x] Explain how recommendations work and why you chose that
       approach.
-- [ ] Describe what you researched, where, and what changed your
+- [x] Describe what you researched, where, and what changed your
       thinking.
-- [ ] Document assumptions about the data and business.
-- [ ] List questions for STR Search before building version two.
-- [ ] Describe what you would build next with more time.
-- [ ] Explain where AI tools helped.
-- [ ] If the application uses an LLM, provide a rough cost per client.
+- [x] Document assumptions about the data and business.
+- [x] List questions for STR Search before building version two.
+- [x] Describe what you would build next with more time.
+- [x] Explain where AI tools helped.
+- [x] If the application uses an LLM, provide a rough cost per client.
 
 ### Task 31: Prepare the demonstration video
 
