@@ -303,7 +303,7 @@ them. Deal math and hard rules stay exactly as in Part A.
 
 ### Task 30: Prepare the README
 
-- [ ] Explain how to run the application.
+- [x] Explain how to run the application.
 - [ ] Explain how recommendations work and why you chose that
       approach.
 - [ ] Describe what you researched, where, and what changed your

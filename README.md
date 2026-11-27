@@ -1,30 +1,52 @@
 # STR Search
 
-## Run the app
+## Contents
 
-Requires Docker with Compose v2.
+- [Running the app](#running-the-app)
+  - [Tests](#tests)
+  - [Gemini key (optional)](#gemini-key-optional)
+  - [Without Docker](#without-docker)
+
+## Running the app
+
+All you need is Docker.
 
 ```bash
+git clone https://github.com/SRRayhan066/STR-Search.git
+cd STR-Search
 docker compose up --build
 ```
 
-- App: http://localhost:3000
-- API: http://localhost:8000 (docs at http://localhost:8000/docs)
+Then open http://localhost:3000. The API runs at http://localhost:8000, with docs at http://localhost:8000/docs.
 
-The database is seeded from `data/` the first time it starts, including the saved Gemini signals, so no API key is needed.
+The first build takes a few minutes. On first start, the database loads the sample data, including the signals Gemini already extracted, so you don't need an API key.
 
-To enable live Gemini extraction, copy `.env.example` to `.env` and set `GEMINI_API_KEY` before starting. The key is passed to the backend at runtime and is never copied into an image.
+Stop it with `Ctrl+C`. To start over with fresh data, run `docker compose down -v`. If port 3000 or 8000 is already taken, free it and run the command again.
 
-To reset the database to the seed data:
-
-```bash
-docker compose down -v
-```
-
-## Run the tests
+### Tests
 
 ```bash
 docker compose run --rm backend python -m pytest
 ```
 
-The API tests run against the Compose database inside a transaction that is rolled back, so they leave the data unchanged.
+The tests don't change any data and never call Gemini.
+
+### Gemini key (optional)
+
+With a key, the app re-reads a client's calls and comments after new feedback and updates their signals. To turn it on, copy `.env.example` to `.env`, add your `GEMINI_API_KEY`, and run `docker compose up --build` again.
+
+### Without Docker
+
+You'll need Python 3.14, Node 22 and Postgres.
+
+1. Load the data: `psql "<database url>" -f data/seed.sql`
+2. In `backend/`, copy `.env.example` to `.env` and set `DATABASE_URL`. Then:
+   ```bash
+   python -m venv .venv && source .venv/bin/activate
+   pip install -r requirements.txt
+   python -m app.seed_signals
+   uvicorn app.main:app --reload
+   ```
+3. In `frontend/`, copy `.env.example` to `.env.local`, then run `npm install && npm run dev`.
+
+Run the tests with `python -m pytest` from `backend/`.
