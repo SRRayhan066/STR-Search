@@ -134,6 +134,7 @@ I fix the names in one small hand-written table. A deal with no bedroom count is
 
 ## What I'd build next
 
+- Turn the single page into a full application. Users would log in and post their own feedback and comments, and an admin side with its own login would let the team manage clients, deals and the scoring weights.
 - Tune the weights on real results, like which recommended deals clients went on to buy, instead of my own guesses.
 - Score renovation appetite, turnkey and wow factors directly, not only when a client mentions them.
 - Let reps turn common "other" mentions into new features from the Insights tab.
