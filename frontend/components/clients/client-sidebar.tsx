@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { Suspense } from "react";
 
 import { ClientList } from "@/components/clients/client-list";
@@ -28,6 +29,7 @@ export function ClientSidebar() {
 }
 
 async function ClientSidebarContent() {
+  await connection();
   let clients: ClientSummary[];
   try {
     clients = await getClients();

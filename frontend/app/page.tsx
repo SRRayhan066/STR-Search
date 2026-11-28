@@ -1,12 +1,25 @@
-import React from "react";
+import { Users } from "lucide-react";
 
-export default async function Page() {
+import {
+  Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyMedia,
+  EmptyTitle,
+} from "@/components/ui/empty";
+
+export default function Page() {
   return (
-    <div className="flex flex-col items-center gap-1 py-24 text-center">
-      <h1 className="text-base font-semibold">No clients yet</h1>
-      <p className="text-sm text-muted-foreground">
-        Clients appear here once they have been onboarded.
-      </p>
-    </div>
+    <Empty className="py-24">
+      <EmptyHeader>
+        <EmptyMedia variant="icon">
+          <Users />
+        </EmptyMedia>
+        <EmptyTitle>Select a client</EmptyTitle>
+        <EmptyDescription>
+          Pick a client from the list to see their ranked deals.
+        </EmptyDescription>
+      </EmptyHeader>
+    </Empty>
   );
 }
